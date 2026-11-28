@@ -1,0 +1,37 @@
+"""Rebuild summary_all_plots.(png|pdf) from the panel PNGs in a plots folder."""
+import sys, os
+from PIL import Image, ImageDraw, ImageFont
+D = sys.argv[1]
+title = sys.argv[2] if len(sys.argv) > 2 else "Baseline: biomass / storage cases"
+sub = sys.argv[3] if len(sys.argv) > 3 else "1c_XX_XX_CCfermflue_blend_jet_diesel_gasoline_ethylene"
+F = "/System/Library/Fonts/Supplemental/"
+W, M = 4320, 120                      # canvas width, side margin
+col_w = (W - 3 * M) // 2
+panels = ["ethanol_balance.png", "ethylene_balance.png", "liquid_fuels_balance.png",
+          "captured_co2_balance.png", "co2_emission_balance.png"]
+raw = [Image.open(os.path.join(D, p)).convert("RGB") for p in panels]
+# One common scale for every panel (all saved at the same dpi), so text size is consistent.
+widest_pair = max(raw[0].width + raw[1].width, raw[2].width + raw[3].width)
+k = min(1.15, (W - 3 * M) / widest_pair)
+ims = [im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS) for im in raw]
+head_h = 400
+rows = [ims[0:2], ims[2:4], ims[4:5]]; gap = 80
+H = head_h + sum(max(i.height for i in r) for r in rows) + gap * len(rows) + M
+c = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(c)
+ft = ImageFont.truetype(F + "Arial Bold.ttf", 110); fs = ImageFont.truetype(F + "Arial.ttf", 58)
+d.text((W / 2, 160), title, font=ft, fill="black", anchor="mm")
+d.text((W / 2, 285), sub, font=fs, fill="#444444", anchor="mm")
+d.line([(M, 390), (W - M, 390)], fill="#222222", width=4)
+y = head_h + gap // 2
+for r in rows:
+    h = max(i.height for i in r)
+    if len(r) == 2:
+        for j, im in enumerate(r):
+            cx = W // 4 if j == 0 else 3 * W // 4          # center in each half
+            c.paste(im, (cx - im.width // 2, y + (h - im.height) // 2))
+    else:
+        c.paste(r[0], ((W - r[0].width) // 2, y))
+    y += h + gap
+c.save(os.path.join(D, "summary_all_plots.png"), dpi=(300, 300))
+c.save(os.path.join(D, "summary_all_plots.pdf"), resolution=300)
+print("saved", c.size)

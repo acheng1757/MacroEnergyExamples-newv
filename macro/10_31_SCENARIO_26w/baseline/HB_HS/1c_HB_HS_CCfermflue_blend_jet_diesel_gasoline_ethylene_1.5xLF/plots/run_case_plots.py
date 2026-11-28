@@ -1,0 +1,79 @@
+"""Run the five Macro balance plot scripts for one or more cases.
+
+Usage:
+  python3 run_case_plots.py <case_rel> <label> [<case_rel2> <label2> ...] [--out DIR] [--tag TAG]
+  case_rel is relative to macro/ (e.g. 10_31_SCENARIO_26w/baseline/HB_HS/<case>).
+Default output: <first case>/plots/. Each case becomes one bar; a combined
+preview PNG (all five plots) is written too.
+"""
+import sys, os, types, traceback
+PC = "/Users/abbie/Desktop/Dolphyn_to_Macro/Dolphyn vs. Macro/Python Codes"
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = "Arial"
+wb = types.ModuleType("webbrowser"); wb.open = lambda *a, **k: None; sys.modules["webbrowser"] = wb
+
+args = sys.argv[1:]
+def _pop(flag, default):
+    if flag in args:
+        i = args.index(flag); v = args[i + 1]; del args[i:i + 2]; return v
+    return default
+MB = "/Users/abbie/MacroEnergyExamples.jl/macro"
+outdir_arg = _pop("--out", None); tag = _pop("--tag", "")
+pairs = list(zip(args[0::2], args[1::2]))          # [(case_rel, label), ...]
+case = os.path.basename(pairs[0][0]) + (f"_{tag}" if tag else "")
+outdir = outdir_arg or os.path.join(MB, pairs[0][0], "plots"); os.makedirs(outdir, exist_ok=True)
+html_dir = os.path.dirname(os.path.abspath(__file__))   # interactive HTML -> scratchpad, not the user's folder
+
+# Step_1 definitions only (no processing loop), scenario list overridden to this one case
+s1 = open(f"{PC}/Step_1_Process_Macro_Flows_and_Balance_Demand.py").read()
+mk = '_scenarios_baseline   = globals().get("_scenarios_baseline"'
+_scen = ", ".join(f'({l!r}, "{c}/{os.path.basename(c)}/results", "system")' for c, l in pairs)
+s1 = s1.replace(mk, f'_scenarios_baseline = [{_scen}]\n'
+                    '_scenarios_fixed_om = []\n_scenarios_corn_price = []\n' + mk, 1)
+s1 = s1[:s1.index("all_scenario_tables = []")]
+m = types.ModuleType("Step_1_Process_Macro_Flows_and_Balance_Demand"); m.__file__ = f"{PC}/Step_1.py"
+exec(compile(s1, "Step_1", "exec"), m.__dict__)
+sys.modules[m.__name__] = m; sys.path.insert(0, PC)
+
+def restyle_and_save(name):
+    fig = plt.gcf(); ax = fig.axes[0]
+    ax.title.set_fontweight("bold")
+    import matplotlib.ticker as _t
+    ax.xaxis.set_major_locator(_t.MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10]))
+    leg = ax.get_legend()
+    if leg is not None:
+        leg.set_frame_on(True); fr = leg.get_frame()
+        fr.set_boxstyle("round,pad=0.3"); fr.set_edgecolor("#4a4a4a"); fr.set_linewidth(1.0)
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(outdir, f"{case}_{name}.{ext}"), dpi=300, bbox_inches="tight")
+    print("saved", name)
+
+scripts = [("ETHANOL_Macro.py", "ethanol_balance"), ("ETHYLENE_Macro.py", "ethylene_balance"),
+           ("LF_Macro.py", "lf_balance"), ("CO2_Capture_Macro.py", "captured_co2_balance"),
+           ("CO2_Emission_Macro.py", "co2_emission_balance")]
+for script, name in scripts:
+    shown = []
+    def _show(*a, _n=name, **k):
+        if not shown: restyle_and_save(_n); shown.append(1)
+    plt.show = _show
+    g = {"__file__": os.path.join(html_dir, script), "__name__": "__main__"}
+    try:
+        exec(compile(open(f"{PC}/Macro Plots Codes/{script}").read(), script, "exec"), g)
+    except Exception:
+        print(f"!! {script} failed"); traceback.print_exc()
+    plt.close("all")
+
+# Combined preview of all five plots
+from PIL import Image
+order = [n for _, n in scripts]
+ims = [Image.open(os.path.join(outdir, f"{case}_{n}.png")).convert("RGB") for n in order]
+W = 2000; ims = [i.resize((W // 2, int(i.height * (W // 2) / i.width))) for i in ims]
+rows = [ims[0:2], ims[2:4], ims[4:5]]
+H = sum(max(i.height for i in r) for r in rows)
+sheet = Image.new("RGB", (W, H), "white"); y = 0
+for r in rows:
+    x = 0 if len(r) == 2 else W // 4
+    for i in r: sheet.paste(i, (x, y)); x += W // 2
+    y += max(i.height for i in r)
+prev = os.path.join(outdir, f"all_balances_preview{('_' + tag) if tag else ''}.png")
+sheet.save(prev); print("saved", prev)
