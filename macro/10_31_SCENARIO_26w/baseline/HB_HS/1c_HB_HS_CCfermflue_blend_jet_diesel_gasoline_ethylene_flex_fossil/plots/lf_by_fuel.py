@@ -30,9 +30,13 @@ PRODUCERS = {
     "B-G-CC31":  ("Bio-MTG CC31",         "cornflowerblue"),
     "B-G-CC99":  ("Bio-MTG CC99",         "royalblue"),
     "B-J-CC84":  ("Bio-FT (Jet) CC84",    "chocolate"),
+    "B-J-CC99":  ("Bio-FT (Jet) CC99",    "saddlebrown"),
     "B-D-CC53":  ("Bio-FT (Diesel) CC53", "limegreen"),
     "B-D-CC99":  ("Bio-FT (Diesel) CC99", "forestgreen"),
     "B-D":       ("Bio-FT (Diesel)",      "yellowgreen"),
+    "S-J":       ("Synfuel",              "plum"),
+    "S-J-CC99":  ("Synfuel CC99",         "purple"),
+    "Ethanol Upgrading": ("Eth. Upgrading (Diesel)", "gold"),
 }
 FOSSIL = {"gasoline": "#4d4d4d", "diesel": "#8c8c8c", "jetfuel": "#c2c2c2"}
 EXTRA_COLORS = ["purple", "indigo", "#ffd700", "#e8630a", "teal", "olive", "pink"]
@@ -48,8 +52,9 @@ for fuel, key in FUELS:
     fossil = el.str.contains(rf"{key}_fossil_upstream_fuel_edge$") | \
              el.str.contains(rf"fossil_petroleum_refinery_{key}_edge$")
     rows.append((fuel, f"Fossil {fuel}", FOSSIL[key], df.loc[fossil, "Annual_Flow"].sum()))
-    # every other asset producing this fuel (edge ending "_<fuel>_edge", positive flow)
-    prod = el.str.endswith(f"_{key}_edge") & ~fossil & (df["Annual_Flow"] > 0) & \
+    # every other asset producing this fuel (edge ending "_<fuel>_edge" or "_<fuel>_production_edge", positive flow)
+    # "_<fuel>_production_edge" covers the Ethanol_to_Diesel / _Gasoline_Diesel upgraders
+    prod = el.str.contains(rf"_{key}(?:_production)?_edge$") & ~fossil & (df["Annual_Flow"] > 0) & \
            ~el.str.contains("blending|_use_|fossil")
     for cat, sub in df[prod].groupby(df.loc[prod, "Category"].fillna("Other")):
         lab, col = PRODUCERS.get(cat, (cat, None))
@@ -65,7 +70,7 @@ for fuel, key in FUELS:
     dem[fuel] = df.loc[m, "Annual_Flow"].sum()
 
 t = pd.DataFrame(rows, columns=["Fuel", "Source", "Color", "MWh"])
-t = t[t["MWh"].abs() * MWH_TO_EJ > 1e-4]           # drop rounding-noise producers
+t = t[t["MWh"].abs() * MWH_TO_EJ >= 0.005]          # drop slivers too thin to see (<0.005 EJ)
 t["EJ"] = t["MWh"] * MWH_TO_EJ
 extra = iter(EXTRA_COLORS)
 t["Color"] = [c if isinstance(c, str) else next(extra) for c in t["Color"]]
@@ -95,7 +100,7 @@ for y, fuel in enumerate(order):
         if r.EJ >= 0.5:
             ax.text(left + r.EJ / 2, y, f"{r.EJ:.2f}", ha="center", va="center",
                     fontsize=10, color="white" if r.Color in
-                    ("#4d4d4d", "royalblue", "chocolate", "forestgreen", "purple", "indigo") else "black")
+                    ("#4d4d4d", "royalblue", "chocolate", "saddlebrown", "forestgreen", "purple", "indigo") else "black")
         left += r.EJ
         handles.setdefault(r.Source, Patch(facecolor=r.Color, label=r.Source))
 ax.axvline(0, color="black", ls="--", lw=1)
