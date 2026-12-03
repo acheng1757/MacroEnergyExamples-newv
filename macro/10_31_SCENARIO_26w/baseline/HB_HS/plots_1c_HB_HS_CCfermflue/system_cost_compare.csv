@@ -1,0 +1,5 @@
+Case,Scenario,Fixed ($B),Variable ($B),Total ($B),Change vs Blend ($B),Change vs Blend (%)
+Blend,1c_HB_HS_CCfermflue_blend,372.008,258.308,630.316,0.0,0.0
++ Jet,1c_HB_HS_CCfermflue_blend_jet,371.997,258.332,630.328,0.012,0.002
++ Diesel + Gasoline,1c_HB_HS_CCfermflue_blend_jet_diesel_gasoline,361.393,266.425,627.818,-2.498,-0.396
++ Ethylene,1c_HB_HS_CCfermflue_blend_jet_diesel_gasoline_ethylene,355.672,270.43,626.102,-4.213,-0.668
