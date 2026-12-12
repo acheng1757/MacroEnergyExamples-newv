@@ -8,7 +8,9 @@
           "MinFlowConstraint": true,
           "CapacityConstraint": true
         },
-        "ethylene_production_end_vertex": "ethylene_global"
+        "ethylene_production_end_vertex": "ethylene_global",
+        "gasoline_production_commodity": "Gasoline",
+        "gasoline_production_end_vertex": "gasoline_global"
       },
       "instance_data": [
         {
@@ -201,7 +203,9 @@
           "MinFlowConstraint": true,
           "CapacityConstraint": true
         },
-        "ethylene_production_end_vertex": "ethylene_global"
+        "ethylene_production_end_vertex": "ethylene_global",
+        "gasoline_production_commodity": "Gasoline",
+        "gasoline_production_end_vertex": "gasoline_global"
       },
       "instance_data": [
         {
