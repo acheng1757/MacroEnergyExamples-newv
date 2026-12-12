@@ -1,0 +1,32 @@
+Case: 1c_LB_LS_CCfermflue_blend_jet_diesel_gasoline_ethylene_nosequestration
+
+Zonal ethylene demand (Dolphyn Ethylene_Demand.csv), t/hr and Mt/yr:
+  CA           0.0000 t/hr     0.000 Mt/yr  (  0.0%)
+  NW           0.0000 t/hr     0.000 Mt/yr  (  0.0%)
+  SW           0.0000 t/hr     0.000 Mt/yr  (  0.0%)
+  NCEN       326.1579 t/hr     2.857 Mt/yr  (  5.7%)
+  CEN       1630.7895 t/hr    14.286 Mt/yr  ( 28.6%)
+  TX        3424.6575 t/hr    30.000 Mt/yr  ( 60.0%)
+  SE         163.0789 t/hr     1.429 Mt/yr  (  2.9%)
+  MIDAT      163.0789 t/hr     1.429 Mt/yr  (  2.9%)
+  NE           0.0000 t/hr     0.000 Mt/yr  (  0.0%)
+  SUM       5707.7628 t/hr    50.000 Mt/yr
+MACRO national (Ethylene_Global_Demand): 5707.7628 t/hr (min 5707.7627, max 5707.7627)  50.000 Mt/yr
+Zonal sum - national = -9.095e-13 t/hr  [MATCH]; zonal sum varies by hour by at most 0.00e+00 t/hr
+
+MACRO results:
+  Demand-side edge Global_Ethylene_Use_fuel_demand_edge (Ethylene Use): 50.0000 Mt/yr
+  Demand-side edge Ethylene_Global_Demand (Ethylene Demand): -50.0000 Mt/yr
+  Ethylene non-served demand: 0.0000 Mt/yr
+  Total zonal production: 50.0000 Mt/yr  (vs national demand 50.0000 Mt/yr, diff +1.32e-11)
+
+Production by zone (Mt/yr) vs zonal demand and existing cracker capacity:
+  CA     prod    0.001  demand    0.000  existing cap    0.000
+  NW     prod   12.906  demand    0.000  existing cap    0.000
+  SW     prod    0.332  demand    0.000  existing cap    0.000
+  NCEN   prod    2.135  demand    2.857  existing cap    2.155
+  CEN    prod   10.678  demand   14.286  existing cap   10.774
+  TX     prod   22.321  demand   30.000  existing cap   22.626
+  SE     prod    1.065  demand    1.429  existing cap    1.077
+  MIDAT  prod    0.561  demand    1.429  existing cap    1.077
+  NE     prod    0.001  demand    0.000  existing cap    0.000
