@@ -1,6 +1,6 @@
 """System-wide cost comparison for the HB-HS technology-option cases.
 
-Reads <case>/<case>/results/costs.csv (DiscountedFixedCost, DiscountedVariableCost,
+Reads <case>/results_001/results (or <case>/<case>/results)/costs.csv (DiscountedFixedCost, DiscountedVariableCost,
 DiscountedTotalCost) and costs_by_type.csv. Writes system_cost_compare.(png|pdf|csv)
 and system_cost_by_type.csv next to this script.
 """
@@ -10,6 +10,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
+
+
+def find_results_dir(case_dir):
+    """MACRO results folder of a case: <case>/results_001/results (della
+    download layout, 12_12_SCENARIO_26w on) or <case>/<case>/results (10_31)."""
+    case_dir = os.path.normpath(case_dir)
+    for cand in (os.path.join(case_dir, "results_001", "results"),
+                 os.path.join(case_dir, os.path.basename(case_dir), "results")):
+        if os.path.isdir(cand):
+            return cand
+    raise FileNotFoundError(f"no results_001/results or <case>/results in {case_dir}")
 
 plt.rcParams["font.family"] = "Arial"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,7 +36,7 @@ B = 1e9
 
 rows, by_type = [], {}
 for case, label in CASES:
-    res = os.path.join(ROOT, case, case, "results")
+    res = find_results_dir(os.path.join(ROOT, case))
     c = pd.read_csv(os.path.join(res, "costs.csv")).iloc[0]
     rows.append({"Case": label, "Scenario": case,
                  "Fixed ($B)": c["DiscountedFixedCost"] / B,

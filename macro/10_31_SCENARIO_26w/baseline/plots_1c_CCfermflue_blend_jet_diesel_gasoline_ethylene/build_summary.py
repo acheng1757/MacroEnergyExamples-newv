@@ -26,9 +26,14 @@ y = head_h + gap // 2
 for r in rows:
     h = max(i.height for i in r)
     if len(r) == 2:
-        for j, im in enumerate(r):
-            cx = W // 4 if j == 0 else 3 * W // 4          # center in each half
-            c.paste(im, (cx - im.width // 2, y + (h - im.height) // 2))
+        # Center each panel in its half, but keep it inside the margins: a panel
+        # with a wide legend would otherwise be pushed off the canvas edge.
+        a, b = r
+        xa = max(M, W // 4 - a.width // 2)
+        xb = max(xa + a.width + M, 3 * W // 4 - b.width // 2)
+        xb = min(xb, W - M - b.width)
+        for im, x in ((a, xa), (b, xb)):
+            c.paste(im, (x, y + (h - im.height) // 2))
     else:
         c.paste(r[0], ((W - r[0].width) // 2, y))
     y += h + gap

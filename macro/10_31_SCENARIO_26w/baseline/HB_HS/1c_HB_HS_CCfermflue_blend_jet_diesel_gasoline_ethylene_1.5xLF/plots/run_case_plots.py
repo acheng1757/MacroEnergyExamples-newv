@@ -27,7 +27,11 @@ html_dir = os.path.dirname(os.path.abspath(__file__))   # interactive HTML -> sc
 # Step_1 definitions only (no processing loop), scenario list overridden to this one case
 s1 = open(f"{PC}/Step_1_Process_Macro_Flows_and_Balance_Demand.py").read()
 mk = '_scenarios_baseline   = globals().get("_scenarios_baseline"'
-_scen = ", ".join(f'({l!r}, "{c}/{os.path.basename(c)}/results", "system")' for c, l in pairs)
+def _results_rel(c):   # <case>/results_001/results (12_12) or <case>/<case>/results (10_31)
+    for r in (f"{c}/results_001/results", f"{c}/{os.path.basename(c)}/results"):
+        if os.path.isdir(os.path.join(MB, r)): return r
+    raise FileNotFoundError(f"no results_001/results or <case>/results in {c}")
+_scen = ", ".join(f'({l!r}, "{_results_rel(c)}", "system")' for c, l in pairs)
 s1 = s1.replace(mk, f'_scenarios_baseline = [{_scen}]\n'
                     '_scenarios_fixed_om = []\n_scenarios_corn_price = []\n' + mk, 1)
 s1 = s1[:s1.index("all_scenario_tables = []")]

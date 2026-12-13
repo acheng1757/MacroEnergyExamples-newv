@@ -27,6 +27,17 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Patch
 
+
+def find_results_dir(case_dir):
+    """MACRO results folder of a case: <case>/results_001/results (della
+    download layout, 12_12_SCENARIO_26w on) or <case>/<case>/results (10_31)."""
+    case_dir = os.path.normpath(case_dir)
+    for cand in (os.path.join(case_dir, "results_001", "results"),
+                 os.path.join(case_dir, os.path.basename(case_dir), "results")):
+        if os.path.isdir(cand):
+            return cand
+    raise FileNotFoundError(f"no results_001/results or <case>/results in {case_dir}")
+
 PREFIX = {"Biomass_Corn": "biocorn", "Biomass_Agri": "bioagri",
           "Biomass_Herb": "bioherb", "Biomass_Wood": "biowood"}
 PANELS = [("agri", "Agricultural residues"), ("herb", "Energy crops (herbaceous)"), ("wood", "Woody biomass")]
@@ -75,8 +86,7 @@ def asset_nodes(case):
 
 
 def utilization(case):
-    name = os.path.basename(os.path.normpath(case))
-    res = os.path.join(case, name, "results")
+    res = find_results_dir(case)
     caps, top = supply_caps(case)
     amap = asset_nodes(case)
 

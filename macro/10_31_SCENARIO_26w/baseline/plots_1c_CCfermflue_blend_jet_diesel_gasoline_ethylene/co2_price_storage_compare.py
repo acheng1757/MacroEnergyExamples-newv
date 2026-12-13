@@ -14,6 +14,17 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
+
+def find_results_dir(case_dir):
+    """MACRO results folder of a case: <case>/results_001/results (della
+    download layout, 12_12_SCENARIO_26w on) or <case>/<case>/results (10_31)."""
+    case_dir = os.path.normpath(case_dir)
+    for cand in (os.path.join(case_dir, "results_001", "results"),
+                 os.path.join(case_dir, os.path.basename(case_dir), "results")):
+        if os.path.isdir(cand):
+            return cand
+    raise FileNotFoundError(f"no results_001/results or <case>/results in {case_dir}")
+
 plt.rcParams["font.family"] = "Arial"
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(HERE)  # .../baseline
@@ -23,7 +34,7 @@ CASES = ["HB_HS", "HB_LS", "LB_HS", "LB_LS"]
 rows = []
 for bs in CASES:
     case = f"1c_{bs}_CCfermflue_blend_jet_diesel_gasoline_ethylene"
-    res = os.path.join(BASE, bs, case, case, "results")
+    res = find_results_dir(os.path.join(BASE, bs, case))
     price = pd.read_csv(os.path.join(res, "co2_cap_duals.csv"))["CO2_Shadow_Price"].iloc[0]
     duals = pd.read_csv(os.path.join(res, "balance_duals.csv"))
     w = pd.read_csv(os.path.join(res, "time_weights.csv"))["weight"].values

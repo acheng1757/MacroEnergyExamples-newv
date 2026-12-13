@@ -14,6 +14,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+
+def find_results_dir(case_dir):
+    """MACRO results folder of a case: <case>/results_001/results (della
+    download layout, 12_12_SCENARIO_26w on) or <case>/<case>/results (10_31)."""
+    case_dir = os.path.normpath(case_dir)
+    for cand in (os.path.join(case_dir, "results_001", "results"),
+                 os.path.join(case_dir, os.path.basename(case_dir), "results")):
+        if os.path.isdir(cand):
+            return cand
+    raise FileNotFoundError(f"no results_001/results or <case>/results in {case_dir}")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(HERE)  # .../baseline
 ZONES = ["CA", "NW", "SW", "NCEN", "CEN", "TX", "SE", "MIDAT", "NE"]
@@ -29,7 +40,7 @@ plt.rcParams["font.family"] = ["Arial", "DejaVu Sans"]
 
 rows = {}
 for label, folder, _ in CASES:
-    res = os.path.join(BASE, folder, os.path.basename(folder), "results")
+    res = find_results_dir(os.path.join(BASE, folder))
     d = pd.read_csv(os.path.join(res, "balance_duals.csv"), usecols=[f"h2_{z}" for z in ZONES])
     w = pd.read_csv(os.path.join(res, "time_weights.csv"))["weight"].to_numpy()
     assert len(d) == len(w)

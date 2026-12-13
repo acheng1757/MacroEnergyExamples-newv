@@ -2,7 +2,8 @@
 
 Usage: python3 lf_by_fuel.py [case_dir] [--out DIR]
   case_dir defaults to the case this script sits in (../). Reads
-  <case>/<case>/results/annual_flow_results/all_nonzero_annual_flows_with_categories.csv
+  <case>/results_001/results (or <case>/<case>/results)/annual_flow_results/
+  all_nonzero_annual_flows_with_categories.csv
   (written by Step_1_Process_Macro_Flows_and_Balance_Demand.py).
 Writes lf_by_fuel.(png|pdf|csv) to --out (default: this folder).
 """
@@ -12,6 +13,17 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
+
+def find_results_dir(case_dir):
+    """MACRO results folder of a case: <case>/results_001/results (della
+    download layout, 12_12_SCENARIO_26w on) or <case>/<case>/results (10_31)."""
+    case_dir = os.path.normpath(case_dir)
+    for cand in (os.path.join(case_dir, "results_001", "results"),
+                 os.path.join(case_dir, os.path.basename(case_dir), "results")):
+        if os.path.isdir(cand):
+            return cand
+    raise FileNotFoundError(f"no results_001/results or <case>/results in {case_dir}")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[1:]
 out = HERE
@@ -19,7 +31,7 @@ if "--out" in args:
     i = args.index("--out"); out = args[i + 1]; del args[i:i + 2]
 case_dir = os.path.abspath(args[0] if args else os.path.join(HERE, ".."))
 case = os.path.basename(case_dir.rstrip("/"))
-csv = os.path.join(case_dir, case, "results", "annual_flow_results",
+csv = os.path.join(find_results_dir(case_dir), "annual_flow_results",
                    "all_nonzero_annual_flows_with_categories.csv")
 MWH_TO_EJ = 3.6e-9
 FUELS = [("Gasoline", "gasoline"), ("Diesel", "diesel"), ("Jet Fuel", "jetfuel")]
