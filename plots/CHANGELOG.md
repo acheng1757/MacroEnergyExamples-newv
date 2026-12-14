@@ -16,6 +16,38 @@ Entry template:
 
 ---
 
+## 2026-12-13: Captured CO2: synthetic ethylene split from Ethylene CCS; Bio Ethanol CCS 86 restyled
+- What: (1) In the captured-CO2 balance, Ethylene-sector edges whose tech id starts
+  with `S-` (MS+MTO: `S-H2in`, `S-CC90-H2in`) are now the new category "Synthetic
+  Ethylene" (label "Syn. Ethylene", color #9b59b6, the same as MS+MTO in the
+  ethylene balance). The rest (steam crackers with CC, `F-CC90-...`) stay "Ethylene
+  CCS", now labelled "Ethylene CCS (crackers)". Both always appear in the legend
+  when present. (2) In the ethanol balance and by-zone template, `Bio_Ethanol_CCS_86`
+  is labelled "Bio Ethanol CCS 86" and its color changed from #8b6500 (brown) to
+  #e89b1a (golden orange).
+- Why: before this, "Ethylene CCS" mixed cracker capture (+) with MS+MTO's
+  captured-CO2 feedstock (−). In LS cases nearly all of it was synthetic ethylene.
+  The color/label change was a user request.
+- Where: `Macro Plots Codes/CO2_Capture_Macro.py` (desired_order, colors, names,
+  `map_macro_captured_co2_category`, legend), `ETHANOL_Macro.py`,
+  `ETHANOL_Macro_byZone.py`.
+- Cases/figures regenerated: balance + summary and by_zone in
+  `plots/12_12_SCENARIO_26w/results_002/<6 folders>/`. The results_001 and 10_31
+  figures were not redone.
+
+## 2026-12-13: Ethanol balance: capacity line labelled "Existing Capacity"
+- What: the red dashed line's legend label changed from "90% Existing Capacity"
+  to "Existing Capacity". The line itself is unchanged: it is still drawn at
+  0.9 × nameplate existing dry-mill capacity (DRYMILL_AVAILABILITY), which is the
+  most the existing mills can produce. The by-zone grids keep their own
+  "90% existing dry-mill capacity" tick label.
+- Why: user request.
+- Where: `Python Codes/Macro Plots Codes/ETHANOL_Macro.py` (axvline label + legend lookup).
+  `make_results_002.sh` gains `ONLY=balance`.
+- Cases/figures regenerated: balance panels + summary_all_plots in
+  `plots/12_12_SCENARIO_26w/results_002/<6 folders>/`. The results_001 folders in
+  `plots/12_12_SCENARIO_26w/` and the 10_31 summaries still have the old label.
+
 ## 2026-12-13: Ethylene LCOE: synthetic (MS+MTO) VOM now per t-ethylene
 - What: `synthetic_rows()` divides `variable_om_cost` by `ethylene_production`,
   like every other synthetic term. All `synthetic_ethylene.json` values are per

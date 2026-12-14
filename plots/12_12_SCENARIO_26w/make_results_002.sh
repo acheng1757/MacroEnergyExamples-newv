@@ -39,6 +39,7 @@ make() {  # folder title subtitle case1 label1 [case2 label2 ...]   (case NONE =
   done
   for e in png pdf; do [[ -f $d/${first}_lf_balance.$e ]] && mv $d/${first}_lf_balance.$e $d/liquid_fuels_balance.$e; done
   $PY $RUN/build_summary.py $d "$title" "$sub" >> $LOG/${folder}_balance.log 2>&1 || echo "  summary FAILED"
+  [[ ${ONLY:-} == balance ]] && return  # ONLY=balance ./make_results_002.sh  -> just balance panels + summary
   # by zone
   $PY $RUN/byzone_grid.py "$@" --out $d/by_zone --title "$title" --sub "$sub" > $LOG/${folder}_byzone.log 2>&1 \
     || echo "  by-zone FAILED (see log)"
