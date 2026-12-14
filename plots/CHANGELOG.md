@@ -16,6 +16,130 @@ Entry template:
 
 ---
 
+## 2026-12-13: Ethylene LCOE: synthetic (MS+MTO) VOM now per t-ethylene
+- What: `synthetic_rows()` divides `variable_om_cost` by `ethylene_production`,
+  like every other synthetic term. All `synthetic_ethylene.json` values are per
+  t-CO2 captured. Before this fix the VOM was used as if it were per t-ethylene,
+  so the MS+MTO credit showed as about -$43/t-ethylene instead of -$378/t (about
+  -$6.7/GJ too high a cost). The script shows the intended value. The model runs
+  (results_001 and results_002, della MacroEnergy without the
+  syntheticethylene.jl fix) apply about 1.27x that (about -$480/t), because the
+  VOM leaks onto the natgas and ethylene edges. This was confirmed against
+  `costs_by_type.csv`.
+- Why: the user pointed out that the JSON values are normalized per t-CO2 captured.
+- Where: `Python Codes/lcoe/ethylene/c_ethylene_lcoe_plot.py` (docstring and `synthetic_rows`).
+- Cases/figures regenerated: every `*_ethylene_lcoe.*` in
+  `plots/12_12_SCENARIO_26w/bs_matrix_ethylene_*` (results_001) and
+  `plots/12_12_SCENARIO_26w/results_002/*/lcoe/`. The 10_31 ethylene LCOE
+  figures were not regenerated.
+
+## 2026-12-13: 12_12 results_002 figure set; results resolver picks newest run
+- What: (1) The results-folder resolvers now use `$MACRO_RESULTS` if set, else
+  the newest `<case>/results_NNN/results`, else `<case>/<case>/results`. Before,
+  they always used results_001 first. (2) `step1_annual_flows.py` uses the same
+  resolver. (3) New `plots/scripts/byzone_grid.py`: generic 2x2 by-zone grids
+  (ethylene, ethanol with DryMill Retirement, LF, biomass, CO2 storage price,
+  H2 price) for any 4 cases. It reuses the data functions of the 10_31 by-zone
+  scripts. (4) New driver `plots/12_12_SCENARIO_26w/make_results_002.sh`.
+- Why: the 12_12 cases were rerun on della (MacroEnergyExamples.jl_12_13) and
+  downloaded as `results_002`. The user wanted balance, by-zone and LCOE plots
+  for six comparisons.
+- Where: `plots/scripts/run_case_plots.py` (`_results_rel`);
+  `Python Codes/lcoe/liquid_fuels/c_lf_lcoe_by_fuel_plot.py` and
+  `ethanol_levers_analysis/biomass_utilization.py` (`find_results_dir`);
+  `plots/12_12_SCENARIO_26w/step1_annual_flows.py`; `plots/scripts/byzone_grid.py`;
+  `plots/12_12_SCENARIO_26w/make_results_002.sh`.
+- Cases/figures regenerated: Step 1 on the 17 results_002 cases; all figures in
+  `plots/12_12_SCENARIO_26w/results_002/<6 folders>/`. The results_001 figures in
+  `plots/12_12_SCENARIO_26w/<folder>/` are untouched. To rebuild them, run with
+  `MACRO_RESULTS=results_001`.
+- Also: `lcoe/ethanol/c_ethanol_lcoe_plot.py` `drymill_rows()` now returns no
+  rows when the case has no `existing_drymill.json` (no-corn cases), instead of
+  crashing. The driver runs the LF LCOE only on cases with
+  `assets/ethanol_upgrade.json`, so case 1 (blend only) gets no LF LCOE figure.
+  `ONLY=byzone ./make_results_002.sh` rebuilds just the by-zone grids.
+
+## 2026-12-13: Ethanol production by zone, 10_31 no-corn B/S grid (new figures)
+- What: `ethanol_lf_by_zone_grid.py` gains `--set {baseline,no_corn}` and
+  `--fuels ethanol,lf`. no_corn reads
+  `no_corn/XX_XX/1_XX_XX_CCfermflue_blend_jet_diesel_gasoline_ethylene_no_corn[_nosequestration]`.
+  Cases that weren't run (LB-HS and LB-LS nosequestration) get a "case not
+  run" panel. Panels with zero output say so. If there is no
+  existing_drymill.json, there is no DryMill Retirement and no 90% tick.
+  Output files get a `no_corn_` prefix.
+- Why: the user wanted ethanol by zone for the no-corn B/S matrix.
+- Where: `plots/10_31_SCENARIO_26w/ethanol_lf_by_zone/ethanol_lf_by_zone_grid.py`.
+  Baseline output was checked as unchanged (values CSV is byte-identical).
+- Cases/figures regenerated: `no_corn_ethanol_by_zone_{sequestration,nosequestration}.(png|pdf)`,
+  `no_corn_ethanol_lf_by_zone_values.csv`.
+
+## 2026-12-13: Biomass utilization by zone, 10_31 B/S grid, seq vs noseq (new figure)
+- What: 2x2 B/S grid per variant (1c `..._ethylene` / `..._nosequestration`).
+  Each zone shows a gray bar for total available (supply caps x 8760 h, all
+  feedstocks) with used biomass stacked by feedstock (corn #e6b422, agri
+  #5a9e3a, herb #a6d96a, wood #8c5a2b) and a % used label. Each panel's total
+  (used of available) is at its top right. Numbers come from
+  `utilization()` in `ethanol_levers_analysis/biomass_utilization.py`
+  (imported, so the Step 1 cross-check runs). One x-axis is shared across both
+  figures.
+- Why: the user wanted zonal biomass use across the B/S matrix, with and
+  without ethylene carbon sequestration.
+- Where: `plots/10_31_SCENARIO_26w/biomass_by_zone/biomass_by_zone_grid.py`.
+- Cases/figures regenerated: `biomass_by_zone_{sequestration,nosequestration}.(png|pdf)`,
+  `biomass_by_zone_values.csv`.
+
+## 2026-12-13: Ethanol + LF production by zone, 10_31 B/S grid, seq vs noseq (new figures)
+- What: 2x2 B/S grids of zonal ethanol and liquid-fuel production, one figure
+  per fuel per variant (1c `..._ethylene` vs `..._ethylene_nosequestration`).
+  Categories, colors, hatches and labels are read from `ETHANOL_Macro_byZone.py`
+  and `LF_Macro_byZone.py`.
+  - Ethanol: production (+), with dehydration to ethylene and ethanol
+    upgrading shown as consumption (−). It carries the **per-zone DryMill
+    Retirement** segment = 90% x (zone existing − zone deployed DryMill_*
+    biomass_consumption capacity from capacity.csv) x the existing_drymill.json
+    ethanol_production ratio x 8760, floored at 0 (it is 0 in all 8 cases;
+    everything is retrofitted). There is a red dotted tick at 90% of each
+    zone's existing dry-mill capacity. "Ethylene" is relabeled "Dehydration to
+    ethylene (consumption)".
+  - LF: fossil supply is one global node, so its total is printed on each
+    panel. All five ethanol-upgrading routes are merged by zone; the template
+    left out Gasoline+Diesel.
+  - Routes under 0.005 EJ in every panel are left out. Each fuel shares one
+    x-axis across both variants.
+- Why: the user wanted to compare where ethanol and LF are produced across the
+  B/S matrix, with and without ethylene carbon sequestration.
+- Where: `plots/10_31_SCENARIO_26w/ethanol_lf_by_zone/ethanol_lf_by_zone_grid.py`.
+- Cases/figures regenerated: `{ethanol,lf}_by_zone_{sequestration,nosequestration}.(png|pdf)`,
+  `ethanol_lf_by_zone_values.csv`.
+
+## 2026-12-13: CO2 storage and H2 price by zone, 10_31 B/S grid, seq vs noseq (new figure)
+- What: two 2x2 B/S grids, one for CO2 storage price (-co2_captured_<zone> dual,
+  $/t) and one for H2 price (h2_<zone> dual x 33.33/1000, $/kg LHV). Each zone
+  gets paired bars, sequestration (#1a4f80) vs nosequestration (#9cc3e6). Prices
+  are time-weighted annual means, as in `co2_price_storage_compare.py`. The CO2
+  cap price (seq / noseq) is shown at the top right of each panel. A
+  side-by-side summary is built with PIL. Grid fonts follow the 1.9x rule.
+- Why: the user wanted zonal CO2 storage and H2 prices across the B/S matrix,
+  with and without ethylene carbon sequestration.
+- Where: `plots/10_31_SCENARIO_26w/co2_storage_h2_price_by_zone/price_by_zone_grid.py`.
+- Cases/figures regenerated: `price_by_zone_{co2_storage,h2,summary}.(png|pdf)`,
+  `price_by_zone_values.csv` (also has $/MWh H2 and the cap price).
+
+## 2026-12-13: Ethylene production by zone, 10_31 B/S grid (new figure)
+- What: new 2x2 B/S grid (HB-HS, HB-LS, LB-HS, LB-LS) of ethylene production by
+  zone, with horizontal bars stacked by route, in EJ/yr. One figure for
+  `1c_XX_XX_CCfermflue_blend_jet_diesel_gasoline_ethylene` (sequestration:
+  ethylene end-use emission_rate 0) and one for `..._nosequestration` (3.14 t
+  CO2/t). Both figures share one x-axis. Categories, colors and hatches are
+  read from `ETHYLENE_Macro_byZone.py`. Routes under 0.005 EJ in every panel
+  are left out (printed when the script runs). The legend is the union across
+  both figures. Grid fonts follow the 1.9x rule.
+- Why: the user wanted to see where ethylene is made in each B/S case, and
+  whether sequestration changes it.
+- Where: `plots/10_31_SCENARIO_26w/ethylene_by_zone/ethylene_by_zone_grid.py`.
+- Cases/figures regenerated: `ethylene_by_zone_{sequestration,nosequestration}.(png|pdf)`,
+  `ethylene_by_zone_values.csv`.
+
 ## 2026-12-13: LF + ethylene LCOE for the 12_12 B/S ethylene matrix
 - What: ran `c_lf_lcoe_by_fuel_plot.py` and `c_ethylene_lcoe_plot.py` on
   `4_XX_XX_CCfermflue_blend_ethylene_{sequestration,nosequestration}` × HB-HS,

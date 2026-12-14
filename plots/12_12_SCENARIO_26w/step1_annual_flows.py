@@ -11,7 +11,12 @@ CASES = [
   + [f"no_corn/{bs}/1_{bs}_CCfermflue_ethylene_nocorn_sequestration" for bs in ("HB_HS", "HB_LS", "LB_HS", "LB_LS")] \
   + [f"no_corn/{bs}/1_{bs}_CCfermflue_ethylene_nocorn_nosequestration" for bs in ("HB_HS", "HB_LS")]
 
-scen = [(os.path.basename(c), f"{R}/{c}/results_001/results", "system") for c in CASES]
+MB = "/Users/abbie/MacroEnergyExamples.jl/macro"
+sys.path.insert(0, f"{PC}/lcoe/liquid_fuels")
+from c_lf_lcoe_by_fuel_plot import find_results_dir  # $MACRO_RESULTS, else newest results_NNN
+scen = [(os.path.basename(c), os.path.relpath(find_results_dir(f"{MB}/{R}/{c}"), MB), "system") for c in CASES]
+for _, p_, _ in scen:
+    print("will process", p_)
 src = open(f"{PC}/Step_1_Process_Macro_Flows_and_Balance_Demand.py").read()
 mk = '_scenarios_baseline   = globals().get("_scenarios_baseline"'
 assert src.count(mk) == 1

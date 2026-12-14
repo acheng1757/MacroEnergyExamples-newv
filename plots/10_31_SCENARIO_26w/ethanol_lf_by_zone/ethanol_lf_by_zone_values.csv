@@ -1,0 +1,833 @@
+fuel,variant,bs,zone,category,EJ
+ethanol,sequestration,HB_HS,CA,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.00881014812958496
+ethanol,sequestration,HB_HS,NW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.006882928456309638
+ethanol,sequestration,HB_HS,SW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.01142578500947725
+ethanol,sequestration,HB_HS,TX,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.029596928137267275
+ethanol,sequestration,HB_HS,NCEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.7908884850554665
+ethanol,sequestration,HB_HS,CEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.3374989945968928
+ethanol,sequestration,HB_HS,SE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.020897857708703883
+ethanol,sequestration,HB_HS,MIDAT,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.06171284658202976
+ethanol,sequestration,HB_HS,NE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.004237906267702247
+ethanol,sequestration,HB_HS,TX,Bio_Ethanol_Non_CCS,1.5604125512476458e-06
+ethanol,sequestration,HB_HS,NCEN,Bio_Ethanol_Non_CCS,1.3338751244015602e-05
+ethanol,sequestration,HB_HS,CEN,Bio_Ethanol_Non_CCS,3.5297278098773676e-06
+ethanol,sequestration,HB_HS,SE,Bio_Ethanol_Non_CCS,0.05149030947708637
+ethanol,sequestration,HB_HS,MIDAT,Bio_Ethanol_Non_CCS,0.28232662465733893
+ethanol,sequestration,HB_HS,CA,Ethylene,-3.89268336019936e-05
+ethanol,sequestration,HB_HS,NW,Ethylene,-0.0001115599147537609
+ethanol,sequestration,HB_HS,SW,Ethylene,-6.967102468367702e-05
+ethanol,sequestration,HB_HS,TX,Ethylene,-0.6273611212813688
+ethanol,sequestration,HB_HS,NCEN,Ethylene,-9.224421789917188e-05
+ethanol,sequestration,HB_HS,CEN,Ethylene,-0.0001419531260619479
+ethanol,sequestration,HB_HS,SE,Ethylene,-5.714670544261002e-05
+ethanol,sequestration,HB_HS,MIDAT,Ethylene,-4.716648794719543e-05
+ethanol,sequestration,HB_HS,NE,Ethylene,-3.6804408662834206e-05
+ethanol,sequestration,HB_HS,CA,Ethanol to Diesel,-8.779644767792938e-05
+ethanol,sequestration,HB_HS,NW,Ethanol to Diesel,-0.00023623464695288456
+ethanol,sequestration,HB_HS,SW,Ethanol to Diesel,-0.00018353597558401933
+ethanol,sequestration,HB_HS,TX,Ethanol to Diesel,-0.5621067671259952
+ethanol,sequestration,HB_HS,NCEN,Ethanol to Diesel,-0.0002900746766506073
+ethanol,sequestration,HB_HS,CEN,Ethanol to Diesel,-0.0004426141101014313
+ethanol,sequestration,HB_HS,SE,Ethanol to Diesel,-0.0001381703005655838
+ethanol,sequestration,HB_HS,MIDAT,Ethanol to Diesel,-9.319683247158484e-05
+ethanol,sequestration,HB_HS,NE,Ethanol to Diesel,-6.308998166539297e-05
+ethanol,sequestration,HB_LS,CA,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.008770424823607882
+ethanol,sequestration,HB_LS,NW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.006852040189335224
+ethanol,sequestration,HB_LS,SW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.01137130519323665
+ethanol,sequestration,HB_LS,TX,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.029445456900872743
+ethanol,sequestration,HB_LS,NCEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.7864902449750683
+ethanol,sequestration,HB_LS,CEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.3356994552155028
+ethanol,sequestration,HB_LS,SE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.02079154035811074
+ethanol,sequestration,HB_LS,MIDAT,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.06137475052100663
+ethanol,sequestration,HB_LS,NE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.0042123305122287995
+ethanol,sequestration,HB_LS,TX,Bio_Ethanol_Non_CCS,2.3413419173576197e-06
+ethanol,sequestration,HB_LS,NCEN,Bio_Ethanol_Non_CCS,4.640247608571041e-06
+ethanol,sequestration,HB_LS,CEN,Bio_Ethanol_Non_CCS,2.3926170892753457e-06
+ethanol,sequestration,HB_LS,SE,Bio_Ethanol_Non_CCS,6.1257141049964e-06
+ethanol,sequestration,HB_LS,MIDAT,Bio_Ethanol_Non_CCS,1.2066983666133156e-05
+ethanol,sequestration,HB_LS,CA,Ethylene,-4.329266762795918e-05
+ethanol,sequestration,HB_LS,NW,Ethylene,-0.20068257105546525
+ethanol,sequestration,HB_LS,SW,Ethylene,-0.000230946638445317
+ethanol,sequestration,HB_LS,TX,Ethylene,-0.4490590000038237
+ethanol,sequestration,HB_LS,NCEN,Ethylene,-6.559801179346644e-05
+ethanol,sequestration,HB_LS,CEN,Ethylene,-0.0001283873668697898
+ethanol,sequestration,HB_LS,SE,Ethylene,-4.5942340989389185e-05
+ethanol,sequestration,HB_LS,MIDAT,Ethylene,-3.666900104460202e-05
+ethanol,sequestration,HB_LS,NE,Ethylene,-3.192662388606176e-05
+ethanol,sequestration,HB_LS,CA,Ethanol to Diesel,-0.00024512726048811376
+ethanol,sequestration,HB_LS,NW,Ethanol to Diesel,-0.007869613269625987
+ethanol,sequestration,HB_LS,SW,Ethanol to Diesel,-0.0028743118173365717
+ethanol,sequestration,HB_LS,TX,Ethanol to Diesel,-0.21709476554901602
+ethanol,sequestration,HB_LS,NCEN,Ethanol to Diesel,-0.00036300893099091924
+ethanol,sequestration,HB_LS,CEN,Ethanol to Diesel,-0.0009180464287767957
+ethanol,sequestration,HB_LS,SE,Ethanol to Diesel,-0.00024239695105420395
+ethanol,sequestration,HB_LS,MIDAT,Ethanol to Diesel,-0.00016098358577911742
+ethanol,sequestration,HB_LS,NE,Ethanol to Diesel,-0.000136408192069693
+ethanol,sequestration,LB_HS,CA,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.008810839672371899
+ethanol,sequestration,LB_HS,NW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.006883324173630274
+ethanol,sequestration,LB_HS,SW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.01142677272337298
+ethanol,sequestration,LB_HS,TX,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.029598692853822096
+ethanol,sequestration,LB_HS,NCEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.7910238405802685
+ethanol,sequestration,LB_HS,CEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.3375187640676166
+ethanol,sequestration,LB_HS,SE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.02092447210745847
+ethanol,sequestration,LB_HS,MIDAT,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.06181032412326511
+ethanol,sequestration,LB_HS,NE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.004245254699808092
+ethanol,sequestration,LB_HS,TX,Bio_Ethanol_Non_CCS,2.4900347635713273e-07
+ethanol,sequestration,LB_HS,NCEN,Bio_Ethanol_Non_CCS,3.0868213148894975e-07
+ethanol,sequestration,LB_HS,CEN,Bio_Ethanol_Non_CCS,3.472647007122218e-07
+ethanol,sequestration,LB_HS,SE,Bio_Ethanol_Non_CCS,3.1068523466489403e-07
+ethanol,sequestration,LB_HS,MIDAT,Bio_Ethanol_Non_CCS,1.9040194537887987e-07
+ethanol,sequestration,LB_HS,CA,Ethylene,-4.904766772056959e-05
+ethanol,sequestration,LB_HS,NW,Ethylene,-0.0009761199310510389
+ethanol,sequestration,LB_HS,SW,Ethylene,-0.00016218608792331995
+ethanol,sequestration,LB_HS,TX,Ethylene,-0.6260502276675208
+ethanol,sequestration,LB_HS,NCEN,Ethylene,-0.0001282431621478509
+ethanol,sequestration,LB_HS,CEN,Ethylene,-0.00048333862804862974
+ethanol,sequestration,LB_HS,SE,Ethylene,-6.754245536335035e-05
+ethanol,sequestration,LB_HS,MIDAT,Ethylene,-5.177926328159997e-05
+ethanol,sequestration,LB_HS,NE,Ethylene,-3.876111689716457e-05
+ethanol,sequestration,LB_HS,CA,Ethanol to Diesel,-0.0001961393856799831
+ethanol,sequestration,LB_HS,NW,Ethanol to Diesel,-0.0005820189494355899
+ethanol,sequestration,LB_HS,SW,Ethanol to Diesel,-0.00042414768453226864
+ethanol,sequestration,LB_HS,TX,Ethanol to Diesel,-0.22659204505515468
+ethanol,sequestration,LB_HS,NCEN,Ethanol to Diesel,-0.0004488194163382575
+ethanol,sequestration,LB_HS,CEN,Ethanol to Diesel,-0.0008719262895473586
+ethanol,sequestration,LB_HS,SE,Ethanol to Diesel,-0.0002924430846328202
+ethanol,sequestration,LB_HS,MIDAT,Ethanol to Diesel,-0.0002219422942938057
+ethanol,sequestration,LB_HS,NE,Ethanol to Diesel,-0.00017866920289959942
+ethanol,sequestration,LB_LS,CA,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.00876717216502177
+ethanol,sequestration,LB_LS,NW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.0068494334685064336
+ethanol,sequestration,LB_LS,SW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.011370300403462152
+ethanol,sequestration,LB_LS,TX,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.02944733530902745
+ethanol,sequestration,LB_LS,NCEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.787093042945684
+ethanol,sequestration,LB_LS,CEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.33588622483129793
+ethanol,sequestration,LB_LS,SE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.020818762710291462
+ethanol,sequestration,LB_LS,MIDAT,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.06149613680570482
+ethanol,sequestration,LB_LS,NE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.004223529199037708
+ethanol,sequestration,LB_LS,TX,Bio_Ethanol_Non_CCS,3.4852987059035165e-07
+ethanol,sequestration,LB_LS,NCEN,Bio_Ethanol_Non_CCS,7.148834695972247e-07
+ethanol,sequestration,LB_LS,CEN,Bio_Ethanol_Non_CCS,4.5164763787179834e-07
+ethanol,sequestration,LB_LS,SE,Bio_Ethanol_Non_CCS,5.164366092591221e-07
+ethanol,sequestration,LB_LS,MIDAT,Bio_Ethanol_Non_CCS,5.339742216249168e-07
+ethanol,sequestration,LB_LS,CA,Ethylene,-8.596513344816308e-05
+ethanol,sequestration,LB_LS,NW,Ethylene,-0.8729286190629914
+ethanol,sequestration,LB_LS,SW,Ethylene,-0.0011600174618812598
+ethanol,sequestration,LB_LS,TX,Ethylene,-0.0014803620328897832
+ethanol,sequestration,LB_LS,NCEN,Ethylene,-8.102594949064551e-05
+ethanol,sequestration,LB_LS,CEN,Ethylene,-0.00016173482098068637
+ethanol,sequestration,LB_LS,SE,Ethylene,-6.398304958006877e-05
+ethanol,sequestration,LB_LS,MIDAT,Ethylene,-5.097861835142314e-05
+ethanol,sequestration,LB_LS,NE,Ethylene,-5.595667967113464e-05
+ethanol,sequestration,LB_LS,CA,Ethanol to Diesel,-7.498607176500058e-05
+ethanol,sequestration,LB_LS,NW,Ethanol to Diesel,-8.552936150440977e-05
+ethanol,sequestration,LB_LS,SW,Ethanol to Diesel,-8.602834550322906e-05
+ethanol,sequestration,LB_LS,TX,Ethanol to Diesel,-8.927471959136828e-05
+ethanol,sequestration,LB_LS,NCEN,Ethanol to Diesel,-7.224784527782678e-05
+ethanol,sequestration,LB_LS,CEN,Ethanol to Diesel,-7.95348194025835e-05
+ethanol,sequestration,LB_LS,SE,Ethanol to Diesel,-6.962607521393844e-05
+ethanol,sequestration,LB_LS,MIDAT,Ethanol to Diesel,-6.423389124069598e-05
+ethanol,sequestration,LB_LS,NE,Ethanol to Diesel,-6.857659928098283e-05
+ethanol,nosequestration,HB_HS,CA,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.00881025878348852
+ethanol,nosequestration,HB_HS,NW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.006883014724863181
+ethanol,nosequestration,HB_HS,SW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.011425954193709936
+ethanol,nosequestration,HB_HS,TX,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.029596861990514315
+ethanol,nosequestration,HB_HS,NCEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.7909322556981091
+ethanol,nosequestration,HB_HS,CEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.3374942265477788
+ethanol,nosequestration,HB_HS,SE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.020900779956797972
+ethanol,nosequestration,HB_HS,MIDAT,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.06168831840711494
+ethanol,nosequestration,HB_HS,NE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.004237718250507233
+ethanol,nosequestration,HB_HS,TX,Bio_Ethanol_Non_CCS,2.997922939870679e-06
+ethanol,nosequestration,HB_HS,NCEN,Bio_Ethanol_Non_CCS,8.404372421640654e-06
+ethanol,nosequestration,HB_HS,CEN,Bio_Ethanol_Non_CCS,3.726081333770289e-06
+ethanol,nosequestration,HB_HS,SE,Bio_Ethanol_Non_CCS,0.05147849966405525
+ethanol,nosequestration,HB_HS,MIDAT,Bio_Ethanol_Non_CCS,0.12772323692240323
+ethanol,nosequestration,HB_HS,CA,Ethylene,-3.490146516343253e-05
+ethanol,nosequestration,HB_HS,NW,Ethylene,-0.00018118387170668206
+ethanol,nosequestration,HB_HS,SW,Ethylene,-7.372140485696212e-05
+ethanol,nosequestration,HB_HS,TX,Ethylene,-0.6273080592892706
+ethanol,nosequestration,HB_HS,NCEN,Ethylene,-0.00010349214421505477
+ethanol,nosequestration,HB_HS,CEN,Ethylene,-0.0001303605782875666
+ethanol,nosequestration,HB_HS,SE,Ethylene,-4.950109774295442e-05
+ethanol,nosequestration,HB_HS,MIDAT,Ethylene,-3.945834750268112e-05
+ethanol,nosequestration,HB_HS,NE,Ethylene,-3.0204661223489845e-05
+ethanol,nosequestration,HB_HS,CA,Ethanol to Diesel,-9.743451323698093e-05
+ethanol,nosequestration,HB_HS,NW,Ethanol to Diesel,-0.0003368910165364386
+ethanol,nosequestration,HB_HS,SW,Ethanol to Diesel,-0.00023233960144267203
+ethanol,nosequestration,HB_HS,TX,Ethanol to Diesel,-0.40720939504393766
+ethanol,nosequestration,HB_HS,NCEN,Ethanol to Diesel,-0.00039062072413372764
+ethanol,nosequestration,HB_HS,CEN,Ethanol to Diesel,-0.0004580352746151958
+ethanol,nosequestration,HB_HS,SE,Ethanol to Diesel,-0.00015344768319112474
+ethanol,nosequestration,HB_HS,MIDAT,Ethanol to Diesel,-0.00010026448365318079
+ethanol,nosequestration,HB_HS,NE,Ethanol to Diesel,-6.614214716312766e-05
+ethanol,nosequestration,HB_LS,CA,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.008744409487398583
+ethanol,nosequestration,HB_LS,NW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.006830958938629571
+ethanol,nosequestration,HB_LS,SW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.01134026846156703
+ethanol,nosequestration,HB_LS,TX,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.02938039807078554
+ethanol,nosequestration,HB_LS,NCEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.7847997406642034
+ethanol,nosequestration,HB_LS,CEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.33511200999876606
+ethanol,nosequestration,HB_LS,SE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.020735799277706825
+ethanol,nosequestration,HB_LS,MIDAT,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.061197584288927354
+ethanol,nosequestration,HB_LS,NE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.004183151740194271
+ethanol,nosequestration,HB_LS,TX,Bio_Ethanol_Non_CCS,1.0023941254937316e-05
+ethanol,nosequestration,HB_LS,NCEN,Bio_Ethanol_Non_CCS,2.6128738019006135e-05
+ethanol,nosequestration,HB_LS,CEN,Bio_Ethanol_Non_CCS,1.3887682375749687e-05
+ethanol,nosequestration,HB_LS,SE,Bio_Ethanol_Non_CCS,3.427974120380664e-05
+ethanol,nosequestration,HB_LS,MIDAT,Bio_Ethanol_Non_CCS,7.999907059301644e-05
+ethanol,nosequestration,HB_LS,CA,Ethylene,-0.00020715373955463892
+ethanol,nosequestration,HB_LS,NW,Ethylene,-0.6453982132579965
+ethanol,nosequestration,HB_LS,SW,Ethylene,-0.001242905600773795
+ethanol,nosequestration,HB_LS,TX,Ethylene,-0.008656155726862139
+ethanol,nosequestration,HB_LS,NCEN,Ethylene,-0.00022917336927061658
+ethanol,nosequestration,HB_LS,CEN,Ethylene,-0.00042723501989297224
+ethanol,nosequestration,HB_LS,SE,Ethylene,-0.00019660986045511982
+ethanol,nosequestration,HB_LS,MIDAT,Ethylene,-0.0001572472614085364
+ethanol,nosequestration,HB_LS,NE,Ethylene,-0.00015195413164092628
+ethanol,nosequestration,HB_LS,CA,Ethanol to Diesel,-0.0013793893760601654
+ethanol,nosequestration,HB_LS,NW,Ethanol to Diesel,-0.16271163507669864
+ethanol,nosequestration,HB_LS,SW,Ethanol to Diesel,-0.023484191010564346
+ethanol,nosequestration,HB_LS,TX,Ethanol to Diesel,-0.03621251381644444
+ethanol,nosequestration,HB_LS,NCEN,Ethanol to Diesel,-0.0011528944262065377
+ethanol,nosequestration,HB_LS,CEN,Ethanol to Diesel,-0.00268878354889605
+ethanol,nosequestration,HB_LS,SE,Ethanol to Diesel,-0.0010388793384163168
+ethanol,nosequestration,HB_LS,MIDAT,Ethanol to Diesel,-0.0006895032712689848
+ethanol,nosequestration,HB_LS,NE,Ethanol to Diesel,-0.0007109001206081482
+ethanol,nosequestration,LB_HS,CA,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.008768111436098453
+ethanol,nosequestration,LB_HS,NW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.006849168787375845
+ethanol,nosequestration,LB_HS,SW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.011372768717412121
+ethanol,nosequestration,LB_HS,TX,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.029457120150495023
+ethanol,nosequestration,LB_HS,NCEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.7874123501123088
+ethanol,nosequestration,LB_HS,CEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.3359993207972738
+ethanol,nosequestration,LB_HS,SE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.020821690771056955
+ethanol,nosequestration,LB_HS,MIDAT,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.06152150320598587
+ethanol,nosequestration,LB_HS,NE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.0042211657967157114
+ethanol,nosequestration,LB_HS,TX,Bio_Ethanol_Non_CCS,1.7464216481017133e-06
+ethanol,nosequestration,LB_HS,NCEN,Bio_Ethanol_Non_CCS,2.013575667923145e-06
+ethanol,nosequestration,LB_HS,CEN,Bio_Ethanol_Non_CCS,2.240788062052381e-06
+ethanol,nosequestration,LB_HS,SE,Bio_Ethanol_Non_CCS,1.5492448360710006e-06
+ethanol,nosequestration,LB_HS,MIDAT,Bio_Ethanol_Non_CCS,1.2041063533418114e-06
+ethanol,nosequestration,LB_HS,CA,Ethylene,-0.00029601437830466585
+ethanol,nosequestration,LB_HS,NW,Ethylene,-0.07919735844500167
+ethanol,nosequestration,LB_HS,SW,Ethylene,-0.0023909684226264146
+ethanol,nosequestration,LB_HS,TX,Ethylene,-0.7793076703114381
+ethanol,nosequestration,LB_HS,NCEN,Ethylene,-0.00034769601265814606
+ethanol,nosequestration,LB_HS,CEN,Ethylene,-0.0007988372107561066
+ethanol,nosequestration,LB_HS,SE,Ethylene,-0.0002548091674819074
+ethanol,nosequestration,LB_HS,MIDAT,Ethylene,-0.00020644553869316647
+ethanol,nosequestration,LB_HS,NE,Ethylene,-0.0001910671889501366
+ethanol,nosequestration,LB_HS,CA,Ethanol to Diesel,-0.000968835024237086
+ethanol,nosequestration,LB_HS,NW,Ethanol to Diesel,-0.0015633670310340468
+ethanol,nosequestration,LB_HS,SW,Ethanol to Diesel,-0.001549713986527224
+ethanol,nosequestration,LB_HS,TX,Ethanol to Diesel,-0.0018594424808929138
+ethanol,nosequestration,LB_HS,NCEN,Ethanol to Diesel,-0.0010093387857711994
+ethanol,nosequestration,LB_HS,CEN,Ethanol to Diesel,-0.0013537310114439384
+ethanol,nosequestration,LB_HS,SE,Ethanol to Diesel,-0.0008857164227150476
+ethanol,nosequestration,LB_HS,MIDAT,Ethanol to Diesel,-0.0007501790901637579
+ethanol,nosequestration,LB_HS,NE,Ethanol to Diesel,-0.0007417917997263533
+ethanol,nosequestration,LB_LS,CA,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.008756086705578349
+ethanol,nosequestration,LB_LS,NW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.006840864224276456
+ethanol,nosequestration,LB_LS,SW,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.011356043650033856
+ethanol,nosequestration,LB_LS,TX,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.02941284827845456
+ethanol,nosequestration,LB_LS,NCEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.7859739052460591
+ethanol,nosequestration,LB_LS,CEN,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.3354118268305294
+ethanol,nosequestration,LB_LS,SE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.020790848342361685
+ethanol,nosequestration,LB_LS,MIDAT,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.06141612102599409
+ethanol,nosequestration,LB_LS,NE,DryMill_CCS_Fermentation_Exhaust_RETROFIT,0.004219292373421718
+ethanol,nosequestration,LB_LS,TX,Bio_Ethanol_Non_CCS,3.6808365251836983e-07
+ethanol,nosequestration,LB_LS,NCEN,Bio_Ethanol_Non_CCS,2.0114465609549154e-07
+ethanol,nosequestration,LB_LS,CEN,Bio_Ethanol_Non_CCS,1.8602261849778786e-07
+ethanol,nosequestration,LB_LS,SE,Bio_Ethanol_Non_CCS,1.302022018796644e-07
+ethanol,nosequestration,LB_LS,MIDAT,Bio_Ethanol_Non_CCS,1.2245333990961804e-07
+ethanol,nosequestration,LB_LS,CA,Ethylene,-2.5960151265789803e-05
+ethanol,nosequestration,LB_LS,NW,Ethylene,-0.6594740282324726
+ethanol,nosequestration,LB_LS,SW,Ethylene,-0.016973239835152566
+ethanol,nosequestration,LB_LS,TX,Ethylene,-7.259958117429922e-05
+ethanol,nosequestration,LB_LS,NCEN,Ethylene,-3.259669011450126e-05
+ethanol,nosequestration,LB_LS,CEN,Ethylene,-0.00011249188164235694
+ethanol,nosequestration,LB_LS,SE,Ethylene,-2.4959473532970237e-05
+ethanol,nosequestration,LB_LS,MIDAT,Ethylene,-1.707235103359278e-05
+ethanol,nosequestration,LB_LS,NE,Ethylene,-1.949927918211634e-05
+ethanol,nosequestration,LB_LS,CA,Ethanol to Diesel,-0.00024250707594776385
+ethanol,nosequestration,LB_LS,NW,Ethanol to Diesel,-0.002062166639541975
+ethanol,nosequestration,LB_LS,SW,Ethanol to Diesel,-0.1987662941826941
+ethanol,nosequestration,LB_LS,TX,Ethanol to Diesel,-0.0012988124165039644
+ethanol,nosequestration,LB_LS,NCEN,Ethanol to Diesel,-0.00024560807648871653
+ethanol,nosequestration,LB_LS,CEN,Ethanol to Diesel,-0.00071508573644684
+ethanol,nosequestration,LB_LS,SE,Ethanol to Diesel,-0.00022352769432572756
+ethanol,nosequestration,LB_LS,MIDAT,Ethanol to Diesel,-0.00012604068856300425
+ethanol,nosequestration,LB_LS,NE,Ethanol to Diesel,-0.00018933245794318544
+lf,sequestration,HB_HS,CA,Bio MeOH - Gasoline Non CCS,4.388949473688424e-07
+lf,sequestration,HB_HS,NW,Bio MeOH - Gasoline Non CCS,5.11160523161337e-07
+lf,sequestration,HB_HS,SW,Bio MeOH - Gasoline Non CCS,9.533663336458298e-07
+lf,sequestration,HB_HS,TX,Bio MeOH - Gasoline Non CCS,2.3048166011540307e-06
+lf,sequestration,HB_HS,NCEN,Bio MeOH - Gasoline Non CCS,1.0141781353982595e-05
+lf,sequestration,HB_HS,CEN,Bio MeOH - Gasoline Non CCS,3.852230086081649e-06
+lf,sequestration,HB_HS,SE,Bio MeOH - Gasoline Non CCS,1.2077174274688086e-05
+lf,sequestration,HB_HS,MIDAT,Bio MeOH - Gasoline Non CCS,2.8146487637365367e-05
+lf,sequestration,HB_HS,NE,Bio MeOH - Gasoline Non CCS,0.09759119374836336
+lf,sequestration,HB_HS,CA,Bio MeOH - Gasoline Mid CCS,6.611913651584906e-07
+lf,sequestration,HB_HS,NW,Bio MeOH - Gasoline Mid CCS,7.816292108069513e-07
+lf,sequestration,HB_HS,SW,Bio MeOH - Gasoline Mid CCS,1.6000663085624056e-06
+lf,sequestration,HB_HS,TX,Bio MeOH - Gasoline Mid CCS,3.952852437394656e-06
+lf,sequestration,HB_HS,NCEN,Bio MeOH - Gasoline Mid CCS,0.7721209266372439
+lf,sequestration,HB_HS,CEN,Bio MeOH - Gasoline Mid CCS,1.0180058704750527e-05
+lf,sequestration,HB_HS,SE,Bio MeOH - Gasoline Mid CCS,0.5075946195011628
+lf,sequestration,HB_HS,MIDAT,Bio MeOH - Gasoline Mid CCS,0.04263728328453132
+lf,sequestration,HB_HS,NE,Bio MeOH - Gasoline Mid CCS,0.006051355790360698
+lf,sequestration,HB_HS,CA,Bio MeOH - Gasoline High CCS,1.6333780542719163e-06
+lf,sequestration,HB_HS,NW,Bio MeOH - Gasoline High CCS,0.0578339110116066
+lf,sequestration,HB_HS,SW,Bio MeOH - Gasoline High CCS,1.752567249592853e-05
+lf,sequestration,HB_HS,TX,Bio MeOH - Gasoline High CCS,0.528394499852133
+lf,sequestration,HB_HS,NCEN,Bio MeOH - Gasoline High CCS,9.24984004858941e-06
+lf,sequestration,HB_HS,CEN,Bio MeOH - Gasoline High CCS,0.32301029367557343
+lf,sequestration,HB_HS,SE,Bio MeOH - Gasoline High CCS,2.4258042743039046e-06
+lf,sequestration,HB_HS,MIDAT,Bio MeOH - Gasoline High CCS,1.049617163945562e-06
+lf,sequestration,HB_HS,NE,Bio MeOH - Gasoline High CCS,7.135173399451172e-07
+lf,sequestration,HB_HS,CA,Bio FT (High Jetfuel) High CCS,0.04615089616907476
+lf,sequestration,HB_HS,NW,Bio FT (High Jetfuel) High CCS,5.1432056376018975e-06
+lf,sequestration,HB_HS,SW,Bio FT (High Jetfuel) High CCS,0.20439679297272995
+lf,sequestration,HB_HS,TX,Bio FT (High Jetfuel) High CCS,0.5068040245872669
+lf,sequestration,HB_HS,NCEN,Bio FT (High Jetfuel) High CCS,0.6020313623543344
+lf,sequestration,HB_HS,CEN,Bio FT (High Jetfuel) High CCS,0.5380657932357716
+lf,sequestration,HB_HS,SE,Bio FT (High Jetfuel) High CCS,0.33889404362959236
+lf,sequestration,HB_HS,MIDAT,Bio FT (High Jetfuel) High CCS,5.107443511789201e-06
+lf,sequestration,HB_HS,NE,Bio FT (High Jetfuel) High CCS,7.518383469674665e-06
+lf,sequestration,HB_HS,CA,Bio FT (High Diesel) Mid CCS,4.906869663500292e-07
+lf,sequestration,HB_HS,NW,Bio FT (High Diesel) Mid CCS,1.2911330890208972e-06
+lf,sequestration,HB_HS,SW,Bio FT (High Diesel) Mid CCS,1.4294660500023013e-06
+lf,sequestration,HB_HS,TX,Bio FT (High Diesel) Mid CCS,3.941437348630538e-06
+lf,sequestration,HB_HS,NCEN,Bio FT (High Diesel) Mid CCS,0.08263863373044432
+lf,sequestration,HB_HS,CEN,Bio FT (High Diesel) Mid CCS,0.4496834509737004
+lf,sequestration,HB_HS,SE,Bio FT (High Diesel) Mid CCS,1.7404064608936403e-06
+lf,sequestration,HB_HS,MIDAT,Bio FT (High Diesel) Mid CCS,1.1025908291406603e-06
+lf,sequestration,HB_HS,NE,Bio FT (High Diesel) Mid CCS,5.863192217686407e-07
+lf,sequestration,HB_HS,CA,Bio FT (High Diesel) High CCS,6.460308793167915e-07
+lf,sequestration,HB_HS,NW,Bio FT (High Diesel) High CCS,0.06405752994389591
+lf,sequestration,HB_HS,SW,Bio FT (High Diesel) High CCS,2.881047241972522e-06
+lf,sequestration,HB_HS,TX,Bio FT (High Diesel) High CCS,0.08265332986755543
+lf,sequestration,HB_HS,NCEN,Bio FT (High Diesel) High CCS,5.763562317493676e-06
+lf,sequestration,HB_HS,CEN,Bio FT (High Diesel) High CCS,1.123675932964412
+lf,sequestration,HB_HS,SE,Bio FT (High Diesel) High CCS,1.1234180491679557e-06
+lf,sequestration,HB_HS,MIDAT,Bio FT (High Diesel) High CCS,7.263951450731814e-07
+lf,sequestration,HB_HS,NE,Bio FT (High Diesel) High CCS,4.1930599348991653e-07
+lf,sequestration,HB_HS,CA,SFT CCS,3.588599064486217e-07
+lf,sequestration,HB_HS,NW,SFT CCS,5.30650916357512e-07
+lf,sequestration,HB_HS,SW,SFT CCS,5.867807334033957e-07
+lf,sequestration,HB_HS,TX,SFT CCS,1.3113526094051886e-06
+lf,sequestration,HB_HS,NCEN,SFT CCS,2.0642423197643955e-06
+lf,sequestration,HB_HS,CEN,SFT CCS,1.5973924899870472e-06
+lf,sequestration,HB_HS,SE,SFT CCS,1.9061130733526225e-06
+lf,sequestration,HB_HS,MIDAT,SFT CCS,1.7669811461441347e-06
+lf,sequestration,HB_HS,NE,SFT CCS,5.965665400013698e-07
+lf,sequestration,HB_HS,CA,Ethanol to Diesel,8.344757259146897e-05
+lf,sequestration,HB_HS,NW,Ethanol to Diesel,0.00022453309184599805
+lf,sequestration,HB_HS,SW,Ethanol to Diesel,0.00017444477596493507
+lf,sequestration,HB_HS,TX,Ethanol to Diesel,0.5342635891827087
+lf,sequestration,HB_HS,NCEN,Ethanol to Diesel,0.00027570623045644534
+lf,sequestration,HB_HS,CEN,Ethanol to Diesel,0.0004206898349485559
+lf,sequestration,HB_HS,SE,Ethanol to Diesel,0.00013132622664561503
+lf,sequestration,HB_HS,MIDAT,Ethanol to Diesel,8.858045682550518e-05
+lf,sequestration,HB_HS,NE,Ethanol to Diesel,5.996490705558225e-05
+lf,sequestration,HB_LS,CA,Bio MeOH - Gasoline Non CCS,9.295208683005969e-07
+lf,sequestration,HB_LS,NW,Bio MeOH - Gasoline Non CCS,6.733431933679931e-07
+lf,sequestration,HB_LS,SW,Bio MeOH - Gasoline Non CCS,1.3316547825060183e-06
+lf,sequestration,HB_LS,TX,Bio MeOH - Gasoline Non CCS,3.0627016365828518e-06
+lf,sequestration,HB_LS,NCEN,Bio MeOH - Gasoline Non CCS,1.2189150799406556e-05
+lf,sequestration,HB_LS,CEN,Bio MeOH - Gasoline Non CCS,4.899123213984634e-06
+lf,sequestration,HB_LS,SE,Bio MeOH - Gasoline Non CCS,2.0303878017385077e-05
+lf,sequestration,HB_LS,MIDAT,Bio MeOH - Gasoline Non CCS,0.04684119884862004
+lf,sequestration,HB_LS,NE,Bio MeOH - Gasoline Non CCS,0.06586370228827852
+lf,sequestration,HB_LS,CA,Bio MeOH - Gasoline Mid CCS,1.4936130710173244e-06
+lf,sequestration,HB_LS,NW,Bio MeOH - Gasoline Mid CCS,1.045764072284129e-06
+lf,sequestration,HB_LS,SW,Bio MeOH - Gasoline Mid CCS,2.638215284787151e-06
+lf,sequestration,HB_LS,TX,Bio MeOH - Gasoline Mid CCS,8.199523826441813e-06
+lf,sequestration,HB_LS,NCEN,Bio MeOH - Gasoline Mid CCS,1.143860066139832
+lf,sequestration,HB_LS,CEN,Bio MeOH - Gasoline Mid CCS,1.3273728948354933e-05
+lf,sequestration,HB_LS,SE,Bio MeOH - Gasoline Mid CCS,0.5596522639129734
+lf,sequestration,HB_LS,MIDAT,Bio MeOH - Gasoline Mid CCS,0.28329948044971104
+lf,sequestration,HB_LS,NE,Bio MeOH - Gasoline Mid CCS,0.03758618732909676
+lf,sequestration,HB_LS,CA,Bio MeOH - Gasoline High CCS,3.6068712730861987e-06
+lf,sequestration,HB_LS,NW,Bio MeOH - Gasoline High CCS,0.05776987631536169
+lf,sequestration,HB_LS,SW,Bio MeOH - Gasoline High CCS,0.00022421223465243567
+lf,sequestration,HB_LS,TX,Bio MeOH - Gasoline High CCS,0.026950391857609758
+lf,sequestration,HB_LS,NCEN,Bio MeOH - Gasoline High CCS,8.946315639299544e-06
+lf,sequestration,HB_LS,CEN,Bio MeOH - Gasoline High CCS,0.342206337944451
+lf,sequestration,HB_LS,SE,Bio MeOH - Gasoline High CCS,3.206330979582241e-06
+lf,sequestration,HB_LS,MIDAT,Bio MeOH - Gasoline High CCS,1.4229713594422928e-06
+lf,sequestration,HB_LS,NE,Bio MeOH - Gasoline High CCS,8.899277206196796e-07
+lf,sequestration,HB_LS,CA,Bio FT (High Jetfuel) High CCS,0.046145796678570765
+lf,sequestration,HB_LS,NW,Bio FT (High Jetfuel) High CCS,7.028923215232819e-06
+lf,sequestration,HB_LS,SW,Bio FT (High Jetfuel) High CCS,0.20416525175917494
+lf,sequestration,HB_LS,TX,Bio FT (High Jetfuel) High CCS,0.8876544934294558
+lf,sequestration,HB_LS,NCEN,Bio FT (High Jetfuel) High CCS,4.882372351716785e-05
+lf,sequestration,HB_LS,CEN,Bio FT (High Jetfuel) High CCS,2.975511763358058e-05
+lf,sequestration,HB_LS,SE,Bio FT (High Jetfuel) High CCS,0.3386408468464606
+lf,sequestration,HB_LS,MIDAT,Bio FT (High Jetfuel) High CCS,7.266182851951498e-06
+lf,sequestration,HB_LS,NE,Bio FT (High Jetfuel) High CCS,9.874442180727688e-06
+lf,sequestration,HB_LS,CA,Bio FT (High Diesel) Mid CCS,1.0318082337620276e-06
+lf,sequestration,HB_LS,NW,Bio FT (High Diesel) Mid CCS,1.7346712651973372e-06
+lf,sequestration,HB_LS,SW,Bio FT (High Diesel) Mid CCS,2.2998606078416646e-06
+lf,sequestration,HB_LS,TX,Bio FT (High Diesel) Mid CCS,2.42372786953987e-05
+lf,sequestration,HB_LS,NCEN,Bio FT (High Diesel) Mid CCS,0.30075056671275696
+lf,sequestration,HB_LS,CEN,Bio FT (High Diesel) Mid CCS,1.3261366671359407
+lf,sequestration,HB_LS,SE,Bio FT (High Diesel) Mid CCS,2.720577507304163e-06
+lf,sequestration,HB_LS,MIDAT,Bio FT (High Diesel) Mid CCS,1.5616140621533515e-06
+lf,sequestration,HB_LS,NE,Bio FT (High Diesel) Mid CCS,6.703249006388141e-07
+lf,sequestration,HB_LS,CA,Bio FT (High Diesel) High CCS,1.2351019287351454e-06
+lf,sequestration,HB_LS,NW,Bio FT (High Diesel) High CCS,0.06404503152268338
+lf,sequestration,HB_LS,SW,Bio FT (High Diesel) High CCS,6.821251876380543e-06
+lf,sequestration,HB_LS,TX,Bio FT (High Diesel) High CCS,0.2981413890957332
+lf,sequestration,HB_LS,NCEN,Bio FT (High Diesel) High CCS,7.0089404907830075e-06
+lf,sequestration,HB_LS,CEN,Bio FT (High Diesel) High CCS,0.8596804468551837
+lf,sequestration,HB_LS,SE,Bio FT (High Diesel) High CCS,1.3740667198044596e-06
+lf,sequestration,HB_LS,MIDAT,Bio FT (High Diesel) High CCS,8.358130211270093e-07
+lf,sequestration,HB_LS,NE,Bio FT (High Diesel) High CCS,4.380857341467058e-07
+lf,sequestration,HB_LS,CA,SFT CCS,1.218894778195571e-06
+lf,sequestration,HB_LS,NW,SFT CCS,2.9892764392653742e-06
+lf,sequestration,HB_LS,SW,SFT CCS,0.033643444627985505
+lf,sequestration,HB_LS,TX,SFT CCS,0.3300741811936207
+lf,sequestration,HB_LS,NCEN,SFT CCS,0.2929188389209956
+lf,sequestration,HB_LS,CEN,SFT CCS,0.0004883867385170912
+lf,sequestration,HB_LS,SE,SFT CCS,0.19795120470235725
+lf,sequestration,HB_LS,MIDAT,SFT CCS,0.06822928000166652
+lf,sequestration,HB_LS,NE,SFT CCS,2.0324964367751976e-05
+lf,sequestration,HB_LS,CA,Ethanol to Diesel,0.00023298522212159987
+lf,sequestration,HB_LS,NW,Ethanol to Diesel,0.007479802907207898
+lf,sequestration,HB_LS,SW,Ethanol to Diesel,0.0027319367738839195
+lf,sequestration,HB_LS,TX,Ethanol to Diesel,0.2063412778821749
+lf,sequestration,HB_LS,NCEN,Ethanol to Diesel,0.00034502778781368926
+lf,sequestration,HB_LS,CEN,Ethanol to Diesel,0.0008725722740938267
+lf,sequestration,HB_LS,SE,Ethanol to Diesel,0.000230390154773099
+lf,sequestration,HB_LS,MIDAT,Ethanol to Diesel,0.0001530094874637495
+lf,sequestration,HB_LS,NE,Ethanol to Diesel,0.00012965140174649956
+lf,sequestration,LB_HS,CA,Bio MeOH - Gasoline Non CCS,1.0439251705053729e-07
+lf,sequestration,LB_HS,NW,Bio MeOH - Gasoline Non CCS,1.626221308629626e-07
+lf,sequestration,LB_HS,SW,Bio MeOH - Gasoline Non CCS,1.6329029026074818e-07
+lf,sequestration,LB_HS,TX,Bio MeOH - Gasoline Non CCS,3.7414779137634784e-07
+lf,sequestration,LB_HS,NCEN,Bio MeOH - Gasoline Non CCS,4.1114982992118887e-07
+lf,sequestration,LB_HS,CEN,Bio MeOH - Gasoline Non CCS,4.930201039124643e-07
+lf,sequestration,LB_HS,SE,Bio MeOH - Gasoline Non CCS,4.4696831769061314e-07
+lf,sequestration,LB_HS,MIDAT,Bio MeOH - Gasoline Non CCS,2.7898803528951057e-07
+lf,sequestration,LB_HS,NE,Bio MeOH - Gasoline Non CCS,2.1258707738207182e-07
+lf,sequestration,LB_HS,CA,Bio MeOH - Gasoline Mid CCS,1.4493341780841287e-07
+lf,sequestration,LB_HS,NW,Bio MeOH - Gasoline Mid CCS,2.2757549073836442e-07
+lf,sequestration,LB_HS,SW,Bio MeOH - Gasoline Mid CCS,2.379262567971752e-07
+lf,sequestration,LB_HS,TX,Bio MeOH - Gasoline Mid CCS,4.73146447804314e-07
+lf,sequestration,LB_HS,NCEN,Bio MeOH - Gasoline Mid CCS,6.851115232377468e-07
+lf,sequestration,LB_HS,CEN,Bio MeOH - Gasoline Mid CCS,7.663732729166185e-07
+lf,sequestration,LB_HS,SE,Bio MeOH - Gasoline Mid CCS,4.78462633102949e-07
+lf,sequestration,LB_HS,MIDAT,Bio MeOH - Gasoline Mid CCS,3.530140730293562e-07
+lf,sequestration,LB_HS,NE,Bio MeOH - Gasoline Mid CCS,3.002325623545026e-07
+lf,sequestration,LB_HS,CA,Bio MeOH - Gasoline High CCS,2.00368064953528e-06
+lf,sequestration,LB_HS,NW,Bio MeOH - Gasoline High CCS,0.04327320931704605
+lf,sequestration,LB_HS,SW,Bio MeOH - Gasoline High CCS,1.2778183180658339e-05
+lf,sequestration,LB_HS,TX,Bio MeOH - Gasoline High CCS,0.4174153191202264
+lf,sequestration,LB_HS,NCEN,Bio MeOH - Gasoline High CCS,0.0001427340833588637
+lf,sequestration,LB_HS,CEN,Bio MeOH - Gasoline High CCS,0.4915438298910925
+lf,sequestration,LB_HS,SE,Bio MeOH - Gasoline High CCS,1.0397611456940457e-05
+lf,sequestration,LB_HS,MIDAT,Bio MeOH - Gasoline High CCS,5.3439743490020354e-06
+lf,sequestration,LB_HS,NE,Bio MeOH - Gasoline High CCS,1.9222029918253205e-06
+lf,sequestration,LB_HS,CA,Bio FT (High Jetfuel) High CCS,0.03428143188369372
+lf,sequestration,LB_HS,NW,Bio FT (High Jetfuel) High CCS,5.27826149015049e-05
+lf,sequestration,LB_HS,SW,Bio FT (High Jetfuel) High CCS,0.07117803779698577
+lf,sequestration,LB_HS,TX,Bio FT (High Jetfuel) High CCS,0.19944379913982685
+lf,sequestration,LB_HS,NCEN,Bio FT (High Jetfuel) High CCS,0.6187005859336355
+lf,sequestration,LB_HS,CEN,Bio FT (High Jetfuel) High CCS,1.8837602378051654e-05
+lf,sequestration,LB_HS,SE,Bio FT (High Jetfuel) High CCS,0.4721422877189593
+lf,sequestration,LB_HS,MIDAT,Bio FT (High Jetfuel) High CCS,0.23877525464425722
+lf,sequestration,LB_HS,NE,Bio FT (High Jetfuel) High CCS,0.09399536162774871
+lf,sequestration,LB_HS,CA,Bio FT (High Diesel) Mid CCS,2.502401532496155e-07
+lf,sequestration,LB_HS,NW,Bio FT (High Diesel) Mid CCS,4.708354664700881e-07
+lf,sequestration,LB_HS,SW,Bio FT (High Diesel) Mid CCS,4.338532672245724e-07
+lf,sequestration,LB_HS,TX,Bio FT (High Diesel) Mid CCS,5.241346300496549e-07
+lf,sequestration,LB_HS,NCEN,Bio FT (High Diesel) Mid CCS,7.004529918802589e-07
+lf,sequestration,LB_HS,CEN,Bio FT (High Diesel) Mid CCS,6.455439267036981e-07
+lf,sequestration,LB_HS,SE,Bio FT (High Diesel) Mid CCS,5.398727439061161e-07
+lf,sequestration,LB_HS,MIDAT,Bio FT (High Diesel) Mid CCS,4.955115383760617e-07
+lf,sequestration,LB_HS,NE,Bio FT (High Diesel) Mid CCS,3.8384078835145173e-07
+lf,sequestration,LB_HS,CA,Bio FT (High Diesel) High CCS,9.0214963185837e-07
+lf,sequestration,LB_HS,NW,Bio FT (High Diesel) High CCS,0.03771588046695464
+lf,sequestration,LB_HS,SW,Bio FT (High Diesel) High CCS,3.976897098045735e-06
+lf,sequestration,LB_HS,TX,Bio FT (High Diesel) High CCS,7.08279489383397e-05
+lf,sequestration,LB_HS,NCEN,Bio FT (High Diesel) High CCS,3.617097724739167e-05
+lf,sequestration,LB_HS,CEN,Bio FT (High Diesel) High CCS,0.8727934681507099
+lf,sequestration,LB_HS,SE,Bio FT (High Diesel) High CCS,2.526059472718675e-06
+lf,sequestration,LB_HS,MIDAT,Bio FT (High Diesel) High CCS,1.8703445038947784e-06
+lf,sequestration,LB_HS,NE,Bio FT (High Diesel) High CCS,8.460279948249285e-07
+lf,sequestration,LB_HS,CA,SFT CCS,2.3145504277664662e-06
+lf,sequestration,LB_HS,NW,SFT CCS,1.7972252261472714e-05
+lf,sequestration,LB_HS,SW,SFT CCS,6.612114769369133e-06
+lf,sequestration,LB_HS,TX,SFT CCS,0.00016196848475417448
+lf,sequestration,LB_HS,NCEN,SFT CCS,0.28242391201627176
+lf,sequestration,LB_HS,CEN,SFT CCS,0.0016293457131600843
+lf,sequestration,LB_HS,SE,SFT CCS,0.23680688960919682
+lf,sequestration,LB_HS,MIDAT,SFT CCS,0.01749604571082375
+lf,sequestration,LB_HS,NE,SFT CCS,0.0026064342843290407
+lf,sequestration,LB_HS,CA,Ethanol to Diesel,0.00018642389364793185
+lf,sequestration,LB_HS,NW,Ethanol to Diesel,0.0005531894491996188
+lf,sequestration,LB_HS,SW,Ethanol to Diesel,0.0004031381181200966
+lf,sequestration,LB_HS,TX,Ethanol to Diesel,0.2153681228396982
+lf,sequestration,LB_HS,NCEN,Ethanol to Diesel,0.00042658776996011105
+lf,sequestration,LB_HS,CEN,Ethanol to Diesel,0.0008287366319002465
+lf,sequestration,LB_HS,SE,Ethanol to Diesel,0.000277957322638978
+lf,sequestration,LB_HS,MIDAT,Ethanol to Diesel,0.00021094869102380887
+lf,sequestration,LB_HS,NE,Ethanol to Diesel,0.00016981907210549059
+lf,sequestration,LB_LS,CA,Bio MeOH - Gasoline Non CCS,2.3228791821019767e-07
+lf,sequestration,LB_LS,NW,Bio MeOH - Gasoline Non CCS,3.069195820898058e-07
+lf,sequestration,LB_LS,SW,Bio MeOH - Gasoline Non CCS,3.6886977707895933e-07
+lf,sequestration,LB_LS,TX,Bio MeOH - Gasoline Non CCS,6.307128809234149e-07
+lf,sequestration,LB_LS,NCEN,Bio MeOH - Gasoline Non CCS,8.394688514068575e-07
+lf,sequestration,LB_LS,CEN,Bio MeOH - Gasoline Non CCS,1.045189535051846e-06
+lf,sequestration,LB_LS,SE,Bio MeOH - Gasoline Non CCS,1.1525925817434375e-06
+lf,sequestration,LB_LS,MIDAT,Bio MeOH - Gasoline Non CCS,5.450058606503722e-07
+lf,sequestration,LB_LS,NE,Bio MeOH - Gasoline Non CCS,4.401608557629769e-07
+lf,sequestration,LB_LS,CA,Bio MeOH - Gasoline Mid CCS,2.8412314842984234e-07
+lf,sequestration,LB_LS,NW,Bio MeOH - Gasoline Mid CCS,4.1005913709337056e-07
+lf,sequestration,LB_LS,SW,Bio MeOH - Gasoline Mid CCS,5.099338239559423e-07
+lf,sequestration,LB_LS,TX,Bio MeOH - Gasoline Mid CCS,1.0777748420248857e-06
+lf,sequestration,LB_LS,NCEN,Bio MeOH - Gasoline Mid CCS,1.1574235024023085e-06
+lf,sequestration,LB_LS,CEN,Bio MeOH - Gasoline Mid CCS,1.5434115844027506e-06
+lf,sequestration,LB_LS,SE,Bio MeOH - Gasoline Mid CCS,1.2755679201995785e-06
+lf,sequestration,LB_LS,MIDAT,Bio MeOH - Gasoline Mid CCS,6.357072420821189e-07
+lf,sequestration,LB_LS,NE,Bio MeOH - Gasoline Mid CCS,5.835532478645726e-07
+lf,sequestration,LB_LS,CA,Bio MeOH - Gasoline High CCS,1.112003272561793e-05
+lf,sequestration,LB_LS,NW,Bio MeOH - Gasoline High CCS,0.04329337216003285
+lf,sequestration,LB_LS,SW,Bio MeOH - Gasoline High CCS,0.08349048229233455
+lf,sequestration,LB_LS,TX,Bio MeOH - Gasoline High CCS,0.6435557773450218
+lf,sequestration,LB_LS,NCEN,Bio MeOH - Gasoline High CCS,0.6355830140380755
+lf,sequestration,LB_LS,CEN,Bio MeOH - Gasoline High CCS,0.2896916332735258
+lf,sequestration,LB_LS,SE,Bio MeOH - Gasoline High CCS,0.03243081213676654
+lf,sequestration,LB_LS,MIDAT,Bio MeOH - Gasoline High CCS,0.0001092886293034625
+lf,sequestration,LB_LS,NE,Bio MeOH - Gasoline High CCS,6.810457501486669e-06
+lf,sequestration,LB_LS,CA,Bio FT (High Jetfuel) High CCS,0.03427215053637583
+lf,sequestration,LB_LS,NW,Bio FT (High Jetfuel) High CCS,1.290116148041658e-05
+lf,sequestration,LB_LS,SW,Bio FT (High Jetfuel) High CCS,2.411265996909825e-05
+lf,sequestration,LB_LS,TX,Bio FT (High Jetfuel) High CCS,2.7052528939652906e-05
+lf,sequestration,LB_LS,NCEN,Bio FT (High Jetfuel) High CCS,3.232161369479005e-05
+lf,sequestration,LB_LS,CEN,Bio FT (High Jetfuel) High CCS,2.2371118475906592e-05
+lf,sequestration,LB_LS,SE,Bio FT (High Jetfuel) High CCS,0.4445225985986717
+lf,sequestration,LB_LS,MIDAT,Bio FT (High Jetfuel) High CCS,0.1924034538734339
+lf,sequestration,LB_LS,NE,Bio FT (High Jetfuel) High CCS,0.07140688141417632
+lf,sequestration,LB_LS,CA,Bio FT (High Diesel) Mid CCS,4.1248065689028107e-07
+lf,sequestration,LB_LS,NW,Bio FT (High Diesel) Mid CCS,7.078532712336041e-07
+lf,sequestration,LB_LS,SW,Bio FT (High Diesel) Mid CCS,7.468047452788235e-07
+lf,sequestration,LB_LS,TX,Bio FT (High Diesel) Mid CCS,1.248562552718595e-06
+lf,sequestration,LB_LS,NCEN,Bio FT (High Diesel) Mid CCS,1.6190474747958498e-06
+lf,sequestration,LB_LS,CEN,Bio FT (High Diesel) Mid CCS,1.9196570658376915e-06
+lf,sequestration,LB_LS,SE,Bio FT (High Diesel) Mid CCS,1.1177042952141775e-06
+lf,sequestration,LB_LS,MIDAT,Bio FT (High Diesel) Mid CCS,8.655444524911689e-07
+lf,sequestration,LB_LS,NE,Bio FT (High Diesel) Mid CCS,6.046200519085868e-07
+lf,sequestration,LB_LS,CA,Bio FT (High Diesel) High CCS,2.0460517094165562e-06
+lf,sequestration,LB_LS,NW,Bio FT (High Diesel) High CCS,0.037747532551401626
+lf,sequestration,LB_LS,SW,Bio FT (High Diesel) High CCS,1.7726816773114193e-05
+lf,sequestration,LB_LS,TX,Bio FT (High Diesel) High CCS,0.010342203528161743
+lf,sequestration,LB_LS,NCEN,Bio FT (High Diesel) High CCS,0.11953819440296751
+lf,sequestration,LB_LS,CEN,Bio FT (High Diesel) High CCS,1.1412429986355266
+lf,sequestration,LB_LS,SE,Bio FT (High Diesel) High CCS,9.048847314854556e-06
+lf,sequestration,LB_LS,MIDAT,Bio FT (High Diesel) High CCS,4.984684633448399e-06
+lf,sequestration,LB_LS,NE,Bio FT (High Diesel) High CCS,1.6046102741000349e-06
+lf,sequestration,LB_LS,CA,SFT CCS,5.0945387707158774e-06
+lf,sequestration,LB_LS,NW,SFT CCS,0.12048674231362709
+lf,sequestration,LB_LS,SW,SFT CCS,0.07921763323389638
+lf,sequestration,LB_LS,TX,SFT CCS,0.6332531176746937
+lf,sequestration,LB_LS,NCEN,SFT CCS,0.5876316005115583
+lf,sequestration,LB_LS,CEN,SFT CCS,0.4685870237092675
+lf,sequestration,LB_LS,SE,SFT CCS,0.471235588764901
+lf,sequestration,LB_LS,MIDAT,SFT CCS,0.19797884570604887
+lf,sequestration,LB_LS,NE,SFT CCS,0.07160138653804571
+lf,sequestration,LB_LS,CA,Ethanol to Diesel,7.127174085577496e-05
+lf,sequestration,LB_LS,NW,Ethanol to Diesel,8.129278338257195e-05
+lf,sequestration,LB_LS,SW,Ethanol to Diesel,8.176705090209853e-05
+lf,sequestration,LB_LS,TX,Ethanol to Diesel,8.485262035899534e-05
+lf,sequestration,LB_LS,NCEN,Ethanol to Diesel,6.866914861424673e-05
+lf,sequestration,LB_LS,CEN,Ethanol to Diesel,7.559517259734067e-05
+lf,sequestration,LB_LS,SE,Ethanol to Diesel,6.617724428883448e-05
+lf,sequestration,LB_LS,MIDAT,Ethanol to Diesel,6.105215465896304e-05
+lf,sequestration,LB_LS,NE,Ethanol to Diesel,6.517975268849575e-05
+lf,nosequestration,HB_HS,CA,Bio MeOH - Gasoline Non CCS,4.176258358073063e-07
+lf,nosequestration,HB_HS,NW,Bio MeOH - Gasoline Non CCS,4.84470364380624e-07
+lf,nosequestration,HB_HS,SW,Bio MeOH - Gasoline Non CCS,9.917244908673838e-07
+lf,nosequestration,HB_HS,TX,Bio MeOH - Gasoline Non CCS,2.1620000660732953e-06
+lf,nosequestration,HB_HS,NCEN,Bio MeOH - Gasoline Non CCS,5.9906503752991e-06
+lf,nosequestration,HB_HS,CEN,Bio MeOH - Gasoline Non CCS,3.1311325075530937e-06
+lf,nosequestration,HB_HS,SE,Bio MeOH - Gasoline Non CCS,8.299068504211858e-06
+lf,nosequestration,HB_HS,MIDAT,Bio MeOH - Gasoline Non CCS,1.051359663291185e-05
+lf,nosequestration,HB_HS,NE,Bio MeOH - Gasoline Non CCS,0.0865860889389638
+lf,nosequestration,HB_HS,CA,Bio MeOH - Gasoline Mid CCS,6.705566326821273e-07
+lf,nosequestration,HB_HS,NW,Bio MeOH - Gasoline Mid CCS,7.389742787415168e-07
+lf,nosequestration,HB_HS,SW,Bio MeOH - Gasoline Mid CCS,1.5824820702938549e-06
+lf,nosequestration,HB_HS,TX,Bio MeOH - Gasoline Mid CCS,5.085369720241587e-06
+lf,nosequestration,HB_HS,NCEN,Bio MeOH - Gasoline Mid CCS,2.1025001096309556e-05
+lf,nosequestration,HB_HS,CEN,Bio MeOH - Gasoline Mid CCS,6.316631226927263e-06
+lf,nosequestration,HB_HS,SE,Bio MeOH - Gasoline Mid CCS,0.35165696268725344
+lf,nosequestration,HB_HS,MIDAT,Bio MeOH - Gasoline Mid CCS,0.20037152017736118
+lf,nosequestration,HB_HS,NE,Bio MeOH - Gasoline Mid CCS,0.017057013789964413
+lf,nosequestration,HB_HS,CA,Bio MeOH - Gasoline High CCS,2.382930128523876e-06
+lf,nosequestration,HB_HS,NW,Bio MeOH - Gasoline High CCS,0.05785574990574712
+lf,nosequestration,HB_HS,SW,Bio MeOH - Gasoline High CCS,0.18204866561014768
+lf,nosequestration,HB_HS,TX,Bio MeOH - Gasoline High CCS,0.8520979997960232
+lf,nosequestration,HB_HS,NCEN,Bio MeOH - Gasoline High CCS,1.573068872327228e-05
+lf,nosequestration,HB_HS,CEN,Bio MeOH - Gasoline High CCS,0.5624991661039254
+lf,nosequestration,HB_HS,SE,Bio MeOH - Gasoline High CCS,4.986853410787197e-06
+lf,nosequestration,HB_HS,MIDAT,Bio MeOH - Gasoline High CCS,1.7774773836644507e-06
+lf,nosequestration,HB_HS,NE,Bio MeOH - Gasoline High CCS,8.208397185368445e-07
+lf,nosequestration,HB_HS,CA,Bio FT (High Jetfuel) High CCS,0.04614974199477898
+lf,nosequestration,HB_HS,NW,Bio FT (High Jetfuel) High CCS,4.808369668615903e-06
+lf,nosequestration,HB_HS,SW,Bio FT (High Jetfuel) High CCS,9.370826698743255e-05
+lf,nosequestration,HB_HS,TX,Bio FT (High Jetfuel) High CCS,0.14338930554779455
+lf,nosequestration,HB_HS,NCEN,Bio FT (High Jetfuel) High CCS,1.3333156420988923
+lf,nosequestration,HB_HS,CEN,Bio FT (High Jetfuel) High CCS,0.09887711199039413
+lf,nosequestration,HB_HS,SE,Bio FT (High Jetfuel) High CCS,0.5136045545412055
+lf,nosequestration,HB_HS,MIDAT,Bio FT (High Jetfuel) High CCS,1.1975623505016577e-05
+lf,nosequestration,HB_HS,NE,Bio FT (High Jetfuel) High CCS,7.339008630709758e-06
+lf,nosequestration,HB_HS,CA,Bio FT (High Diesel) Mid CCS,5.699711091935979e-07
+lf,nosequestration,HB_HS,NW,Bio FT (High Diesel) Mid CCS,1.373589126259681e-06
+lf,nosequestration,HB_HS,SW,Bio FT (High Diesel) Mid CCS,1.7271642829292078e-06
+lf,nosequestration,HB_HS,TX,Bio FT (High Diesel) Mid CCS,7.3507441865684e-06
+lf,nosequestration,HB_HS,NCEN,Bio FT (High Diesel) Mid CCS,0.24126763127029727
+lf,nosequestration,HB_HS,CEN,Bio FT (High Diesel) Mid CCS,8.000313758416083e-06
+lf,nosequestration,HB_HS,SE,Bio FT (High Diesel) Mid CCS,2.5554080872544325e-06
+lf,nosequestration,HB_HS,MIDAT,Bio FT (High Diesel) Mid CCS,1.7158262222954076e-06
+lf,nosequestration,HB_HS,NE,Bio FT (High Diesel) Mid CCS,7.447843276802423e-07
+lf,nosequestration,HB_HS,CA,Bio FT (High Diesel) High CCS,9.046105467866231e-07
+lf,nosequestration,HB_HS,NW,Bio FT (High Diesel) High CCS,0.06405634081069177
+lf,nosequestration,HB_HS,SW,Bio FT (High Diesel) High CCS,5.558315445066306e-06
+lf,nosequestration,HB_HS,TX,Bio FT (High Diesel) High CCS,0.08294816680339213
+lf,nosequestration,HB_HS,NCEN,Bio FT (High Diesel) High CCS,1.4427425012280697e-05
+lf,nosequestration,HB_HS,CEN,Bio FT (High Diesel) High CCS,1.775297321158328
+lf,nosequestration,HB_HS,SE,Bio FT (High Diesel) High CCS,1.83663882688751e-06
+lf,nosequestration,HB_HS,MIDAT,Bio FT (High Diesel) High CCS,1.0616217019450266e-06
+lf,nosequestration,HB_HS,NE,Bio FT (High Diesel) High CCS,5.077628987645891e-07
+lf,nosequestration,HB_HS,CA,SFT CCS,4.5372538192551733e-07
+lf,nosequestration,HB_HS,NW,SFT CCS,6.997882482823462e-07
+lf,nosequestration,HB_HS,SW,SFT CCS,8.355174044186122e-07
+lf,nosequestration,HB_HS,TX,SFT CCS,4.748615361312299e-06
+lf,nosequestration,HB_HS,NCEN,SFT CCS,1.934530849693121e-05
+lf,nosequestration,HB_HS,CEN,SFT CCS,3.5171407842225713e-06
+lf,nosequestration,HB_HS,SE,SFT CCS,7.5730043907085975e-06
+lf,nosequestration,HB_HS,MIDAT,SFT CCS,1.643157977422102e-05
+lf,nosequestration,HB_HS,NE,SFT CCS,1.187716038842272e-06
+lf,nosequestration,HB_HS,CA,Ethanol to Diesel,9.260822996032597e-05
+lf,nosequestration,HB_HS,NW,Ethanol to Diesel,0.0003202035879739281
+lf,nosequestration,HB_HS,SW,Ethanol to Diesel,0.00022083098200491563
+lf,nosequestration,HB_HS,TX,Ethanol to Diesel,0.3870388432742859
+lf,nosequestration,HB_HS,NCEN,Ethanol to Diesel,0.0003712718691359493
+lf,nosequestration,HB_HS,CEN,Ethanol to Diesel,0.0004353471334981285
+lf,nosequestration,HB_HS,SE,Ethanol to Diesel,0.00014584686534308434
+lf,nosequestration,HB_HS,MIDAT,Ethanol to Diesel,9.529802172278828e-05
+lf,nosequestration,HB_HS,NE,Ethanol to Diesel,6.286588777484455e-05
+lf,nosequestration,HB_LS,CA,Bio MeOH - Gasoline Non CCS,3.1169823811930277e-06
+lf,nosequestration,HB_LS,NW,Bio MeOH - Gasoline Non CCS,3.453495894311498e-06
+lf,nosequestration,HB_LS,SW,Bio MeOH - Gasoline Non CCS,6.426218326340144e-06
+lf,nosequestration,HB_LS,TX,Bio MeOH - Gasoline Non CCS,1.526071378505816e-05
+lf,nosequestration,HB_LS,NCEN,Bio MeOH - Gasoline Non CCS,6.623199739629316e-05
+lf,nosequestration,HB_LS,CEN,Bio MeOH - Gasoline Non CCS,2.7079685291181528e-05
+lf,nosequestration,HB_LS,SE,Bio MeOH - Gasoline Non CCS,8.579560241129788e-05
+lf,nosequestration,HB_LS,MIDAT,Bio MeOH - Gasoline Non CCS,0.00018757005012351671
+lf,nosequestration,HB_LS,NE,Bio MeOH - Gasoline Non CCS,0.03081706968606999
+lf,nosequestration,HB_LS,CA,Bio MeOH - Gasoline Mid CCS,4.912216643111148e-06
+lf,nosequestration,HB_LS,NW,Bio MeOH - Gasoline Mid CCS,5.335107174574405e-06
+lf,nosequestration,HB_LS,SW,Bio MeOH - Gasoline Mid CCS,1.297137878823041e-05
+lf,nosequestration,HB_LS,TX,Bio MeOH - Gasoline Mid CCS,3.142340757994429e-05
+lf,nosequestration,HB_LS,NCEN,Bio MeOH - Gasoline Mid CCS,0.39719553687287124
+lf,nosequestration,HB_LS,CEN,Bio MeOH - Gasoline Mid CCS,6.351039813076069e-05
+lf,nosequestration,HB_LS,SE,Bio MeOH - Gasoline Mid CCS,0.5581658833571334
+lf,nosequestration,HB_LS,MIDAT,Bio MeOH - Gasoline Mid CCS,0.3294107341485604
+lf,nosequestration,HB_LS,NE,Bio MeOH - Gasoline Mid CCS,0.07222107948992486
+lf,nosequestration,HB_LS,CA,Bio MeOH - Gasoline High CCS,1.725750314749847e-05
+lf,nosequestration,HB_LS,NW,Bio MeOH - Gasoline High CCS,0.055815165193813895
+lf,nosequestration,HB_LS,SW,Bio MeOH - Gasoline High CCS,0.03454687976552482
+lf,nosequestration,HB_LS,TX,Bio MeOH - Gasoline High CCS,0.9696026733205956
+lf,nosequestration,HB_LS,NCEN,Bio MeOH - Gasoline High CCS,7.170554608801333e-05
+lf,nosequestration,HB_LS,CEN,Bio MeOH - Gasoline High CCS,0.34174930378129253
+lf,nosequestration,HB_LS,SE,Bio MeOH - Gasoline High CCS,2.9763565625084343e-05
+lf,nosequestration,HB_LS,MIDAT,Bio MeOH - Gasoline High CCS,1.2893194640654712e-05
+lf,nosequestration,HB_LS,NE,Bio MeOH - Gasoline High CCS,6.15911313063533e-06
+lf,nosequestration,HB_LS,CA,Bio FT (High Jetfuel) High CCS,0.0461061549681885
+lf,nosequestration,HB_LS,NW,Bio FT (High Jetfuel) High CCS,5.3845971788003146e-05
+lf,nosequestration,HB_LS,SW,Bio FT (High Jetfuel) High CCS,0.16547617379174595
+lf,nosequestration,HB_LS,TX,Bio FT (High Jetfuel) High CCS,0.005511037900554314
+lf,nosequestration,HB_LS,NCEN,Bio FT (High Jetfuel) High CCS,0.48671721836681103
+lf,nosequestration,HB_LS,CEN,Bio FT (High Jetfuel) High CCS,0.0005132536792310253
+lf,nosequestration,HB_LS,SE,Bio FT (High Jetfuel) High CCS,0.3392936862331215
+lf,nosequestration,HB_LS,MIDAT,Bio FT (High Jetfuel) High CCS,0.00015754266180402647
+lf,nosequestration,HB_LS,NE,Bio FT (High Jetfuel) High CCS,0.0003654360070334982
+lf,nosequestration,HB_LS,CA,Bio FT (High Diesel) Mid CCS,4.102459315242506e-06
+lf,nosequestration,HB_LS,NW,Bio FT (High Diesel) Mid CCS,1.132730689461e-05
+lf,nosequestration,HB_LS,SW,Bio FT (High Diesel) Mid CCS,1.702721586583247e-05
+lf,nosequestration,HB_LS,TX,Bio FT (High Diesel) Mid CCS,5.168782331623946e-05
+lf,nosequestration,HB_LS,NCEN,Bio FT (High Diesel) Mid CCS,0.7157781080542844
+lf,nosequestration,HB_LS,CEN,Bio FT (High Diesel) Mid CCS,0.0003487105797795745
+lf,nosequestration,HB_LS,SE,Bio FT (High Diesel) Mid CCS,2.2254693826229926e-05
+lf,nosequestration,HB_LS,MIDAT,Bio FT (High Diesel) Mid CCS,1.321845892655233e-05
+lf,nosequestration,HB_LS,NE,Bio FT (High Diesel) Mid CCS,4.6671372101509005e-06
+lf,nosequestration,HB_LS,CA,Bio FT (High Diesel) High CCS,5.591749288628541e-06
+lf,nosequestration,HB_LS,NW,Bio FT (High Diesel) High CCS,0.06652312264028148
+lf,nosequestration,HB_LS,SW,Bio FT (High Diesel) High CCS,0.00017921514864786521
+lf,nosequestration,HB_LS,TX,Bio FT (High Diesel) High CCS,0.08775535669236863
+lf,nosequestration,HB_LS,NCEN,Bio FT (High Diesel) High CCS,8.225513571782816e-05
+lf,nosequestration,HB_LS,CEN,Bio FT (High Diesel) High CCS,2.1858666571240604
+lf,nosequestration,HB_LS,SE,Bio FT (High Diesel) High CCS,1.526902407544463e-05
+lf,nosequestration,HB_LS,MIDAT,Bio FT (High Diesel) High CCS,8.401623533768055e-06
+lf,nosequestration,HB_LS,NE,Bio FT (High Diesel) High CCS,3.393740663435204e-06
+lf,nosequestration,HB_LS,CA,SFT CCS,7.926891801979963e-06
+lf,nosequestration,HB_LS,NW,SFT CCS,2.3237295228961928e-05
+lf,nosequestration,HB_LS,SW,SFT CCS,0.07505896681494342
+lf,nosequestration,HB_LS,TX,SFT CCS,0.5094808774833045
+lf,nosequestration,HB_LS,NCEN,SFT CCS,0.4979148003218356
+lf,nosequestration,HB_LS,CEN,SFT CCS,0.28643548321722984
+lf,nosequestration,HB_LS,SE,SFT CCS,0.2890325486454348
+lf,nosequestration,HB_LS,MIDAT,SFT CCS,0.09393802202633351
+lf,nosequestration,HB_LS,NE,SFT CCS,0.006776080384194237
+lf,nosequestration,HB_LS,CA,Ethanol to Diesel,0.0013110632392888683
+lf,nosequestration,HB_LS,NW,Ethanol to Diesel,0.15465194023963547
+lf,nosequestration,HB_LS,SW,Ethanol to Diesel,0.022320934228397354
+lf,nosequestration,HB_LS,TX,Ethanol to Diesel,0.03441877724372855
+lf,nosequestration,HB_LS,NCEN,Ethanol to Diesel,0.0010957874021747548
+lf,nosequestration,HB_LS,CEN,Ethanol to Diesel,0.0025555983905218337
+lf,nosequestration,HB_LS,SE,Ethanol to Diesel,0.0009874198933912657
+lf,nosequestration,HB_LS,MIDAT,Ethanol to Diesel,0.0006553496844467196
+lf,nosequestration,HB_LS,NE,Ethanol to Diesel,0.000675686670574091
+lf,nosequestration,LB_HS,CA,Bio MeOH - Gasoline Non CCS,7.540012689590733e-07
+lf,nosequestration,LB_HS,NW,Bio MeOH - Gasoline Non CCS,1.0915604167402293e-06
+lf,nosequestration,LB_HS,SW,Bio MeOH - Gasoline Non CCS,1.1834671437910857e-06
+lf,nosequestration,LB_HS,TX,Bio MeOH - Gasoline Non CCS,2.020336457663412e-06
+lf,nosequestration,LB_HS,NCEN,Bio MeOH - Gasoline Non CCS,2.811420255086817e-06
+lf,nosequestration,LB_HS,CEN,Bio MeOH - Gasoline Non CCS,2.9773648358088687e-06
+lf,nosequestration,LB_HS,SE,Bio MeOH - Gasoline Non CCS,2.8722270606975207e-06
+lf,nosequestration,LB_HS,MIDAT,Bio MeOH - Gasoline Non CCS,1.9198482914115235e-06
+lf,nosequestration,LB_HS,NE,Bio MeOH - Gasoline Non CCS,1.4459810936224516e-06
+lf,nosequestration,LB_HS,CA,Bio MeOH - Gasoline Mid CCS,1.0524680676836424e-06
+lf,nosequestration,LB_HS,NW,Bio MeOH - Gasoline Mid CCS,1.6218833069906608e-06
+lf,nosequestration,LB_HS,SW,Bio MeOH - Gasoline Mid CCS,1.7029967757550277e-06
+lf,nosequestration,LB_HS,TX,Bio MeOH - Gasoline Mid CCS,3.453196062264739e-06
+lf,nosequestration,LB_HS,NCEN,Bio MeOH - Gasoline Mid CCS,4.139799252851542e-06
+lf,nosequestration,LB_HS,CEN,Bio MeOH - Gasoline Mid CCS,4.627190314247959e-06
+lf,nosequestration,LB_HS,SE,Bio MeOH - Gasoline Mid CCS,4.1762218064413995e-06
+lf,nosequestration,LB_HS,MIDAT,Bio MeOH - Gasoline Mid CCS,2.5954594074257994e-06
+lf,nosequestration,LB_HS,NE,Bio MeOH - Gasoline Mid CCS,2.0599950042344315e-06
+lf,nosequestration,LB_HS,CA,Bio MeOH - Gasoline High CCS,1.6970007381995543e-05
+lf,nosequestration,LB_HS,NW,Bio MeOH - Gasoline High CCS,0.042743179686569
+lf,nosequestration,LB_HS,SW,Bio MeOH - Gasoline High CCS,0.0001654184848225207
+lf,nosequestration,LB_HS,TX,Bio MeOH - Gasoline High CCS,0.4323019108493362
+lf,nosequestration,LB_HS,NCEN,Bio MeOH - Gasoline High CCS,0.535125527302558
+lf,nosequestration,LB_HS,CEN,Bio MeOH - Gasoline High CCS,0.2895789014468276
+lf,nosequestration,LB_HS,SE,Bio MeOH - Gasoline High CCS,0.00010016302742201015
+lf,nosequestration,LB_HS,MIDAT,Bio MeOH - Gasoline High CCS,5.191236139638194e-05
+lf,nosequestration,LB_HS,NE,Bio MeOH - Gasoline High CCS,1.567768168272317e-05
+lf,nosequestration,LB_HS,CA,Bio FT (High Jetfuel) High CCS,0.034262376912428096
+lf,nosequestration,LB_HS,NW,Bio FT (High Jetfuel) High CCS,0.0002039479271333829
+lf,nosequestration,LB_HS,SW,Bio FT (High Jetfuel) High CCS,0.07100182817270899
+lf,nosequestration,LB_HS,TX,Bio FT (High Jetfuel) High CCS,0.16251249290804826
+lf,nosequestration,LB_HS,NCEN,Bio FT (High Jetfuel) High CCS,0.08215179270271357
+lf,nosequestration,LB_HS,CEN,Bio FT (High Jetfuel) High CCS,0.00015495038732673042
+lf,nosequestration,LB_HS,SE,Bio FT (High Jetfuel) High CCS,0.47212250123994
+lf,nosequestration,LB_HS,MIDAT,Bio FT (High Jetfuel) High CCS,0.23860650246670104
+lf,nosequestration,LB_HS,NE,Bio FT (High Jetfuel) High CCS,0.07311808431514256
+lf,nosequestration,LB_HS,CA,Bio FT (High Diesel) Mid CCS,1.9048544784143901e-06
+lf,nosequestration,LB_HS,NW,Bio FT (High Diesel) Mid CCS,3.5773300614308748e-06
+lf,nosequestration,LB_HS,SW,Bio FT (High Diesel) Mid CCS,3.402320874973342e-06
+lf,nosequestration,LB_HS,TX,Bio FT (High Diesel) Mid CCS,4.8710176020806525e-06
+lf,nosequestration,LB_HS,NCEN,Bio FT (High Diesel) Mid CCS,6.374321308304415e-06
+lf,nosequestration,LB_HS,CEN,Bio FT (High Diesel) Mid CCS,6.534972861052715e-06
+lf,nosequestration,LB_HS,SE,Bio FT (High Diesel) Mid CCS,5.033079029106714e-06
+lf,nosequestration,LB_HS,MIDAT,Bio FT (High Diesel) Mid CCS,4.048157639719348e-06
+lf,nosequestration,LB_HS,NE,Bio FT (High Diesel) Mid CCS,2.8046640057869523e-06
+lf,nosequestration,LB_HS,CA,Bio FT (High Diesel) High CCS,7.886466876863588e-06
+lf,nosequestration,LB_HS,NW,Bio FT (High Diesel) High CCS,0.038177823034688675
+lf,nosequestration,LB_HS,SW,Bio FT (High Diesel) High CCS,7.540270184884455e-05
+lf,nosequestration,LB_HS,TX,Bio FT (High Diesel) High CCS,0.03780686058259476
+lf,nosequestration,LB_HS,NCEN,Bio FT (High Diesel) High CCS,0.12565496555872474
+lf,nosequestration,LB_HS,CEN,Bio FT (High Diesel) High CCS,1.1410748982745915
+lf,nosequestration,LB_HS,SE,Bio FT (High Diesel) High CCS,3.0219796973072995e-05
+lf,nosequestration,LB_HS,MIDAT,Bio FT (High Diesel) High CCS,1.9186399668956143e-05
+lf,nosequestration,LB_HS,NE,Bio FT (High Diesel) High CCS,6.8372281541138e-06
+lf,nosequestration,LB_HS,CA,SFT CCS,2.3539193629924712e-05
+lf,nosequestration,LB_HS,NW,SFT CCS,0.1010403780484446
+lf,nosequestration,LB_HS,SW,SFT CCS,0.0412160516231305
+lf,nosequestration,LB_HS,TX,SFT CCS,0.37316489856134166
+lf,nosequestration,LB_HS,NCEN,SFT CCS,0.42482862801215543
+lf,nosequestration,LB_HS,CEN,SFT CCS,0.14128578224821906
+lf,nosequestration,LB_HS,SE,SFT CCS,0.3776629841944407
+lf,nosequestration,LB_HS,MIDAT,SFT CCS,0.10735792859802605
+lf,nosequestration,LB_HS,NE,SFT CCS,0.07277462810645184
+lf,nosequestration,LB_HS,CA,Ethanol to Diesel,0.0009208451270233507
+lf,nosequestration,LB_HS,NW,Ethanol to Diesel,0.0014859278166685817
+lf,nosequestration,LB_HS,SW,Ethanol to Diesel,0.001472951056757325
+lf,nosequestration,LB_HS,TX,Ethanol to Diesel,0.0017673375803674896
+lf,nosequestration,LB_HS,NCEN,Ethanol to Diesel,0.0009593425909895964
+lf,nosequestration,LB_HS,CEN,Ethanol to Diesel,0.0012866758261244377
+lf,nosequestration,LB_HS,SE,Ethanol to Diesel,0.0008418436899759689
+lf,nosequestration,LB_HS,MIDAT,Ethanol to Diesel,0.0007130200109312523
+lf,nosequestration,LB_HS,NE,Ethanol to Diesel,0.0007050481732757181
+lf,nosequestration,LB_LS,CA,Bio MeOH - Gasoline Non CCS,6.52425750533759e-08
+lf,nosequestration,LB_LS,NW,Bio MeOH - Gasoline Non CCS,9.21293449154933e-08
+lf,nosequestration,LB_LS,SW,Bio MeOH - Gasoline Non CCS,9.643283282119995e-08
+lf,nosequestration,LB_LS,TX,Bio MeOH - Gasoline Non CCS,1.8425614310733736e-07
+lf,nosequestration,LB_LS,NCEN,Bio MeOH - Gasoline Non CCS,2.1332686554472374e-07
+lf,nosequestration,LB_LS,CEN,Bio MeOH - Gasoline Non CCS,2.337394565634492e-07
+lf,nosequestration,LB_LS,SE,Bio MeOH - Gasoline Non CCS,2.6033947609832503e-07
+lf,nosequestration,LB_LS,MIDAT,Bio MeOH - Gasoline Non CCS,1.6035352224452615e-07
+lf,nosequestration,LB_LS,NE,Bio MeOH - Gasoline Non CCS,1.2377843416906102e-07
+lf,nosequestration,LB_LS,CA,Bio MeOH - Gasoline Mid CCS,9.87689086078032e-08
+lf,nosequestration,LB_LS,NW,Bio MeOH - Gasoline Mid CCS,1.4201264765936894e-07
+lf,nosequestration,LB_LS,SW,Bio MeOH - Gasoline Mid CCS,1.4217361826733488e-07
+lf,nosequestration,LB_LS,TX,Bio MeOH - Gasoline Mid CCS,2.857555209982227e-07
+lf,nosequestration,LB_LS,NCEN,Bio MeOH - Gasoline Mid CCS,2.996448674190363e-07
+lf,nosequestration,LB_LS,CEN,Bio MeOH - Gasoline Mid CCS,4.0213380003285533e-07
+lf,nosequestration,LB_LS,SE,Bio MeOH - Gasoline Mid CCS,3.9361599204798994e-07
+lf,nosequestration,LB_LS,MIDAT,Bio MeOH - Gasoline Mid CCS,2.2462769301735037e-07
+lf,nosequestration,LB_LS,NE,Bio MeOH - Gasoline Mid CCS,1.6558923571939744e-07
+lf,nosequestration,LB_LS,CA,Bio MeOH - Gasoline High CCS,0.020317360146871542
+lf,nosequestration,LB_LS,NW,Bio MeOH - Gasoline High CCS,0.035265287021568274
+lf,nosequestration,LB_LS,SW,Bio MeOH - Gasoline High CCS,0.06520448339698345
+lf,nosequestration,LB_LS,TX,Bio MeOH - Gasoline High CCS,0.6222093125314007
+lf,nosequestration,LB_LS,NCEN,Bio MeOH - Gasoline High CCS,0.6352731610543159
+lf,nosequestration,LB_LS,CEN,Bio MeOH - Gasoline High CCS,0.2894321548710248
+lf,nosequestration,LB_LS,SE,Bio MeOH - Gasoline High CCS,0.5528559393637126
+lf,nosequestration,LB_LS,MIDAT,Bio MeOH - Gasoline High CCS,0.12636502735810054
+lf,nosequestration,LB_LS,NE,Bio MeOH - Gasoline High CCS,2.585042672395864e-06
+lf,nosequestration,LB_LS,CA,Bio FT (High Jetfuel) High CCS,0.016988085417394126
+lf,nosequestration,LB_LS,NW,Bio FT (High Jetfuel) High CCS,3.0978234707544307e-06
+lf,nosequestration,LB_LS,SW,Bio FT (High Jetfuel) High CCS,4.410047106394122e-06
+lf,nosequestration,LB_LS,TX,Bio FT (High Jetfuel) High CCS,5.138118901201114e-06
+lf,nosequestration,LB_LS,NCEN,Bio FT (High Jetfuel) High CCS,6.337185455710551e-06
+lf,nosequestration,LB_LS,CEN,Bio FT (High Jetfuel) High CCS,4.442767411188293e-06
+lf,nosequestration,LB_LS,SE,Bio FT (High Jetfuel) High CCS,4.3601802308203196e-05
+lf,nosequestration,LB_LS,MIDAT,Bio FT (High Jetfuel) High CCS,0.08481259543315295
+lf,nosequestration,LB_LS,NE,Bio FT (High Jetfuel) High CCS,0.07140793415087221
+lf,nosequestration,LB_LS,CA,Bio FT (High Diesel) Mid CCS,1.8834906477352744e-07
+lf,nosequestration,LB_LS,NW,Bio FT (High Diesel) Mid CCS,3.2048733289732467e-07
+lf,nosequestration,LB_LS,SW,Bio FT (High Diesel) Mid CCS,2.964597522671196e-07
+lf,nosequestration,LB_LS,TX,Bio FT (High Diesel) Mid CCS,4.234917878156431e-07
+lf,nosequestration,LB_LS,NCEN,Bio FT (High Diesel) Mid CCS,5.092701175582171e-07
+lf,nosequestration,LB_LS,CEN,Bio FT (High Diesel) Mid CCS,5.64366263394218e-07
+lf,nosequestration,LB_LS,SE,Bio FT (High Diesel) Mid CCS,4.3753608790781114e-07
+lf,nosequestration,LB_LS,MIDAT,Bio FT (High Diesel) Mid CCS,3.8594487417844986e-07
+lf,nosequestration,LB_LS,NE,Bio FT (High Diesel) Mid CCS,2.5158206806280836e-07
+lf,nosequestration,LB_LS,CA,Bio FT (High Diesel) High CCS,1.2096933029318645e-06
+lf,nosequestration,LB_LS,NW,Bio FT (High Diesel) High CCS,0.04839546099506655
+lf,nosequestration,LB_LS,SW,Bio FT (High Diesel) High CCS,0.024266713720427338
+lf,nosequestration,LB_LS,TX,Bio FT (High Diesel) High CCS,0.03786614626800265
+lf,nosequestration,LB_LS,NCEN,Bio FT (High Diesel) High CCS,0.1196210141280056
+lf,nosequestration,LB_LS,CEN,Bio FT (High Diesel) High CCS,1.1416704807602298
+lf,nosequestration,LB_LS,SE,Bio FT (High Diesel) High CCS,4.2940352158355474e-06
+lf,nosequestration,LB_LS,MIDAT,Bio FT (High Diesel) High CCS,2.931248192372261e-06
+lf,nosequestration,LB_LS,NE,Bio FT (High Diesel) High CCS,7.263656728253847e-07
+lf,nosequestration,LB_LS,CA,SFT CCS,2.2460389446808074e-06
+lf,nosequestration,LB_LS,NW,SFT CCS,0.2272100083414028
+lf,nosequestration,LB_LS,SW,SFT CCS,0.14423518753624207
+lf,nosequestration,LB_LS,TX,SFT CCS,1.197374888352659
+lf,nosequestration,LB_LS,NCEN,SFT CCS,0.7593298390112034
+lf,nosequestration,LB_LS,CEN,SFT CCS,0.9313233797423144
+lf,nosequestration,LB_LS,SE,SFT CCS,0.4384808737444978
+lf,nosequestration,LB_LS,MIDAT,SFT CCS,0.2131843552244921
+lf,nosequestration,LB_LS,NE,SFT CCS,0.09507435871388648
+lf,nosequestration,LB_LS,CA,Ethanol to Diesel,0.00023049482478301988
+lf,nosequestration,LB_LS,NW,Ethanol to Diesel,0.0019600200794017255
+lf,nosequestration,LB_LS,SW,Ethanol to Diesel,0.1889206818867369
+lf,nosequestration,LB_LS,TX,Ethanol to Diesel,0.0012344775475028873
+lf,nosequestration,LB_LS,NCEN,Ethanol to Diesel,0.00023344222156946622
+lf,nosequestration,LB_LS,CEN,Ethanol to Diesel,0.0006796649577460337
+lf,nosequestration,LB_LS,SE,Ethanol to Diesel,0.00021245556046727007
+lf,nosequestration,LB_LS,MIDAT,Ethanol to Diesel,0.00011979743812555227
+lf,nosequestration,LB_LS,NE,Ethanol to Diesel,0.00017995413762175388

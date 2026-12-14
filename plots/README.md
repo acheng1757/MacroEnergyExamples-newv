@@ -28,11 +28,16 @@ the extra comparison figures. Follow it for any new case.
 | Liquid fuel by fuel type | `<case>/plots/lf_by_fuel.py` (one copy per case, e.g. `10_31_SCENARIO_26w/baseline/HB_HS/1c_HB_HS_CCfermflue_blend_jet_diesel_gasoline_ethylene/plots/lf_by_fuel.py`) |
 | Ethanol-levers analysis + biomass utilization | `macro/10_31_SCENARIO_26w/ethanol_levers_analysis/` (has its own README) |
 
-Results layout on disk. Both are supported via `find_results_dir()`, which
-tries `results_001` first:
+Results layout on disk. All are supported via `find_results_dir()` (in
+`c_lf_lcoe_by_fuel_plot.py`, `biomass_utilization.py`) and `_results_rel()` (in
+`run_case_plots.py`). The rule is `$MACRO_RESULTS` if set (e.g.
+`MACRO_RESULTS=results_001`). Otherwise it uses the newest `<case>/results_NNN/results`,
+and if there is none, `<case>/<case>/results`:
 
 - `10_31_SCENARIO_26w`: `<case>/<case>/results/`
 - `12_12_SCENARIO_26w` (downloaded from della): `<case>/results_001/results/`
+  (first run) and `<case>/results_002/results/`. The second run comes from della
+  `MacroEnergyExamples.jl_12_13`, where it is still named results_001.
 
 ---
 
@@ -135,6 +140,21 @@ inward.
 The two `bs_matrix_ethylene_*` folders also contain the LF and ethylene LCOE
 figures for each B/S case (`4_<BS>_..._lcoe_by_fuel.png`, `..._ethylene_lcoe.png`; see 3c).
 
+**12_12 results_002 figures** (in `plots/12_12_SCENARIO_26w/results_002/`; rebuild with
+`step1_annual_flows.py`, then `make_results_002.sh`). There are six folders:
+`tech_options_HB_HS_{sequestration,nosequestration}` (1 Blend, 2 + Jet,
+3 + Diesel + Gasoline, 4 + Ethylene with that sequestration setting),
+`bs_matrix_ethylene_{sequestration,nosequestration}` and
+`bs_matrix_no_corn_{sequestration,nosequestration}` (the LB noseq panels show
+"case not run"). Each folder holds:
+- the five balance panels and `summary_all_plots`;
+- `by_zone/`, from `plots/scripts/byzone_grid.py`: 2x2 grids of ethylene, ethanol
+  (with per-zone DryMill Retirement), LF, biomass utilization, and CO2 storage
+  and H2 price by zone, plus `byzone_values.csv`;
+- `lcoe/`: LF LCOE by fuel, ethanol LCOE (`ethanol_lcoe_matrix`) and ethylene LCOE
+  (ethylene cases only);
+- `logs/` (in the results_002 root): one log per step.
+
 In 12_12, case 4 (`..._blend_ethylene_*`) includes every liquid-fuel option
 plus ethylene, despite its shorter name.
 
@@ -195,6 +215,10 @@ CO2 emitted  = co2_sink × (end-use C + process emitted + captured − biogenic 
 | Script | What |
 |---|---|
 | `system_cost_compare.py` (`baseline/HB_HS/plots_1c_HB_HS_CCfermflue/`) | discounted fixed/variable/total cost + by type |
+| `plots/10_31_SCENARIO_26w/ethylene_by_zone/ethylene_by_zone_grid.py [--out DIR]` | ethylene production by zone and route, 2x2 B/S grid, sequestration + nosequestration (10_31 1c cases) |
+| `plots/10_31_SCENARIO_26w/co2_storage_h2_price_by_zone/price_by_zone_grid.py [--out DIR]` | zonal CO2 storage price + H2 price ($/kg), 2x2 B/S grid, seq vs noseq paired bars, CO2 cap price per panel (10_31 1c cases) |
+| `plots/10_31_SCENARIO_26w/ethanol_lf_by_zone/ethanol_lf_by_zone_grid.py [--set baseline\|no_corn] [--fuels ethanol,lf] [--out DIR]` | ethanol (+prod/−cons, per-zone DryMill Retirement) and LF production by zone, 2x2 B/S grid, seq + noseq (10_31 1c cases) |
+| `plots/10_31_SCENARIO_26w/biomass_by_zone/biomass_by_zone_grid.py [--out DIR]` | biomass used (by feedstock) vs available by zone, 2x2 B/S grid, seq + noseq (10_31 1c cases; reuses `biomass_utilization.utilization`) |
 | `co2_price_storage_compare.py` (`baseline/plots_1c_.../`) | CO2 cap price vs. time-weighted captured-CO2 node dual (zone min–max whiskers) |
 | `h2_price_by_zone_LB.py` (`baseline/plots_1c_.../`) | zonal H2 price, time-weighted, $/MWh and $/kg (33.33 MWh/t LHV) |
 | `ethanol_levers_analysis/biomass_utilization.py <case_dir> --out DIR` | biomass used vs. available per supply node |
@@ -266,8 +290,9 @@ version of a plot.
 ## 6. Known gaps / open items
 
 - **Results path (resolved 2026-12-13).** The standard scripts now use
-  `find_results_dir(case_dir)`, which tries `<case>/results_001/results` first
-  and then `<case>/<case>/results`. One-off scripts inside individual 10_31
+  `find_results_dir(case_dir)`: `$MACRO_RESULTS`, then the newest
+  `<case>/results_NNN/results`, then `<case>/<case>/results` (rule changed
+  2026-12-13 for results_002). One-off scripts inside individual 10_31
   case folders, and the `ethanol_levers_analysis/` scripts other than
   `biomass_utilization.py`, still only read `<case>/<case>/results` (see the
   CHANGELOG entry for the list).
@@ -277,4 +302,5 @@ version of a plot.
 - Ethanol balance panels with no existing dry mills (no-corn cases have no
   `existing_drymill.json`) have no DryMill Retirement segment and no 90% line.
   That's expected.
-- The `*_byZone.py` templates don't have the DryMill Retirement segment.
+- The `*_byZone.py` templates don't have the DryMill Retirement segment. `ethanol_lf_by_zone_grid.py` has a per-zone version (zone existing − zone
+  deployed DryMill capacity); reuse it for new by-zone ethanol plots.

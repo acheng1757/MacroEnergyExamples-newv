@@ -29,14 +29,19 @@ from matplotlib.patches import Patch
 
 
 def find_results_dir(case_dir):
-    """MACRO results folder of a case: <case>/results_001/results (della
-    download layout, 12_12_SCENARIO_26w on) or <case>/<case>/results (10_31)."""
+    """MACRO results folder of a case: $MACRO_RESULTS (e.g. results_001) if set,
+    else the newest <case>/results_NNN/results (della download layout,
+    12_12_SCENARIO_26w on), else <case>/<case>/results (10_31)."""
+    import glob as _glob
     case_dir = os.path.normpath(case_dir)
-    for cand in (os.path.join(case_dir, "results_001", "results"),
-                 os.path.join(case_dir, os.path.basename(case_dir), "results")):
+    pref = os.environ.get("MACRO_RESULTS")
+    cands = ([os.path.join(case_dir, pref, "results")] if pref else []) + \
+        [os.path.join(p, "results") for p in sorted(_glob.glob(os.path.join(case_dir, "results_[0-9][0-9][0-9]")), reverse=True)] + \
+        [os.path.join(case_dir, os.path.basename(case_dir), "results")]
+    for cand in cands:
         if os.path.isdir(cand):
             return cand
-    raise FileNotFoundError(f"no results_001/results or <case>/results in {case_dir}")
+    raise FileNotFoundError(f"no results_NNN/results or <case>/results in {case_dir}")
 
 PREFIX = {"Biomass_Corn": "biocorn", "Biomass_Agri": "bioagri",
           "Biomass_Herb": "bioherb", "Biomass_Wood": "biowood"}

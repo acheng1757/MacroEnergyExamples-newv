@@ -1,0 +1,79 @@
+#!/bin/zsh
+# All 12_12 figures for the results_002 runs (della MacroEnergyExamples.jl_12_13), six comparison folders in
+# plots/12_12_SCENARIO_26w/results_002/<folder>/:
+#   energy balance panels + summary_all_plots     (run_case_plots.py, build_summary.py)
+#   by-zone grids: ethylene, ethanol, LF, biomass, CO2 storage / H2 price   (byzone_grid.py)
+#   lcoe/: LF LCOE by fuel, ethylene LCOE (ethylene cases), ethanol LCOE   (Python Codes/lcoe)
+# Needs Step 1 on each case (step1_annual_flows.py). Results folder: $MACRO_RESULTS, else newest results_NNN.
+set -u
+export MACRO_RESULTS=${MACRO_RESULTS:-results_002}
+PY=~/miniconda3/bin/python
+RUN=${0:A:h}/../scripts
+LC="/Users/abbie/Desktop/Dolphyn_to_Macro/Dolphyn vs. Macro/Python Codes/lcoe"
+MB=/Users/abbie/MacroEnergyExamples.jl/macro
+OUT=/Users/abbie/MacroEnergyExamples.jl/plots/12_12_SCENARIO_26w/$MACRO_RESULTS
+LOG=$OUT/logs; mkdir -p $LOG
+
+make() {  # folder title subtitle case1 label1 [case2 label2 ...]   (case NONE = not run)
+  local folder=$1 title=$2 sub=$3; shift 3
+  local d=$OUT/$folder; mkdir -p $d/lcoe
+  echo "=== $folder"
+  local -a run=() dirs=() eth=() lfd=()
+  local first=""
+  for c l in "$@"; do
+    [[ $c == NONE ]] && continue
+    run+=($c $l); dirs+=($MB/$c)
+    [[ $c == *ethylene* ]] && eth+=($MB/$c)
+    [[ -f $MB/$c/assets/ethanol_upgrade.json ]] && lfd+=($MB/$c)  # LF LCOE needs ethanol upgrading
+    [[ -z $first ]] && first=${c:t}
+  done
+  if [[ ${ONLY:-} == byzone ]]; then  # ONLY=byzone ./make_results_002.sh  -> just the by-zone grids
+    $PY $RUN/byzone_grid.py "$@" --out $d/by_zone --title "$title" --sub "$sub" > $LOG/${folder}_byzone.log 2>&1 \
+      || echo "  by-zone FAILED (see log)"
+    return
+  fi
+  # energy balance
+  (cd $RUN && $PY run_case_plots.py "${run[@]}" --out $d) > $LOG/${folder}_balance.log 2>&1 || echo "  balance FAILED (see log)"
+  for n in ethanol_balance ethylene_balance captured_co2_balance co2_emission_balance; do
+    for e in png pdf; do [[ -f $d/${first}_$n.$e ]] && mv $d/${first}_$n.$e $d/$n.$e; done
+  done
+  for e in png pdf; do [[ -f $d/${first}_lf_balance.$e ]] && mv $d/${first}_lf_balance.$e $d/liquid_fuels_balance.$e; done
+  $PY $RUN/build_summary.py $d "$title" "$sub" >> $LOG/${folder}_balance.log 2>&1 || echo "  summary FAILED"
+  # by zone
+  $PY $RUN/byzone_grid.py "$@" --out $d/by_zone --title "$title" --sub "$sub" > $LOG/${folder}_byzone.log 2>&1 \
+    || echo "  by-zone FAILED (see log)"
+  # LCOE
+  $PY "$LC/liquid_fuels/c_lf_lcoe_by_fuel_plot.py" "${lfd[@]}" --out $d/lcoe > $LOG/${folder}_lcoe_lf.log 2>&1 \
+    || echo "  LF LCOE FAILED (see log)"
+  $PY "$LC/ethanol/c_ethanol_lcoe_plot.py" "${dirs[@]}" --out $d/lcoe > $LOG/${folder}_lcoe_ethanol.log 2>&1 \
+    || echo "  ethanol LCOE FAILED (see log)"
+  if (( ${#eth} )); then
+    $PY "$LC/ethylene/c_ethylene_lcoe_plot.py" "${eth[@]}" --out $d/lcoe > $LOG/${folder}_lcoe_ethylene.log 2>&1 \
+      || echo "  ethylene LCOE FAILED (see log)"
+  fi
+}
+
+R=12_12_SCENARIO_26w; B=$R/baseline; N=$R/no_corn
+for s in sequestration nosequestration; do
+  [[ $s == sequestration ]] && t="" || t=", no ethylene sequestration"
+  make tech_options_HB_HS_$s "HB-HS technology options$t" \
+    "1 blend, 2 + jet, 3 + diesel/gasoline, 4 + ethylene ($s)" \
+    $B/HB_HS/1_HB_HS_CCfermflue_blend "Blend" \
+    $B/HB_HS/2_HB_HS_CCfermflue_blend_jet "+ Jet" \
+    $B/HB_HS/3_HB_HS_CCfermflue_blend_jet_diesel_gasoline "+ Diesel + Gasoline" \
+    $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_$s "+ Ethylene"
+
+  make bs_matrix_ethylene_$s "Biomass / storage cases$t" "4_XX_XX_CCfermflue_blend_ethylene_$s" \
+    $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_$s HB-HS $B/HB_LS/4_HB_LS_CCfermflue_blend_ethylene_$s HB-LS \
+    $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_$s LB-HS $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_$s LB-LS
+done
+
+make bs_matrix_no_corn_sequestration "No corn: biomass / storage cases" "1_XX_XX_CCfermflue_ethylene_nocorn_sequestration" \
+  $N/HB_HS/1_HB_HS_CCfermflue_ethylene_nocorn_sequestration HB-HS $N/HB_LS/1_HB_LS_CCfermflue_ethylene_nocorn_sequestration HB-LS \
+  $N/LB_HS/1_LB_HS_CCfermflue_ethylene_nocorn_sequestration LB-HS $N/LB_LS/1_LB_LS_CCfermflue_ethylene_nocorn_sequestration LB-LS
+
+make bs_matrix_no_corn_nosequestration "No corn: biomass / storage cases, no ethylene sequestration" \
+  "1_XX_XX_CCfermflue_ethylene_nocorn_nosequestration (LB cases not run)" \
+  $N/HB_HS/1_HB_HS_CCfermflue_ethylene_nocorn_nosequestration HB-HS $N/HB_LS/1_HB_LS_CCfermflue_ethylene_nocorn_nosequestration HB-LS \
+  NONE LB-HS NONE LB-LS
+echo ALL DONE

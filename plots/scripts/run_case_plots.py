@@ -29,10 +29,18 @@ os.makedirs(html_dir, exist_ok=True)
 # Step_1 definitions only (no processing loop), scenario list overridden to this one case
 s1 = open(f"{PC}/Step_1_Process_Macro_Flows_and_Balance_Demand.py").read()
 mk = '_scenarios_baseline   = globals().get("_scenarios_baseline"'
-def _results_rel(c):   # <case>/results_001/results (12_12) or <case>/<case>/results (10_31)
-    for r in (f"{c}/results_001/results", f"{c}/{os.path.basename(c)}/results"):
-        if os.path.isdir(os.path.join(MB, r)): return r
-    raise FileNotFoundError(f"no results_001/results or <case>/results in {c}")
+def _results_rel(c):
+    """Results folder of a case, relative to macro/: $MACRO_RESULTS (e.g. results_001) if set,
+    else the newest <case>/results_NNN/results (della layout, 12_12 on), else <case>/<case>/results (10_31)."""
+    import glob as _g
+    pref = os.environ.get("MACRO_RESULTS")
+    cands = ([f"{c}/{pref}/results"] if pref else []) + \
+        [os.path.relpath(p, MB) + "/results" for p in sorted(_g.glob(os.path.join(MB, c, "results_[0-9][0-9][0-9]")), reverse=True)] + \
+        [f"{c}/{os.path.basename(c)}/results"]
+    for r in cands:
+        if os.path.isdir(os.path.join(MB, r)):
+            print("results:", r); return r
+    raise FileNotFoundError(f"no results_NNN/results or <case>/results in {c}")
 _scen = ", ".join(f'({l!r}, "{_results_rel(c)}", "system")' for c, l in pairs)
 s1 = s1.replace(mk, f'_scenarios_baseline = [{_scen}]\n'
                     '_scenarios_fixed_om = []\n_scenarios_corn_price = []\n' + mk, 1)
