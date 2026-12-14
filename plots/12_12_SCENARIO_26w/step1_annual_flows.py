@@ -11,6 +11,9 @@ CASES = [
   + [f"no_corn/{bs}/1_{bs}_CCfermflue_ethylene_nocorn_sequestration" for bs in ("HB_HS", "HB_LS", "LB_HS", "LB_LS")] \
   + [f"no_corn/{bs}/1_{bs}_CCfermflue_ethylene_nocorn_nosequestration" for bs in ("HB_HS", "HB_LS")]
 
+if sys.argv[1:]:  # optional: case paths relative to 12_12_SCENARIO_26w, overriding the list above
+    CASES = sys.argv[1:]
+
 MB = "/Users/abbie/MacroEnergyExamples.jl/macro"
 sys.path.insert(0, f"{PC}/lcoe/liquid_fuels")
 from c_lf_lcoe_by_fuel_plot import find_results_dir  # $MACRO_RESULTS, else newest results_NNN
