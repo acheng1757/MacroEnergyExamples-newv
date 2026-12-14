@@ -35,7 +35,8 @@ Entry template:
   `plots/12_12_SCENARIO_26w/results_002/<6 folders>/`. The results_001 and 10_31
   figures were not redone.
 
-## 2026-12-13: Ethanol balance: capacity line labelled "Existing Capacity"
+## 2026-12-13: Ethanol balance: capacity line labelled "Existing Capacity 2025"
+- Update: the label is now "Existing Capacity 2025" (user request, same day).
 - What: the red dashed line's legend label changed from "90% Existing Capacity"
   to "Existing Capacity". The line itself is unchanged: it is still drawn at
   0.9 × nameplate existing dry-mill capacity (DRYMILL_AVAILABILITY), which is the
