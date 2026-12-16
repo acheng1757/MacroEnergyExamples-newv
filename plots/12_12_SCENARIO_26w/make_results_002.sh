@@ -16,6 +16,7 @@ LOG=$OUT/logs; mkdir -p $LOG
 
 make() {  # folder title subtitle case1 label1 [case2 label2 ...]   (case NONE = not run)
   local folder=$1 title=$2 sub=$3; shift 3
+  [[ -n ${FOLDERS:-} && $folder != ${~FOLDERS} ]] && return  # FOLDERS='ethylene_1.5x*' -> only matching folders
   local d=$OUT/$folder; mkdir -p $d/lcoe
   echo "=== $folder"
   local -a run=() dirs=() eth=() lfd=()
@@ -33,6 +34,8 @@ make() {  # folder title subtitle case1 label1 [case2 label2 ...]   (case NONE =
     return
   fi
   # energy balance
+  # nosequestration folders: no ethylene product carbon in the captured-CO2 panel
+  [[ $folder == *nosequestration* ]] && export CO2_ETHYLENE_NOT_STORED=1 || export CO2_ETHYLENE_NOT_STORED=0
   (cd $RUN && $PY run_case_plots.py "${run[@]}" --out $d) > $LOG/${folder}_balance.log 2>&1 || echo "  balance FAILED (see log)"
   for n in ethanol_balance ethylene_balance captured_co2_balance co2_emission_balance; do
     for e in png pdf; do [[ -f $d/${first}_$n.$e ]] && mv $d/${first}_$n.$e $d/$n.$e; done
@@ -77,4 +80,21 @@ make bs_matrix_no_corn_nosequestration "No corn: biomass / storage cases, no eth
   "1_XX_XX_CCfermflue_ethylene_nocorn_nosequestration (LB cases not run)" \
   $N/HB_HS/1_HB_HS_CCfermflue_ethylene_nocorn_nosequestration HB-HS $N/HB_LS/1_HB_LS_CCfermflue_ethylene_nocorn_nosequestration HB-LS \
   NONE LB-HS NONE LB-LS
+
+# 1.5x ethylene demand cases (della 12_13 only; results_003 locally). Only 4 were run:
+# HB-HS seq + noseq, LB-HS noseq, LB-LS noseq.
+X=_1.5xethylene
+make ethylene_1.5x_HB_HS "HB-HS: 1x vs 1.5x ethylene demand" "4_HB_HS_CCfermflue_blend_ethylene, sequestration and nosequestration" \
+  $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_sequestration "Seq 1x" $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_sequestration$X "Seq 1.5x" \
+  $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_nosequestration "No-seq 1x" $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_nosequestration$X "No-seq 1.5x"
+
+make ethylene_1.5x_bs_matrix_nosequestration "Biomass / storage cases, 1.5x ethylene demand, no ethylene sequestration" \
+  "4_XX_XX_CCfermflue_blend_ethylene_nosequestration_1.5xethylene (HB-LS not run)" \
+  $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_nosequestration$X HB-HS NONE HB-LS \
+  $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_nosequestration$X LB-HS $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_nosequestration$X LB-LS
+
+make ethylene_1.5x_LB_nosequestration "Low biomass: 1x vs 1.5x ethylene demand, no ethylene sequestration" \
+  "4_LB_XX_CCfermflue_blend_ethylene_nosequestration" \
+  $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_nosequestration "LB-HS 1x" $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_nosequestration$X "LB-HS 1.5x" \
+  $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_nosequestration "LB-LS 1x" $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_nosequestration$X "LB-LS 1.5x"
 echo ALL DONE

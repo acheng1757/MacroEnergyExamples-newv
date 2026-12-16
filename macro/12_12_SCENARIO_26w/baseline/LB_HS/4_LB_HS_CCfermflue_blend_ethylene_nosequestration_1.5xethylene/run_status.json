@@ -1,0 +1,8 @@
+{
+    "status": "OK",
+    "case_path": "/scratch/gpfs/JENKINS/ac8256/ABBIE_ETHANOL/MacroEnergyExamples.jl_12_13/macro/12_12_SCENARIO_26w/baseline/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_nosequestration_1.5xethylene",
+    "timestamp": "2026-12-13T21:57:46.603",
+    "elapsed_seconds": 6979.319,
+    "output_path": "/scratch/gpfs/JENKINS/ac8256/ABBIE_ETHANOL/MacroEnergyExamples.jl_12_13/macro/12_12_SCENARIO_26w/baseline/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_nosequestration_1.5xethylene/results_002",
+    "termination_status": "OPTIMAL"
+}

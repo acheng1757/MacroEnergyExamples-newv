@@ -16,6 +16,75 @@ Entry template:
 
 ---
 
+## 2026-12-14: 1.5x ethylene demand folders (results_003)
+- What: three new comparison folders in `12_12_SCENARIO_26w/results_003/`:
+  `ethylene_1.5x_HB_HS` (seq/noseq x 1x/1.5x), `ethylene_1.5x_bs_matrix_nosequestration`
+  (HB-LS not run), `ethylene_1.5x_LB_nosequestration` (LB-HS/LB-LS x 1x/1.5x). Each has the
+  summary, by-zone grids and LCOE plots.
+- Why: user asked for 1.5x ethylene case plots. Only 4 1.5x cases exist (HB-HS seq + noseq,
+  LB-HS noseq, LB-LS noseq), all OPTIMAL on della 12_13 (downloaded results_002 -> local results_003).
+- Where: `make_results_002.sh` (new `make` calls; `FOLDERS=<glob>` env to build only matching folders).
+- Cases/figures regenerated: the 3 new folders only.
+
+## 2026-12-14: No ethylene product carbon in nosequestration captured-CO2 panels
+- What: every "nosequestration" comparison folder now shows no ethylene-carbon segments in the
+  captured CO2 balance, for all cases. That includes cases 1-3 (blend, + jet, + diesel/gasoline),
+  whose runs have ethylene_end_use emission_rate 0 and so previously counted as stored.
+- Why: ethylene carbon in those comparisons is not actually captured.
+- Where: `CO2_Capture_Macro.py` `ethylene_embodied_co2_mt()` returns (0, 0) when env
+  `CO2_ETHYLENE_NOT_STORED=1`; `make_results_002.sh` sets it for folders matching `*nosequestration*`.
+  Real capture flows (Ethylene CCS (crackers), Syn. Ethylene feedstock use) are unchanged.
+- Cases/figures regenerated: balance panels + summaries in results_002 and results_003 (all 6 folders).
+
+## 2026-12-14: Ethylene balance: bio-ethylene stacked left of synthetic
+- What: in `desired_order`, "Dehydration NGfuel" and "Dehydration H2fuel" now come before
+  "MS+MTO" and "MS+MTO+CC90", so ethanol-dehydration bars sit to the left of the
+  synthetic ones (and come first in the legend). Crackers are unchanged and stay leftmost.
+- Why: user request.
+- Where: `Macro Plots Codes/ETHYLENE_Macro.py`, `ETHYLENE_Macro_byZone.py`.
+- Cases/figures regenerated: balance + summary and by_zone in `plots/12_12_SCENARIO_26w/results_00{2,3}/`.
+
+## 2026-12-14: Ethylene product carbon: stored only when actually stored; end-use emission split out
+- What: (1) Captured CO2: the hatched "Ethylene carbon: biogenic / fossil" segments now
+  show only the stored part, i.e. embodied product carbon minus the run's
+  `Global_Ethylene_Use_co2_edge` emission. Nosequestration cases (ethylene_end_use
+  emission_rate 22/7) show none; sequestration cases (rate 0) are unchanged. This
+  reverses the 2026-12-02 "always show, nosequestration included" rule, at the user's
+  request. (2) CO2 emission balance: `Global_Ethylene_Use_co2_edge` is its own category,
+  "Ethylene carbon: emitted at end use" (#a33c00). The rest of the old "Ethylene"
+  category is now labelled "Ethylene Process". In the summary table the end-use part
+  counts as combustion.
+- Why: in nosequestration cases the captured-CO2 panel showed ethylene carbon as stored
+  even though the model emits it (157 Mt in HB-HS 4 noseq).
+- Note: cases 1-3 (blend, +jet, +diesel/gasoline) have ethylene_end_use emission_rate 0,
+  so their ethylene carbon is treated as sequestered, including in the
+  `tech_options_*_nosequestration` comparison.
+- Where: `Macro Plots Codes/CO2_Capture_Macro.py` (`ethylene_embodied_co2_mt`),
+  `CO2_Emission_Macro.py` (desired_order, colors, names, `map_macro_direct_co2_category`, `_COMBUSTION`).
+- Cases/figures regenerated: balance + summary in `plots/12_12_SCENARIO_26w/results_00{2,3}/<6 folders>/`.
+
+## 2026-12-14: Removed the old top-level 12_12 figure folders
+- What: deleted `plots/12_12_SCENARIO_26w/{hbhs_technology_options, bs_matrix_ethylene_*, bs_matrix_no_corn_*}`.
+  They were built from local results_001, which is byte-identical to results_002
+  (same della runs) and has the synthetic ethylene VOM bug. `results_002/` was
+  rebuilt with the current styling, as the pre-fix comparison. `results_003/` (fixed)
+  is the current set. The committed versions are still in git history.
+- Where: `plots/12_12_SCENARIO_26w/`. `make_summaries.sh` still writes to the old
+  top-level folder names if run.
+
+## 2026-12-14: 12_12 results_003 figure set (reruns with the synthetic ethylene VOM fix)
+- What: the same six folders as results_002 (balance + summary, by_zone, lcoe),
+  built from the della reruns with MacroEnergy-Abbie.jl-12-13b (commit 1cd370bf,
+  syntheticethylene.jl fix). On della these were written to `results_002`;
+  locally they are in `results_003`. Every case was checked: synthetic-ethylene
+  VariableOM in costs_by_type.csv equals VOM × CO2-captured flow, so there is no
+  3-edge leak any more.
+- Where: `MACRO_RESULTS=results_003 step1_annual_flows.py`, then
+  `MACRO_RESULTS=results_003 ./make_results_002.sh` (writes to
+  `plots/12_12_SCENARIO_26w/results_003/`). Downloads used
+  `scratchpad/sync_r003.sh` (della results_002 -> local results_003).
+- Cases/figures regenerated: all of `plots/12_12_SCENARIO_26w/results_003/<6 folders>/`.
+
 ## 2026-12-13: Captured CO2: synthetic ethylene split from Ethylene CCS; Bio Ethanol CCS 86 restyled
 - What: (1) In the captured-CO2 balance, Ethylene-sector edges whose tech id starts
   with `S-` (MS+MTO: `S-H2in`, `S-CC90-H2in`) are now the new category "Synthetic

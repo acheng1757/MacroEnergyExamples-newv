@@ -126,7 +126,7 @@ title (Arial Bold 110) and a subtitle (Arial 58, #444). Panels are laid out
 is centered in its half unless it would run past a margin; then it is shifted
 inward.
 
-**12_12_SCENARIO_26w figures** (in `plots/12_12_SCENARIO_26w/`; rebuild with
+**12_12_SCENARIO_26w figures, older results_001 layout (folders deleted 2026-12-14; superseded by results_002/ and results_003/)** (were in `plots/12_12_SCENARIO_26w/`; rebuild with
 `step1_annual_flows.py`, then `make_summaries.sh`):
 
 | Folder | Cases (bars) |
@@ -139,6 +139,10 @@ inward.
 
 The two `bs_matrix_ethylene_*` folders also contain the LF and ethylene LCOE
 figures for each B/S case (`4_<BS>_..._lcoe_by_fuel.png`, `..._ethylene_lcoe.png`; see 3c).
+
+**12_12 results_003 figures** (reruns with the synthetic ethylene VOM fix): same layout in
+`plots/12_12_SCENARIO_26w/results_003/`; rebuild with `MACRO_RESULTS=results_003` on both
+steps below. results_002 still has the VOM bug.
 
 **12_12 results_002 figures** (in `plots/12_12_SCENARIO_26w/results_002/`; rebuild with
 `step1_annual_flows.py`, then `make_results_002.sh`). There are six folders:
