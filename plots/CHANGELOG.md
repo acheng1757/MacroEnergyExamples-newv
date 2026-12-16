@@ -16,6 +16,16 @@ Entry template:
 
 ---
 
+## 2026-12-16: Full 1.5x ethylene B/S matrices (results_corrected)
+- What: `ethylene_1.5x_bs_matrix_sequestration` and `_nosequestration` now have all four B/S cases;
+  new `no_corn_1.5x_bs_matrix_sequestration` (4 cases) and `no_corn_1.5x_bs_matrix_nosequestration`
+  (HB-HS, HB-LS; LB not run). Summary, by-zone grids and LCOE in each.
+- Why: user asked for the full 1.5x matrices. 10 new 1.5x runs (della MacroEnergyExamples.jl_12_16
+  results_001) were downloaded locally as `results_corrected`; the user renamed results_003 ->
+  `results_corrected` (macro and plots folders).
+- Where: `12_12_SCENARIO_26w/make_results_002.sh`; build with `MACRO_RESULTS=results_corrected`.
+- Cases/figures regenerated: the 4 folders above in `12_12_SCENARIO_26w/results_corrected/`.
+
 ## 2026-12-14: 1.5x ethylene demand folders (results_003)
 - What: three new comparison folders in `12_12_SCENARIO_26w/results_003/`:
   `ethylene_1.5x_HB_HS` (seq/noseq x 1x/1.5x), `ethylene_1.5x_bs_matrix_nosequestration`
