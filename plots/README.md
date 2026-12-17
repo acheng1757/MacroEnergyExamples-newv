@@ -154,13 +154,14 @@ steps below. results_002 still has the VOM bug.
 - the five balance panels and `summary_all_plots`;
 - `lf_by_fuel_grid`, from `plots/scripts/lf_by_fuel_grid.py`: 2x2 grid, one panel per case,
   LF balance split into gasoline / diesel / jet fuel (see 3b), plus `lf_by_fuel_grid_values.csv`;
-- `co2_storage_by_zone` and `biomass_to_lf_by_zone`, from `plots/scripts/storage_biomass_grid.py`
-  (2x2, one panel per case), plus `storage_biomass_values.csv`. CO2: stored (sum of
+- `by_zone/co2_storage_by_zone` and `by_zone/biomass_to_lf_by_zone`, from `plots/scripts/storage_biomass_grid.py`
+  (2x2, one panel per case), plus `by_zone/storage_biomass_values.csv`. CO2: stored (sum of
   `<Z>_CO2_Injection_*_co2_captured_edge`) over the zone cap, where each site's cap = min(injection
   `existing_capacity` × 8760, the `CO2StorageConstraint` of its storage node in `nodes.json`). Biomass:
   cellulosic biomass used, stacked by use (LF routes in LF colors, cellulosic ethanol, other), over the
   available amount; label = % of used that goes to LF;
-- `by_zone/`, from `plots/scripts/byzone_grid.py`: 2x2 grids of ethylene, ethanol
+- `by_zone/`, from `plots/scripts/byzone_grid.py`: 2x2 grids of ethylene (solid red tick =
+  existing steam-cracker capacity per zone), ethanol
   (with per-zone DryMill Retirement), LF, biomass utilization, and CO2 storage
   and H2 price by zone, plus `byzone_values.csv`;
 - `lcoe/`: LF LCOE by fuel, ethanol LCOE (`ethanol_lcoe_matrix`) and ethylene LCOE

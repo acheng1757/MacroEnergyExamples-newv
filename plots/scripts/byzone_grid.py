@@ -8,7 +8,8 @@ By-zone comparison figures for up to 4 cases, laid out as a 2x2 grid (one panel 
     (CASE_REL relative to macro/; use NONE as CASE_REL for a "case not run" panel)
 
 Writes into --out:
-  ethylene_by_zone   production by route (ETHYLENE_Macro_byZone.py styles)
+  ethylene_by_zone   production by route (ETHYLENE_Macro_byZone.py styles); solid red tick =
+                     existing steam-cracker capacity per zone (eth.existing_capacity)
   ethanol_by_zone    production (+) / consumption (-) by route, per-zone DryMill Retirement
                      segment and red 90%-existing-capacity tick (ETHANOL_Macro_byZone.py styles)
   lf_by_zone         liquid-fuel production by route; fossil total (not zonal) per panel
@@ -157,6 +158,7 @@ def main():
         bal = os.path.join(res, "annual_flow_results/balance_specific_flows/annual_flows_balance_Ethylene.csv")
         d = dict(
             ethylene=eth.zone_table(bal, st_y) if os.path.exists(bal) else None,
+            ethylene_existing=eth.existing_capacity(cdir, st_y),
             ethanol=elf.ethanol_table(st_e, cdir, res),
             lf=elf.lf_table(st_l, cdir, res),
             biomass=bu.utilization(cdir),
@@ -181,15 +183,23 @@ def main():
                 ax.text(0.5, 0.5, "no ethylene in this case", transform=ax.transAxes, ha="center",
                         va="center", fontsize=26, color="#888"); return
             stacked(ax, t, cols, y, sty, "no ethylene produced")
+            for yi, x in zip(y, d["ethylene_existing"].reindex(ZONES).to_numpy()):
+                if x > 1e-6:
+                    ax.plot([x, x], [yi - 0.42, yi + 0.42], color="red", lw=2.5, zorder=4)
+        hy = patches(cols, sty, lambda c: st_y["label_map"].get(c, c))
+        ex_max = max(d["ethylene_existing"].max() for d in live)
+        if ex_max > 0:
+            hy.append(Line2D([], [], color="red", lw=2.5, label="Existing steam cracker capacity"))
         grid(data, f"{T}ethylene production by zone", a.sub, "Ethylene production (EJ/yr)", a.out,
-             "ethylene_by_zone", draw_y, patches(cols, sty, lambda c: st_y["label_map"].get(c, c)),
-             span(tabs, cols))
+             "ethylene_by_zone", draw_y, hy, span(tabs, cols, ex_max))
         for (lab, d) in data:
             if d is not None and d["ethylene"] is not None:
                 for z in ZONES:
                     for c in cols:
                         if d["ethylene"].at[z, c]:
                             rows.append(dict(figure="ethylene", case=lab, zone=z, category=c, value=d["ethylene"].at[z, c], unit="EJ"))
+                    rows.append(dict(figure="ethylene_existing_capacity", case=lab, zone=z, category="SteamCracker",
+                                     value=d["ethylene_existing"][z], unit="EJ"))
 
     # ---- ethanol
     R = elf.RETIRE

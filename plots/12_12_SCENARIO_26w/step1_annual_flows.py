@@ -9,7 +9,8 @@ CASES = [
 ] + [f"baseline/{bs}/4_{bs}_CCfermflue_blend_ethylene_{s}"
      for s in ("sequestration", "nosequestration") for bs in ("HB_HS", "HB_LS", "LB_HS", "LB_LS")] \
   + [f"no_corn/{bs}/1_{bs}_CCfermflue_ethylene_nocorn_sequestration" for bs in ("HB_HS", "HB_LS", "LB_HS", "LB_LS")] \
-  + [f"no_corn/{bs}/1_{bs}_CCfermflue_ethylene_nocorn_nosequestration" for bs in ("HB_HS", "HB_LS")]
+  + [f"no_corn/{bs}/1_{bs}_CCfermflue_ethylene_nocorn_nosequestration" for bs in ("HB_HS", "HB_LS")] \
+  + [f"baseline/{bs}/4_{bs}_CCfermflue_blend_ethylene_sequestration_noethanoldiesel" for bs in ("HB_HS", "HB_LS", "LB_HS", "LB_LS")]
 
 if sys.argv[1:]:  # optional: case paths relative to 12_12_SCENARIO_26w, overriding the list above
     CASES = sys.argv[1:]

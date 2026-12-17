@@ -16,6 +16,27 @@ Entry template:
 
 ---
 
+## 2026-12-17: New folder ethylene_bs_matrix_sequestration_noethanoldiesel
+- What: the 4 B/S cases `4_XX_XX_CCfermflue_blend_ethylene_sequestration_noethanoldiesel` (same as
+  `..._ethylene_sequestration` but with no `Ethanol_to_Diesel` in `ethanol_upgrade.json`) get a full plot folder.
+- Where: della `MacroEnergyExamples.jl_12_17` results_001, copied to local `results_corrected/`; added to
+  `step1_annual_flows.py` and `make_results_002.sh`.
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/ethylene_bs_matrix_sequestration_noethanoldiesel/` (all figures).
+
+## 2026-12-17: Existing steam-cracker capacity on ethylene-by-zone plots; storage/biomass grids moved to by_zone/
+- What: every `ethylene_by_zone` figure now has a solid red tick per zone at existing steam-cracker
+  ethylene capacity = ethane_consumption_edge `existing_capacity` (MWh/h) × `ethylene_production`
+  (0.0486 t/MWh) × 8760 h (availability = 1), read from `<case>/assets/existing_steam_crackers.json`.
+  US total ≈ 37.7 Mt/yr (TX 22.6, CEN 10.8, NCEN 2.2, SE 1.1, MIDAT 1.1). The x-axis span includes the tick.
+  The value is also written to `byzone_values.csv` (`ethylene_existing_capacity`) and to
+  `ethylene_by_zone_values.csv` (10_31). `co2_storage_by_zone`, `biomass_to_lf_by_zone` and
+  `storage_biomass_values.csv` now go into each folder's `by_zone/` instead of the folder root.
+- Why: shows how much production fits within existing crackers vs new capacity, and puts all by-zone figures together.
+- Where: `existing_capacity()` in `10_31_SCENARIO_26w/ethylene_by_zone/ethylene_by_zone_grid.py` (used by
+  `scripts/byzone_grid.py`); `--out $d/by_zone` for `storage_biomass_grid.py` in `12_12_SCENARIO_26w/make_results_002.sh`.
+- Cases/figures regenerated: 12_12 results_corrected by_zone/ (all 12 folders); 10_31 ethylene_by_zone
+  (seq + noseq). The 12_12 results_corrected storage/biomass files were moved, not regenerated. results_002 was not regenerated.
+
 ## 2026-12-17: H2 balance added to the energy balance summary
 - What: a sixth balance panel, `h2_balance` (H2_Macro.py, unchanged), is now made with the other five
   and placed next to the CO2 emission balance in `summary_all_plots` and `all_balances_preview`

@@ -30,10 +30,10 @@ make() {  # folder title subtitle case1 label1 [case2 label2 ...]   (case NONE =
     [[ -f $MB/$c/assets/ethanol_upgrade.json ]] && lfd+=($MB/$c)  # LF LCOE needs ethanol upgrading
     [[ -z $first ]] && first=${c:t}
   done
-  grids() {  # 2x2 case grids in the folder root: LF by fuel; CO2 storage + cellulosic biomass to LF by zone
+  grids() {  # 2x2 case grids: LF by fuel (folder root); CO2 storage + cellulosic biomass to LF by zone (by_zone/)
     $PY $RUN/lf_by_fuel_grid.py "$@" --out $d --title "$title" --sub "$sub" > $LOG/${folder}_lf_by_fuel.log 2>&1 \
       || echo "  LF by fuel FAILED (see log)"
-    $PY $RUN/storage_biomass_grid.py "$@" --out $d --title "$title" --sub "$sub" > $LOG/${folder}_storage_biomass.log 2>&1 \
+    $PY $RUN/storage_biomass_grid.py "$@" --out $d/by_zone --title "$title" --sub "$sub" > $LOG/${folder}_storage_biomass.log 2>&1 \
       || echo "  CO2 storage / biomass-to-LF FAILED (see log)"
   }
   if [[ ${ONLY:-} == grids ]]; then  # ONLY=grids ./make_results_002.sh  -> just the case grids above
@@ -123,4 +123,11 @@ make ethylene_1.5x_LB_nosequestration "Low biomass: 1x vs 1.5x ethylene demand, 
   "4_LB_XX_CCfermflue_blend_ethylene_nosequestration" \
   $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_nosequestration "LB-HS 1x" $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_nosequestration$X "LB-HS 1.5x" \
   $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_nosequestration "LB-LS 1x" $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_nosequestration$X "LB-LS 1.5x"
+# Ethylene sequestration cases without ethanol-to-diesel (della 12_17 results_001 -> local results_corrected)
+make ethylene_bs_matrix_sequestration_noethanoldiesel "Biomass / storage cases, no ethanol-to-diesel" \
+  "4_XX_XX_CCfermflue_blend_ethylene_sequestration_noethanoldiesel" \
+  $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_sequestration_noethanoldiesel HB-HS \
+  $B/HB_LS/4_HB_LS_CCfermflue_blend_ethylene_sequestration_noethanoldiesel HB-LS \
+  $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_sequestration_noethanoldiesel LB-HS \
+  $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_sequestration_noethanoldiesel LB-LS
 echo ALL DONE
