@@ -16,6 +16,16 @@ Entry template:
 
 ---
 
+## 2026-12-17: Electricity price by zone (new figure)
+- What: new `by_zone/price_by_zone_elec` 2x2 grid in every comparison folder, styled like
+  `price_by_zone_h2`: time-weighted annual mean of the hourly `elec_<zone>` balance dual ($/MWh),
+  one bar per zone (#d98c00), value labels, CO2 cap price per panel. Values also in `byzone_values.csv`
+  (`figure=elec`, unit $/MWh).
+- Why: user request, to compare zonal power prices across cases like the H2 price figure.
+- Where: `plots/scripts/byzone_grid.py` (price section).
+- Cases/figures regenerated: `by_zone/` in all 13 folders of `12_12_SCENARIO_26w/results_corrected/`
+  (`MACRO_RESULTS=results_corrected ONLY=byzone ./make_results_002.sh`). results_002 not regenerated.
+
 ## 2026-12-17: New folder ethylene_bs_matrix_sequestration_noethanoldiesel
 - What: the 4 B/S cases `4_XX_XX_CCfermflue_blend_ethylene_sequestration_noethanoldiesel` (same as
   `..._ethylene_sequestration` but with no `Ethanol_to_Diesel` in `ethanol_upgrade.json`) get a full plot folder.

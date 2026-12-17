@@ -162,8 +162,9 @@ steps below. results_002 still has the VOM bug.
   available amount; label = % of used that goes to LF;
 - `by_zone/`, from `plots/scripts/byzone_grid.py`: 2x2 grids of ethylene (solid red tick =
   existing steam-cracker capacity per zone), ethanol
-  (with per-zone DryMill Retirement), LF, biomass utilization, and CO2 storage
-  and H2 price by zone, plus `byzone_values.csv`;
+  (with per-zone DryMill Retirement), LF, biomass utilization, and CO2 storage,
+  H2 and electricity price by zone (`price_by_zone_elec`: time-weighted `elec_<zone>` dual, $/MWh),
+  plus `byzone_values.csv`;
 - `lcoe/`: LF LCOE by fuel, ethanol LCOE (`ethanol_lcoe_matrix`) and ethylene LCOE
   (ethylene cases only);
 - `logs/` (in the results_002 root): one log per step.

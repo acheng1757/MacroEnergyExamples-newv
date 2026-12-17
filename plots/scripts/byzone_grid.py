@@ -14,9 +14,10 @@ Writes into --out:
                      segment and red 90%-existing-capacity tick (ETHANOL_Macro_byZone.py styles)
   lf_by_zone         liquid-fuel production by route; fossil total (not zonal) per panel
   biomass_by_zone    cellulosic (agri/herb/wood) used by feedstock vs available, % used; corn excluded
-  price_by_zone_co2_storage, price_by_zone_h2
-                     time-weighted zonal CO2 storage price (-co2_captured dual, $/t) and
-                     H2 price ($/kg, 33.33 MWh/t); CO2 cap price per panel
+  price_by_zone_co2_storage, price_by_zone_h2, price_by_zone_elec
+                     time-weighted zonal CO2 storage price (-co2_captured dual, $/t),
+                     H2 price ($/kg, 33.33 MWh/t) and electricity price (elec_<zone> dual,
+                     $/MWh); CO2 cap price per panel
   byzone_values.csv  every plotted number
 All as png + pdf (300 dpi). Data functions are reused from the 10_31 by-zone scripts and
 biomass_utilization.py; results folder = $MACRO_RESULTS or newest results_NNN.
@@ -168,6 +169,7 @@ def main():
         tw = lambda c: float((du[c].to_numpy() * w).sum() / w.sum())
         d["co2_storage"] = pd.Series({z: -tw(f"co2_captured_{z}") for z in ZONES})
         d["h2"] = pd.Series({z: tw(f"h2_{z}") * MWH_PER_T_H2 / 1000 for z in ZONES})
+        d["elec"] = pd.Series({z: tw(f"elec_{z}") for z in ZONES})
         d["co2_cap"] = float(pd.read_csv(os.path.join(res, "co2_cap_duals.csv"))["CO2_Shadow_Price"].iloc[0])
         data.append((lab, d))
     live = [d for _, d in data if d is not None]
@@ -285,7 +287,8 @@ def main():
 
     # ---- prices
     for key, ttl, xl, col, fmt in [("co2_storage", "CO$_2$ storage price by zone", r"CO$_2$ storage price (\$/t CO$_2$)", "#1a4f80", "{:.0f}"),
-                                   ("h2", "H$_2$ price by zone", r"H$_2$ price (\$/kg, LHV)", "#2e8b57", "{:.2f}")]:
+                                   ("h2", "H$_2$ price by zone", r"H$_2$ price (\$/kg, LHV)", "#2e8b57", "{:.2f}"),
+                                   ("elec", "Electricity price by zone", r"Electricity price (\$/MWh)", "#d98c00", "{:.0f}")]:
         vals = np.concatenate([d[key].to_numpy() for d in live])
         lo, hi = min(0, vals.min()), vals.max()
         def draw_p(ax, d, y, key=key, col=col, fmt=fmt, lo=lo, hi=hi):
@@ -301,7 +304,7 @@ def main():
             if d is not None:
                 for z in ZONES:
                     rows.append(dict(figure=key, case=lab, zone=z, category="", value=d[key][z],
-                                     unit="$/t" if key == "co2_storage" else "$/kg"))
+                                     unit={"co2_storage": "$/t", "h2": "$/kg", "elec": "$/MWh"}[key]))
                 if key == "co2_storage":
                     rows.append(dict(figure="co2_cap", case=lab, zone="(global)", category="", value=d["co2_cap"], unit="$/t"))
 
