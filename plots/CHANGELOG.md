@@ -16,6 +16,17 @@ Entry template:
 
 ---
 
+## 2026-12-17: No-corn nosequestration matrices completed with LB cases (results_corrected)
+- What: `no_corn_bs_matrix_nosequestration` and `no_corn_1.5x_bs_matrix_nosequestration` now have
+  all four B/S cases (LB-HS, LB-LS added); "(LB cases not run)" dropped from subtitles. Summary,
+  by-zone grids and LCOE regenerated in both.
+- Why: the 4 LB no-corn nosequestration runs (1x and 1.5x) finished on della
+  (MacroEnergyExamples.jl_12_16a results_001) and were downloaded as `results_corrected`.
+- Where: `12_12_SCENARIO_26w/make_results_002.sh` (LB cases replace `NONE`; folder names updated to
+  the renamed `ethylene_bs_matrix_*` / `no_corn_bs_matrix_*`). Step 1 run on the 4 new cases.
+  Build: `MACRO_RESULTS=results_corrected FOLDERS='no_corn*bs_matrix_nosequestration' ./make_results_002.sh`.
+- Cases/figures regenerated: the 2 folders above in `12_12_SCENARIO_26w/results_corrected/`.
+
 ## 2026-12-16: Full 1.5x ethylene B/S matrices (results_corrected)
 - What: `ethylene_1.5x_bs_matrix_sequestration` and `_nosequestration` now have all four B/S cases;
   new `no_corn_1.5x_bs_matrix_sequestration` (4 cases) and `no_corn_1.5x_bs_matrix_nosequestration`

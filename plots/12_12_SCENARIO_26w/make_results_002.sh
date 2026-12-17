@@ -67,22 +67,22 @@ for s in sequestration nosequestration; do
     $B/HB_HS/3_HB_HS_CCfermflue_blend_jet_diesel_gasoline "+ Diesel + Gasoline" \
     $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_$s "+ Ethylene"
 
-  make bs_matrix_ethylene_$s "Biomass / storage cases$t" "4_XX_XX_CCfermflue_blend_ethylene_$s" \
+  make ethylene_bs_matrix_$s "Biomass / storage cases$t" "4_XX_XX_CCfermflue_blend_ethylene_$s" \
     $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_$s HB-HS $B/HB_LS/4_HB_LS_CCfermflue_blend_ethylene_$s HB-LS \
     $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_$s LB-HS $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_$s LB-LS
 done
 
-make bs_matrix_no_corn_sequestration "No corn: biomass / storage cases" "1_XX_XX_CCfermflue_ethylene_nocorn_sequestration" \
+make no_corn_bs_matrix_sequestration "No corn: biomass / storage cases" "1_XX_XX_CCfermflue_ethylene_nocorn_sequestration" \
   $N/HB_HS/1_HB_HS_CCfermflue_ethylene_nocorn_sequestration HB-HS $N/HB_LS/1_HB_LS_CCfermflue_ethylene_nocorn_sequestration HB-LS \
   $N/LB_HS/1_LB_HS_CCfermflue_ethylene_nocorn_sequestration LB-HS $N/LB_LS/1_LB_LS_CCfermflue_ethylene_nocorn_sequestration LB-LS
 
-make bs_matrix_no_corn_nosequestration "No corn: biomass / storage cases, no ethylene sequestration" \
-  "1_XX_XX_CCfermflue_ethylene_nocorn_nosequestration (LB cases not run)" \
+make no_corn_bs_matrix_nosequestration "No corn: biomass / storage cases, no ethylene sequestration" \
+  "1_XX_XX_CCfermflue_ethylene_nocorn_nosequestration" \
   $N/HB_HS/1_HB_HS_CCfermflue_ethylene_nocorn_nosequestration HB-HS $N/HB_LS/1_HB_LS_CCfermflue_ethylene_nocorn_nosequestration HB-LS \
-  NONE LB-HS NONE LB-LS
+  $N/LB_HS/1_LB_HS_CCfermflue_ethylene_nocorn_nosequestration LB-HS $N/LB_LS/1_LB_LS_CCfermflue_ethylene_nocorn_nosequestration LB-LS
 
 # 1.5x ethylene demand cases (della 12_13 + 12_16; local results_corrected). All 8 baseline 1.5x cases;
-# no-corn 1.5x: 4 seq + HB-HS/HB-LS noseq.
+# no-corn 1.5x: 4 seq + 4 noseq (LB noseq from della 12_16a).
 X=_1.5xethylene
 make ethylene_1.5x_HB_HS "HB-HS: 1x vs 1.5x ethylene demand" "4_HB_HS_CCfermflue_blend_ethylene, sequestration and nosequestration" \
   $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_sequestration "Seq 1x" $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_sequestration$X "Seq 1.5x" \
@@ -102,9 +102,9 @@ make no_corn_1.5x_bs_matrix_sequestration "No corn: biomass / storage cases, 1.5
   $N/LB_HS/1_LB_HS_CCfermflue_ethylene_nocorn_sequestration$X LB-HS $N/LB_LS/1_LB_LS_CCfermflue_ethylene_nocorn_sequestration$X LB-LS
 
 make no_corn_1.5x_bs_matrix_nosequestration "No corn, 1.5x ethylene demand, no ethylene sequestration" \
-  "1_XX_XX_CCfermflue_ethylene_nocorn_nosequestration_1.5xethylene (LB cases not run)" \
+  "1_XX_XX_CCfermflue_ethylene_nocorn_nosequestration_1.5xethylene" \
   $N/HB_HS/1_HB_HS_CCfermflue_ethylene_nocorn_nosequestration$X HB-HS $N/HB_LS/1_HB_LS_CCfermflue_ethylene_nocorn_nosequestration$X HB-LS \
-  NONE LB-HS NONE LB-LS
+  $N/LB_HS/1_LB_HS_CCfermflue_ethylene_nocorn_nosequestration$X LB-HS $N/LB_LS/1_LB_LS_CCfermflue_ethylene_nocorn_nosequestration$X LB-LS
 
 make ethylene_1.5x_LB_nosequestration "Low biomass: 1x vs 1.5x ethylene demand, no ethylene sequestration" \
   "4_LB_XX_CCfermflue_blend_ethylene_nosequestration" \
