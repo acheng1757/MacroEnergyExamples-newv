@@ -16,6 +16,42 @@ Entry template:
 
 ---
 
+## 2026-12-17: H2 balance added to the energy balance summary
+- What: a sixth balance panel, `h2_balance` (H2_Macro.py, unchanged), is now made with the other five
+  and placed next to the CO2 emission balance in `summary_all_plots` and `all_balances_preview`
+  (layout 2 + 2 + 2).
+- Why: user request.
+- Where: `plots/scripts/run_case_plots.py` (scripts list, preview rows), `build_summary.py` (panel list;
+  H2 optional so older folders still build with 2 + 2 + 1), `make_results_002.sh` (rename h2_balance).
+- Cases/figures regenerated: balance panels + summaries in all 10 folders of `results_corrected/`.
+  The H2 balance closes (net < 0.01 EJ) in every case.
+
+## 2026-12-17: CO2 storage and biomass-to-LF grids; biomass plots are cellulosic only
+- What: (1) new 2x2 figures `co2_storage_by_zone` (CO2 stored vs. zone storage cap, % used) and
+  `biomass_to_lf_by_zone` (cellulosic biomass used by zone, stacked by LF route / cellulosic ethanol /
+  other, over the available amount; label = % going to LF) in each comparison folder. (2) `biomass_by_zone`
+  now excludes corn: used and available cover only agri/herb/wood, and the caps come from the cellulosic
+  supply nodes in nodes.json.
+- Why: user asked for CO2 storage utilization and biomass allocated to LF in the array style, and said
+  corn should not count as biomass used or toward the cap.
+- Where: new `plots/scripts/storage_biomass_grid.py`; `byzone_grid.py` (biomass section);
+  `make_results_002.sh` (`grids` step; `ONLY=grids` replaces `ONLY=lffuel`).
+- Cases/figures regenerated: the 2 new figures + `by_zone/` in all 10 folders of `results_corrected/`.
+
+## 2026-12-17: LF balance split by fuel, 2x2 grid (results_corrected)
+- What: new figure `lf_by_fuel_grid.(png|pdf)` + `lf_by_fuel_grid_values.csv` in each comparison
+  folder. It is a 2x2 grid, one panel per case, with one bar each for gasoline, diesel and jet fuel
+  (supply +, demand −), using LF_Macro.py categories and colors. Demand legend entries are relabelled
+  "Demand (diesel, jet fuel)" and "Gasoline demand (pre-blend)" for this figure only. Each panel
+  notes the ethanol blended into gasoline.
+- Why: user asked for the LF production of the 4 cases split by gasoline, diesel and jet fuel.
+- Where: new `plots/scripts/lf_by_fuel_grid.py`; `12_12_SCENARIO_26w/make_results_002.sh` runs it
+  after the balance panels (now `ONLY=grids`, see entry above). Every fuel balances (net < 0.01 EJ)
+  in all cases.
+- Cases/figures regenerated: all 10 folders in `12_12_SCENARIO_26w/results_corrected/` (new figure only).
+  `ethylene_1.5x_HB_HS` and `ethylene_1.5x_LB_nosequestration` are still in the build script but are
+  not in results_corrected, so they were not built.
+
 ## 2026-12-17: No-corn nosequestration matrices completed with LB cases (results_corrected)
 - What: `no_corn_bs_matrix_nosequestration` and `no_corn_1.5x_bs_matrix_nosequestration` now have
   all four B/S cases (LB-HS, LB-LS added); "(LB cases not run)" dropped from subtitles. Summary,

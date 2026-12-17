@@ -1,10 +1,10 @@
-"""Run the five Macro balance plot scripts for one or more cases.
+"""Run the six Macro balance plot scripts (ethanol, ethylene, LF, captured CO2, CO2 emission, H2) for one or more cases.
 
 Usage:
   python3 run_case_plots.py <case_rel> <label> [<case_rel2> <label2> ...] [--out DIR] [--tag TAG]
   case_rel is relative to macro/ (e.g. 10_31_SCENARIO_26w/baseline/HB_HS/<case>).
 Default output: <first case>/plots/. Each case becomes one bar; a combined
-preview PNG (all five plots) is written too.
+preview PNG (all six plots) is written too.
 """
 import sys, os, types, traceback
 PC = "/Users/abbie/Desktop/Dolphyn_to_Macro/Dolphyn vs. Macro/Python Codes"
@@ -64,7 +64,7 @@ def restyle_and_save(name):
 
 scripts = [("ETHANOL_Macro.py", "ethanol_balance"), ("ETHYLENE_Macro.py", "ethylene_balance"),
            ("LF_Macro.py", "lf_balance"), ("CO2_Capture_Macro.py", "captured_co2_balance"),
-           ("CO2_Emission_Macro.py", "co2_emission_balance")]
+           ("CO2_Emission_Macro.py", "co2_emission_balance"), ("H2_Macro.py", "h2_balance")]
 for script, name in scripts:
     shown = []
     def _show(*a, _n=name, **k):
@@ -77,12 +77,13 @@ for script, name in scripts:
         print(f"!! {script} failed"); traceback.print_exc()
     plt.close("all")
 
-# Combined preview of all five plots
+# Combined preview of all six plots (rows of two)
 from PIL import Image
 order = [n for _, n in scripts]
-ims = [Image.open(os.path.join(outdir, f"{case}_{n}.png")).convert("RGB") for n in order]
+ims = [Image.open(os.path.join(outdir, f"{case}_{n}.png")).convert("RGB") for n in order
+       if os.path.exists(os.path.join(outdir, f"{case}_{n}.png"))]
 W = 2000; ims = [i.resize((W // 2, int(i.height * (W // 2) / i.width))) for i in ims]
-rows = [ims[0:2], ims[2:4], ims[4:5]]
+rows = [ims[i:i + 2] for i in range(0, len(ims), 2)]
 H = sum(max(i.height for i in r) for r in rows)
 sheet = Image.new("RGB", (W, H), "white"); y = 0
 for r in rows:

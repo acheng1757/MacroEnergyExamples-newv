@@ -12,7 +12,7 @@ Writes into --out:
   ethanol_by_zone    production (+) / consumption (-) by route, per-zone DryMill Retirement
                      segment and red 90%-existing-capacity tick (ETHANOL_Macro_byZone.py styles)
   lf_by_zone         liquid-fuel production by route; fossil total (not zonal) per panel
-  biomass_by_zone    used (by feedstock) vs available, % used
+  biomass_by_zone    cellulosic (agri/herb/wood) used by feedstock vs available, % used; corn excluded
   price_by_zone_co2_storage, price_by_zone_h2
                      time-weighted zonal CO2 storage price (-co2_captured dual, $/t) and
                      H2 price ($/kg, 33.33 MWh/t); CO2 cap price per panel
@@ -240,11 +240,14 @@ def main():
                         rows.append(dict(figure="lf", case=lab, zone=z, category=c, value=d["lf"][0].at[z, c], unit="EJ"))
 
     # ---- biomass
-    TYPES = [("corn", "Corn", "#e6b422"), ("agri", "Agricultural residues", "#5a9e3a"),
+    # cellulosic only (corn excluded from both used and available; caps = nodes.json supply segments)
+    TYPES = [("agri", "Agricultural residues", "#5a9e3a"),
              ("herb", "Energy crops (herbaceous)", "#a6d96a"), ("wood", "Woody biomass", "#8c5a2b")]
-    amax = max(d["biomass"].groupby("zone")["available_t_yr"].sum().max() for d in live) / 1e6
+    CELL = [t for t, _, _ in TYPES]
+    amax = max(d["biomass"][d["biomass"].type.isin(CELL)].groupby("zone")["available_t_yr"].sum().max()
+               for d in live) / 1e6
     def draw_b(ax, d, y):
-        b = d["biomass"]
+        b = d["biomass"][d["biomass"].type.isin(CELL)]
         avail = b.groupby("zone")["available_t_yr"].sum().reindex(ZONES).fillna(0) / 1e6
         used = b.pivot_table(index="zone", columns="type", values="used_t_yr", aggfunc="sum").reindex(ZONES).fillna(0) / 1e6
         ax.barh(y, avail, height=0.8, color="#e3e3e3", zorder=2)
@@ -261,7 +264,8 @@ def main():
     hb = [Patch(facecolor="#e3e3e3", label="Available (supply cap × 8,760 h)")] + \
          [Patch(facecolor=c, label=f"Used: {l}") for t, l, c in TYPES
           if any(d["biomass"].loc[d["biomass"].type == t, "available_t_yr"].sum() > 0 for d in live)]
-    grid(data, f"{T}biomass utilization by zone", (a.sub + "; " if a.sub else "") + "label = % of available used",
+    grid(data, f"{T}cellulosic biomass utilization by zone",
+         (a.sub + "; " if a.sub else "") + "excludes corn; label = % of available used",
          "Biomass (Mt/yr)", a.out, "biomass_by_zone", draw_b, hb, (0, amax * 1.2))
     for (lab, d) in data:
         if d is not None:

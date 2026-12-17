@@ -91,8 +91,8 @@ Step 1 takes the full results path, so it works with either results layout.
 
 ### 3a. Five balance plots + summary sheet
 
-The five balance plots are the **ethanol**, **ethylene**, **liquid fuels**,
-**captured CO2** and **CO2 emission** balances. Each is a horizontal stacked bar
+The six balance plots are the **ethanol**, **ethylene**, **liquid fuels**,
+**captured CO2**, **CO2 emission** and **H2** balances (`H2_Macro.py`; H2 added 2026-12-17). Each is a horizontal stacked bar
 chart (supply +, demand −) with one bar per case.
 
 The easiest route is to copy `plots/12_12_SCENARIO_26w/make_summaries.sh` and
@@ -112,7 +112,7 @@ cd /Users/abbie/MacroEnergyExamples.jl/plots/scripts
   `<firstcase>_<name>.png/.pdf` at 300 dpi. It also writes
   `all_balances_preview.png`.
 - The output names are `ethanol_balance`, `ethylene_balance`, `lf_balance`,
-  `captured_co2_balance` and `co2_emission_balance`.
+  `captured_co2_balance`, `co2_emission_balance` and `h2_balance`.
 - **Before building the summary**, rename them to `<name>.png`, and rename
   `lf_balance` to `liquid_fuels_balance.png`.
 
@@ -122,7 +122,7 @@ cd /Users/abbie/MacroEnergyExamples.jl/plots/scripts
 
 This writes `summary_all_plots.png/.pdf`. The canvas is 4320 px wide with a
 title (Arial Bold 110) and a subtitle (Arial 58, #444). Panels are laid out
-2 + 2 + 1, all at one common scale so text sizes match. In each pair, a panel
+2 + 2 + 2 (2 + 2 + 1 if a folder has no `h2_balance.png`), all at one common scale so text sizes match. In each pair, a panel
 is centered in its half unless it would run past a margin; then it is shifted
 inward.
 
@@ -152,6 +152,14 @@ steps below. results_002 still has the VOM bug.
 `bs_matrix_no_corn_{sequestration,nosequestration}` (the LB noseq panels show
 "case not run"). Each folder holds:
 - the five balance panels and `summary_all_plots`;
+- `lf_by_fuel_grid`, from `plots/scripts/lf_by_fuel_grid.py`: 2x2 grid, one panel per case,
+  LF balance split into gasoline / diesel / jet fuel (see 3b), plus `lf_by_fuel_grid_values.csv`;
+- `co2_storage_by_zone` and `biomass_to_lf_by_zone`, from `plots/scripts/storage_biomass_grid.py`
+  (2x2, one panel per case), plus `storage_biomass_values.csv`. CO2: stored (sum of
+  `<Z>_CO2_Injection_*_co2_captured_edge`) over the zone cap, where each site's cap = min(injection
+  `existing_capacity` × 8760, the `CO2StorageConstraint` of its storage node in `nodes.json`). Biomass:
+  cellulosic biomass used, stacked by use (LF routes in LF colors, cellulosic ethanol, other), over the
+  available amount; label = % of used that goes to LF;
 - `by_zone/`, from `plots/scripts/byzone_grid.py`: 2x2 grids of ethylene, ethanol
   (with per-zone DryMill Retirement), LF, biomass utilization, and CO2 storage
   and H2 price by zone, plus `byzone_values.csv`;
@@ -174,6 +182,19 @@ Naming conventions in use:
 For single-case variants, also rerun `lf_by_fuel.py` (3b).
 
 ### 3b. Liquid fuel supply by fuel type
+
+**Multi-case (standard for comparison folders):** `plots/scripts/lf_by_fuel_grid.py`, same
+arguments as `byzone_grid.py` (`CASE_REL "Label" ... --out DIR --title --sub`). It draws a 2x2
+grid, one panel per case and one bar per fuel (supply +, demand −). Categories, labels and colors
+come from `LF_Macro.py`, so the three bars add up to that case's `liquid_fuels_balance` bar. Each
+row's fuel comes from the `Balance` column of the LF balance file, so FT plants appear under every
+fuel they make. Gasoline demand is the pre-blend gasoline into `Global_Gasoline_Blending`; each
+panel notes the ethanol blended in. Non-served demand per fuel comes from
+`non_served_demand.csv`. A fuel whose net is above 0.01 EJ is printed as a WARNING in the log.
+`make_results_002.sh` runs it for every folder (`ONLY=grids` runs only the case grids: this one,
+`co2_storage_by_zone` and `biomass_to_lf_by_zone`).
+
+**Single case (older):**
 
 ```bash
 ~/miniconda3/bin/python <case>/plots/lf_by_fuel.py <case_dir> --out <case>/plots
@@ -255,6 +276,13 @@ version of a plot.
 - It is implemented in `ETHANOL_Macro.py` (`add_drymill_retirement`,
   `deployed_drymill_fraction`, `existing_drymill_capacity_ej`,
   `DRYMILL_AVAILABILITY = 0.9`). `ETHANOL_Macro_byZone.py` doesn't have it yet.
+
+### Biomass utilization plots: cellulosic only (always)
+- Biomass "used" and "available" count only cellulosic feedstocks (agri residues, herbaceous energy
+  crops, wood). Corn (`biocorn_*` nodes, dry mills) is left out of both. Available = the sum of the
+  supply-segment `max` of the `bioagri_/bioherb_/biowood_*` nodes in `system/nodes.json` × 8760.
+- Implemented in `byzone_grid.py` (`biomass_by_zone`) and `storage_biomass_grid.py` (`biomass_to_lf_by_zone`,
+  which maps each biomass edge to its node via `biomass_utilization.asset_nodes`).
 
 ### Captured CO2 balance: ethylene product carbon (always, including `_nosequestration`)
 - Embodied CO2 = ethylene delivered (`Global_Ethylene_Use_fuel_demand_edge`, t)

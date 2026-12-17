@@ -3,6 +3,8 @@
 # plots/12_12_SCENARIO_26w/results_002/<folder>/:
 #   energy balance panels + summary_all_plots     (run_case_plots.py, build_summary.py)
 #   by-zone grids: ethylene, ethanol, LF, biomass, CO2 storage / H2 price   (byzone_grid.py)
+#   lf_by_fuel_grid: LF balance split into gasoline / diesel / jet, 2x2   (lf_by_fuel_grid.py)
+#   co2_storage_by_zone, biomass_to_lf_by_zone (cellulosic only), 2x2   (storage_biomass_grid.py)
 #   lcoe/: LF LCOE by fuel, ethylene LCOE (ethylene cases), ethanol LCOE   (Python Codes/lcoe)
 # Needs Step 1 on each case (step1_annual_flows.py). Results folder: $MACRO_RESULTS, else newest results_NNN.
 set -u
@@ -28,6 +30,15 @@ make() {  # folder title subtitle case1 label1 [case2 label2 ...]   (case NONE =
     [[ -f $MB/$c/assets/ethanol_upgrade.json ]] && lfd+=($MB/$c)  # LF LCOE needs ethanol upgrading
     [[ -z $first ]] && first=${c:t}
   done
+  grids() {  # 2x2 case grids in the folder root: LF by fuel; CO2 storage + cellulosic biomass to LF by zone
+    $PY $RUN/lf_by_fuel_grid.py "$@" --out $d --title "$title" --sub "$sub" > $LOG/${folder}_lf_by_fuel.log 2>&1 \
+      || echo "  LF by fuel FAILED (see log)"
+    $PY $RUN/storage_biomass_grid.py "$@" --out $d --title "$title" --sub "$sub" > $LOG/${folder}_storage_biomass.log 2>&1 \
+      || echo "  CO2 storage / biomass-to-LF FAILED (see log)"
+  }
+  if [[ ${ONLY:-} == grids ]]; then  # ONLY=grids ./make_results_002.sh  -> just the case grids above
+    grids "$@"; return
+  fi
   if [[ ${ONLY:-} == byzone ]]; then  # ONLY=byzone ./make_results_002.sh  -> just the by-zone grids
     $PY $RUN/byzone_grid.py "$@" --out $d/by_zone --title "$title" --sub "$sub" > $LOG/${folder}_byzone.log 2>&1 \
       || echo "  by-zone FAILED (see log)"
@@ -37,12 +48,14 @@ make() {  # folder title subtitle case1 label1 [case2 label2 ...]   (case NONE =
   # nosequestration folders: no ethylene product carbon in the captured-CO2 panel
   [[ $folder == *nosequestration* ]] && export CO2_ETHYLENE_NOT_STORED=1 || export CO2_ETHYLENE_NOT_STORED=0
   (cd $RUN && $PY run_case_plots.py "${run[@]}" --out $d) > $LOG/${folder}_balance.log 2>&1 || echo "  balance FAILED (see log)"
-  for n in ethanol_balance ethylene_balance captured_co2_balance co2_emission_balance; do
+  for n in ethanol_balance ethylene_balance captured_co2_balance co2_emission_balance h2_balance; do
     for e in png pdf; do [[ -f $d/${first}_$n.$e ]] && mv $d/${first}_$n.$e $d/$n.$e; done
   done
   for e in png pdf; do [[ -f $d/${first}_lf_balance.$e ]] && mv $d/${first}_lf_balance.$e $d/liquid_fuels_balance.$e; done
   $PY $RUN/build_summary.py $d "$title" "$sub" >> $LOG/${folder}_balance.log 2>&1 || echo "  summary FAILED"
   [[ ${ONLY:-} == balance ]] && return  # ONLY=balance ./make_results_002.sh  -> just balance panels + summary
+  # 2x2 case grids: LF by fuel, CO2 storage, cellulosic biomass to LF
+  grids "$@"
   # by zone
   $PY $RUN/byzone_grid.py "$@" --out $d/by_zone --title "$title" --sub "$sub" > $LOG/${folder}_byzone.log 2>&1 \
     || echo "  by-zone FAILED (see log)"

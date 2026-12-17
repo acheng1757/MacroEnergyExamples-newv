@@ -8,14 +8,16 @@ F = "/System/Library/Fonts/Supplemental/"
 W, M = 4320, 120                      # canvas width, side margin
 col_w = (W - 3 * M) // 2
 panels = ["ethanol_balance.png", "ethylene_balance.png", "liquid_fuels_balance.png",
-          "captured_co2_balance.png", "co2_emission_balance.png"]
+          "captured_co2_balance.png", "co2_emission_balance.png", "h2_balance.png"]
+panels = [p for p in panels if p != "h2_balance.png" or os.path.exists(os.path.join(D, p))]  # H2 optional (older folders)
 raw = [Image.open(os.path.join(D, p)).convert("RGB") for p in panels]
 # One common scale for every panel (all saved at the same dpi), so text size is consistent.
-widest_pair = max(raw[0].width + raw[1].width, raw[2].width + raw[3].width)
+rows_raw = [raw[i:i + 2] for i in range(0, len(raw), 2)]
+widest_pair = max(sum(i.width for i in r) for r in rows_raw if len(r) == 2)
 k = min(1.15, (W - 3 * M) / widest_pair)
 ims = [im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS) for im in raw]
 head_h = 400
-rows = [ims[0:2], ims[2:4], ims[4:5]]; gap = 80
+rows = [ims[i:i + 2] for i in range(0, len(ims), 2)]; gap = 80  # 2 + 2 + 2 (2 + 2 + 1 without H2)
 H = head_h + sum(max(i.height for i in r) for r in rows) + gap * len(rows) + M
 c = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(c)
 ft = ImageFont.truetype(F + "Arial Bold.ttf", 110); fs = ImageFont.truetype(F + "Arial.ttf", 58)
