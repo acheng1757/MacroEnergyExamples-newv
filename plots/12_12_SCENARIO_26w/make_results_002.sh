@@ -130,4 +130,14 @@ make ethylene_bs_matrix_sequestration_noethanoldiesel "Biomass / storage cases, 
   $B/HB_LS/4_HB_LS_CCfermflue_blend_ethylene_sequestration_noethanoldiesel HB-LS \
   $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_sequestration_noethanoldiesel LB-HS \
   $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_sequestration_noethanoldiesel LB-LS
+make ethylene_bs_matrix_nosequestration_noethanoldiesel "Biomass / storage cases, no ethylene sequestration, no ethanol-to-diesel" \
+  "4_XX_XX_CCfermflue_blend_ethylene_nosequestration_noethanoldiesel" \
+  $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_nosequestration_noethanoldiesel HB-HS \
+  $B/HB_LS/4_HB_LS_CCfermflue_blend_ethylene_nosequestration_noethanoldiesel HB-LS \
+  $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_nosequestration_noethanoldiesel LB-HS \
+  $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_nosequestration_noethanoldiesel LB-LS
+# Single case: HB-HS case 3 (blend + jet + diesel/gasoline) without ethanol-to-diesel (della 12_17 results_001)
+make HB_HS_3_jet_diesel_gasoline_noethanoldiesel "Baseline: HB-HS, + jet + diesel/gasoline, no ethanol-to-diesel" \
+  "3_HB_HS_CCfermflue_blend_jet_diesel_gasoline_noethanoldiesel" \
+  $B/HB_HS/3_HB_HS_CCfermflue_blend_jet_diesel_gasoline_noethanoldiesel HB_HS
 echo ALL DONE

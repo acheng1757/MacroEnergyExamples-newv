@@ -145,7 +145,7 @@ figures for each B/S case (`4_<BS>_..._lcoe_by_fuel.png`, `..._ethylene_lcoe.png
 steps below. results_002 still has the VOM bug.
 
 **12_12 results_002 figures** (in `plots/12_12_SCENARIO_26w/results_002/`; rebuild with
-`step1_annual_flows.py`, then `make_results_002.sh`). There are six folders:
+`step1_annual_flows.py`, then `make_results_002.sh`). **The local results_002 model outputs were deleted 2026-12-17 to free disk space; these figures are kept but can no longer be rebuilt.** There are six folders:
 `tech_options_HB_HS_{sequestration,nosequestration}` (1 Blend, 2 + Jet,
 3 + Diesel + Gasoline, 4 + Ethylene with that sequestration setting),
 `bs_matrix_ethylene_{sequestration,nosequestration}` and
@@ -246,6 +246,10 @@ CO2 emitted  = co2_sink × (end-use C + process emitted + captured − biogenic 
 | `plots/10_31_SCENARIO_26w/co2_storage_h2_price_by_zone/price_by_zone_grid.py [--out DIR]` | zonal CO2 storage price + H2 price ($/kg), 2x2 B/S grid, seq vs noseq paired bars, CO2 cap price per panel (10_31 1c cases) |
 | `plots/10_31_SCENARIO_26w/ethanol_lf_by_zone/ethanol_lf_by_zone_grid.py [--set baseline\|no_corn] [--fuels ethanol,lf] [--out DIR]` | ethanol (+prod/−cons, per-zone DryMill Retirement) and LF production by zone, 2x2 B/S grid, seq + noseq (10_31 1c cases) |
 | `plots/10_31_SCENARIO_26w/biomass_by_zone/biomass_by_zone_grid.py [--out DIR]` | biomass used (by feedstock) vs available by zone, 2x2 B/S grid, seq + noseq (10_31 1c cases; reuses `biomass_utilization.utilization`) |
+| `plots/scripts/ethylene_balance_pairs.py [--compare diesel\|sequestration\|sequestration_nodiesel\|sequestration_both] [--results DIR] [--out DIR]` | ethylene balance, 8 bars in 4 B/S pairs: with vs without ethanol-to-diesel, or ethylene carbon sequestered vs emitted (with or without ethanol-to-diesel, or `sequestration_both` = both side by side) (12_12 case 4; output in `results_corrected/figures/`) |
+| `plots/scripts/ethanol_balance_corn_pairs.py [--results DIR] [--out DIR]` | ethanol balance, 4 B/S ethylene sequestration cases with vs without corn, 8 bars in 4 pairs (12_12 baseline case 4 vs no_corn case 1; output in `results_corrected/figures/`) |
+| `plots/scripts/h2_balance_pairs.py [--results DIR] [--out DIR]` | H2 balance, 8 bars in 4 B/S pairs: ethylene carbon sequestered vs emitted (12_12 case 4; output in `results_corrected/figures/`) |
+| `plots/scripts/ethanol_use_table.py [--results DIR] [--out DIR]` | table figure: ethanol to ethylene / to diesel (EJ), corn / no corn x 1x / 1.5x ethylene demand x sequestered / emitted x B/S (32 12_12 cases; output in `results_corrected/figures/`) |
 | `co2_price_storage_compare.py` (`baseline/plots_1c_.../`) | CO2 cap price vs. time-weighted captured-CO2 node dual (zone min–max whiskers) |
 | `h2_price_by_zone_LB.py` (`baseline/plots_1c_.../`) | zonal H2 price, time-weighted, $/MWh and $/kg (33.33 MWh/t LHV) |
 | `ethanol_levers_analysis/biomass_utilization.py <case_dir> --out DIR` | biomass used vs. available per supply node |

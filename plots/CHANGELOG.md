@@ -16,6 +16,80 @@ Entry template:
 
 ---
 
+## 2026-12-18: Table of ethanol to ethylene vs. diesel (new figure)
+- What: new `ethanol_to_ethylene_vs_diesel_table` (.png/.pdf + `_values.csv`): EJ of ethanol to ethylene / to diesel for
+  32 cases (corn / no corn x 1x / 1.5x ethylene demand x sequestered / emitted x 4 B/S). Cell color = larger use, in the
+  ethanol balance colors; gray = under 0.05 EJ to both.
+- Why: user request, to replace a table read off the figures with one computed from the model results. One cell changed:
+  corn, 1.5x, emitted, HB-HS is 1.8 / 0.8 (was 1.7 / 0.8).
+- Where: `plots/scripts/ethanol_use_table.py` (values from `compute_ethanol_balance` in `ETHANOL_Macro.py`, needs `PC`).
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/figures/` only.
+
+## 2026-12-18: Ethylene balance, sequestered vs. emitted, diesel and no diesel side by side (new figure)
+- What: new `ethylene_balance_sequestered_vs_emitted_diesel_and_nodiesel` (.png/.pdf + `_values.csv`): two panels with
+  shared case labels, x-axis range and legend; with ethanol-to-diesel on the left, without on the right (16 bars).
+  Production only: the demand bars are left out (demand is 2.515 EJ in every case) and the x-axis starts at 0.
+- Why: user request, to compare the two figures directly.
+- Where: `plots/scripts/ethylene_balance_pairs.py --compare sequestration_both`.
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/figures/` only; the single-panel figures are unchanged.
+
+## 2026-12-18: Ethylene balance, sequestered vs. emitted, no ethanol-to-diesel (new figure)
+- What: new `ethylene_balance_sequestered_vs_emitted_nodiesel` (.png/.pdf + `_values.csv`): same as
+  `ethylene_balance_sequestered_vs_emitted`, for the `..._{sequestration,nosequestration}_noethanoldiesel` cases.
+- Why: user request, to see the same comparison when ethanol can't be upgraded to diesel.
+- Where: `plots/scripts/ethylene_balance_pairs.py --compare sequestration_nodiesel`.
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/figures/` only.
+
+## 2026-12-18: H2 balance, sequestered vs. emitted (new figure)
+- What: new `h2_balance_sequestered_vs_emitted` (.png/.pdf + `_values.csv`): the H2 balance for the same 8 cases and
+  layout as `ethylene_balance_sequestered_vs_emitted`.
+- Why: user request, to show the H2 side of the same comparison.
+- Where: `plots/scripts/h2_balance_pairs.py` (table, colors and labels come from `H2_Macro.py`, so it needs `PC`).
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/figures/` only.
+
+## 2026-12-18: Ethylene balance, sequestered vs. emitted (new figure)
+- What: new `ethylene_balance_sequestered_vs_emitted` (.png/.pdf + `_values.csv`): the ethylene balance for the 4 B/S
+  baseline cases, each as a pair of bars: ethylene carbon sequestered (`..._sequestration`, ethylene `emission_rate` 0)
+  vs emitted (`..._nosequestration`, 3.143 t CO2/t). Same layout as `ethylene_balance_diesel_vs_nodiesel`.
+- Why: user request, to compare the two case sets in one chart.
+- Where: `plots/scripts/ethylene_balance_pairs.py --compare sequestration` (renamed from `ethylene_balance_diesel_pairs.py`
+  the same day; the default `--compare diesel` gives the diesel figure, values unchanged).
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/figures/` only.
+
+## 2026-12-18: Ethanol balance, corn vs. no corn (new figure)
+- What: new `ethanol_balance_corn_vs_nocorn` (.png/.pdf + `_values.csv`): the ethanol balance for the 4 B/S ethylene
+  sequestration cases, each as a pair of bars (baseline case 4 vs `no_corn` case 1), laid out like
+  `ethylene_balance_diesel_vs_nodiesel`. The existing-capacity line is drawn on the corn bars only, because the
+  no-corn cases have no existing dry mills. DryMill Retirement is computed but is 0 in all 8 cases.
+- Why: user request, to compare the two case sets in one chart.
+- Where: `plots/scripts/ethanol_balance_corn_pairs.py` (table, colors and labels come from `ETHANOL_Macro.py`, so it needs `PC`).
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/figures/` only.
+
+## 2026-12-18: Ethylene balance, diesel vs. no diesel (new figure)
+- What: new `ethylene_balance_diesel_vs_nodiesel` (.png/.pdf + `_values.csv`): the ethylene balance for the 4 B/S
+  sequestration cases, each as a pair of bars (with / without `Ethanol_to_Diesel`), with a gap between pairs.
+  Same colors, hatches, order, 1% legend rule and existing-capacity line as `ethylene_balance`.
+- Why: user request, to compare the two case sets in one chart.
+- Where: `plots/scripts/ethylene_balance_pairs.py`. The styles are copied from `ETHYLENE_Macro.py`, so it runs
+  without the `PC` folder; keep the two in sync if the ethylene colors change.
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/figures/` only.
+
+## 2026-12-17: Local results_002 model outputs deleted
+- What: removed the 30 `<case>/results_002/` folders under `macro/12_12_SCENARIO_26w/` (~11 GB) to free disk space. Case inputs, results_001, results_corrected and the figures in `plots/12_12_SCENARIO_26w/results_002/` are kept.
+- Why: disk was 99% full.
+- Cases/figures regenerated: none; the results_002 figures can no longer be rebuilt locally.
+
+## 2026-12-17: New folders ethylene_bs_matrix_nosequestration_noethanoldiesel and HB_HS_3_jet_diesel_gasoline_noethanoldiesel
+- What: full plot sets (balance panels + summary, LF-by-fuel grid, by_zone/, lcoe/) for
+  (a) the 4 B/S cases `4_XX_XX_CCfermflue_blend_ethylene_nosequestration_noethanoldiesel` and
+  (b) the single case `HB_HS/3_HB_HS_CCfermflue_blend_jet_diesel_gasoline_noethanoldiesel` (one bar, `HB_HS`).
+  Case 3 has ethylene `emission_rate` 0 (stored), so its captured-CO2 panel shows the fossil ethylene carbon.
+- Why: new della runs without `Ethanol_to_Diesel`.
+- Where: della `MacroEnergyExamples.jl_12_17` results_001, copied to local `results_corrected/`; Step 1 run on all 5;
+  added to `step1_annual_flows.py` and `make_results_002.sh`. Build:
+  `MACRO_RESULTS=results_corrected FOLDERS='(ethylene_bs_matrix_nosequestration_noethanoldiesel|HB_HS_3_jet_diesel_gasoline_noethanoldiesel)' ./make_results_002.sh`.
+- Cases/figures regenerated: the 2 new folders in `12_12_SCENARIO_26w/results_corrected/` (all figures).
+
 ## 2026-12-17: Electricity price by zone (new figure)
 - What: new `by_zone/price_by_zone_elec` 2x2 grid in every comparison folder, styled like
   `price_by_zone_h2`: time-weighted annual mean of the hourly `elec_<zone>` balance dual ($/MWh),
