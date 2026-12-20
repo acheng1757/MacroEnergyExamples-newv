@@ -47,7 +47,12 @@ make() {  # folder title subtitle case1 label1 [case2 label2 ...]   (case NONE =
   # energy balance
   # nosequestration folders: no ethylene product carbon in the captured-CO2 panel
   [[ $folder == *nosequestration* ]] && export CO2_ETHYLENE_NOT_STORED=1 || export CO2_ETHYLENE_NOT_STORED=0
-  (cd $RUN && $PY run_case_plots.py "${run[@]}" --out $d) > $LOG/${folder}_balance.log 2>&1 || echo "  balance FAILED (see log)"
+  if [[ ${ONLY:-} == rows ]]; then  # ONLY=rows ./make_results_002.sh  -> just summary_row_fuels + summary_row_co2_h2
+    (cd $RUN && $PY run_case_plots.py "${run[@]}" --out $d --title "$title" --sub "$sub" --rows-only) > $LOG/${folder}_rows.log 2>&1 \
+      || echo "  summary rows FAILED (see log)"
+    return
+  fi
+  (cd $RUN && $PY run_case_plots.py "${run[@]}" --out $d --title "$title" --sub "$sub") > $LOG/${folder}_balance.log 2>&1 || echo "  balance FAILED (see log)"
   for n in ethanol_balance ethylene_balance captured_co2_balance co2_emission_balance h2_balance; do
     for e in png pdf; do [[ -f $d/${first}_$n.$e ]] && mv $d/${first}_$n.$e $d/$n.$e; done
   done
@@ -140,4 +145,11 @@ make ethylene_bs_matrix_nosequestration_noethanoldiesel "Biomass / storage cases
 make HB_HS_3_jet_diesel_gasoline_noethanoldiesel "Baseline: HB-HS, + jet + diesel/gasoline, no ethanol-to-diesel" \
   "3_HB_HS_CCfermflue_blend_jet_diesel_gasoline_noethanoldiesel" \
   $B/HB_HS/3_HB_HS_CCfermflue_blend_jet_diesel_gasoline_noethanoldiesel HB_HS
+# Ethylene sequestration cases where existing dry mills can't be retrofitted with CC (della 12_20 results_001 -> local results_corrected)
+make ethylene_bs_matrix_sequestration_nodrymillcc "Biomass / storage cases, no dry mill CC retrofits" \
+  "4_XX_XX_CCfermflue_blend_ethylene_sequestration_nodrymillcc" \
+  $B/HB_HS/4_HB_HS_CCfermflue_blend_ethylene_sequestration_nodrymillcc HB-HS \
+  $B/HB_LS/4_HB_LS_CCfermflue_blend_ethylene_sequestration_nodrymillcc HB-LS \
+  $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_sequestration_nodrymillcc LB-HS \
+  $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_sequestration_nodrymillcc LB-LS
 echo ALL DONE

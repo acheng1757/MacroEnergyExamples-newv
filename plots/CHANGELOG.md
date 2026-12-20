@@ -16,6 +16,29 @@ Entry template:
 
 ---
 
+## 2026-12-20: Summary balances as two three-panel rows (new figures)
+- What: new `summary_row_fuels` (ethanol, liquid fuels, ethylene) and `summary_row_co2_h2` (captured CO2, CO2 emission,
+  H2), .png/.pdf, in every comparison folder. Equal-width plot boxes side by side, case names on the left panel only,
+  each legend exactly as wide as its box (11 pt, long labels wrap). Bars, colors, hatches and labels are copied from
+  the template figures. `summary_all_plots` is unchanged.
+- Why: user request, for neater versions than the 2 + 2 + 2 sheet.
+- Where: `plots/scripts/summary_rows.py`, called by `run_case_plots.py` (`--title`, `--sub`, `--rows-only`);
+  `make_results_002.sh` now builds them by default, or alone with `ONLY=rows`.
+- Cases/figures regenerated: the rows in all 16 folders of `12_12_SCENARIO_26w/results_corrected/`
+  (`MACRO_RESULTS=results_corrected ONLY=rows ./make_results_002.sh`). Not made for results_002 (model outputs deleted).
+
+## 2026-12-20: New folder ethylene_bs_matrix_sequestration_nodrymillcc
+- What: full plot set (balance panels + summary, LF-by-fuel grid, by_zone/, lcoe/) for the 4 B/S cases
+  `4_XX_XX_CCfermflue_blend_ethylene_sequestration_nodrymillcc` (same as `..._ethylene_sequestration`, but existing dry
+  mills can't be retrofitted with CC). DryMill Retirement is computed but is ~0 in all 4 cases.
+  The ethanol LCOE script now accepts cases without `drymill_ccs_retrofit_option.json` and shows only the as-is dry mill
+  bar; values for cases that have the file are unchanged (checked on HB-HS `..._ethylene_sequestration`).
+- Why: new della runs without dry mill CC retrofits.
+- Where: della `MacroEnergyExamples.jl_12_20` results_001, copied to local `results_corrected/`; Step 1 run on all 4;
+  added to `step1_annual_flows.py` and `make_results_002.sh`; `drymill_rows()` in `PC/lcoe/ethanol/c_ethanol_lcoe_plot.py`.
+  Build: `MACRO_RESULTS=results_corrected FOLDERS=ethylene_bs_matrix_sequestration_nodrymillcc ./make_results_002.sh`.
+- Cases/figures regenerated: the new folder in `12_12_SCENARIO_26w/results_corrected/` (all figures).
+
 ## 2026-12-18: Captured CO2 balance, sequestered vs. emitted, diesel and no diesel side by side (new figure)
 - What: new `captured_co2_balance_sequestered_vs_emitted_diesel_and_nodiesel` (.png/.pdf + `_values.csv`): CO2 storage
   and use (-) vs. capture (+) for the same 16 cases and layout as the ethylene figure of that name. Stored ethylene

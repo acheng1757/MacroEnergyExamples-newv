@@ -126,6 +126,11 @@ title (Arial Bold 110) and a subtitle (Arial 58, #444). Panels are laid out
 is centered in its half unless it would run past a margin; then it is shifted
 inward.
 
+**Three-panel rows:** `summary_row_fuels` (ethanol, liquid fuels, ethylene) and `summary_row_co2_h2` (captured CO2,
+CO2 emission, H2) show the same balances in one row each, with equal-width boxes and legends exactly as wide as
+the box. They come from `plots/scripts/summary_rows.py`: pass `--title "<Title>" --sub "<subtitle>"` to
+`run_case_plots.py` (add `--rows-only` to skip the single panels), or run `ONLY=rows ./make_results_002.sh`.
+
 **12_12_SCENARIO_26w figures, older results_001 layout (folders deleted 2026-12-14; superseded by results_002/ and results_003/)** (were in `plots/12_12_SCENARIO_26w/`; rebuild with
 `step1_annual_flows.py`, then `make_summaries.sh`):
 
@@ -342,5 +347,7 @@ version of a plot.
 - Ethanol balance panels with no existing dry mills (no-corn cases have no
   `existing_drymill.json`) have no DryMill Retirement segment and no 90% line.
   That's expected.
+- Cases without dry mill CC retrofits (`..._nodrymillcc`, no `drymill_ccs_retrofit_option.json`) show only the
+  "DryMill Existing (no CC)" dry mill bar in the ethanol LCOE figure. That's expected.
 - The `*_byZone.py` templates don't have the DryMill Retirement segment. `ethanol_lf_by_zone_grid.py` has a per-zone version (zone existing − zone
   deployed DryMill capacity); reuse it for new by-zone ethanol plots.

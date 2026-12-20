@@ -2,9 +2,11 @@
 
 Usage:
   python3 run_case_plots.py <case_rel> <label> [<case_rel2> <label2> ...] [--out DIR] [--tag TAG]
+                             [--title T [--sub S]] [--rows-only]
   case_rel is relative to macro/ (e.g. 10_31_SCENARIO_26w/baseline/HB_HS/<case>).
 Default output: <first case>/plots/. Each case becomes one bar; a combined
-preview PNG (all six plots) is written too.
+preview PNG (all six plots) is written too. With --title, also writes the two three-panel rows
+summary_row_fuels and summary_row_co2_h2 (summary_rows.py); --rows-only writes just those two.
 """
 import sys, os, types, traceback
 PC = "/Users/abbie/Desktop/Dolphyn_to_Macro/Dolphyn vs. Macro/Python Codes"
@@ -19,6 +21,12 @@ def _pop(flag, default):
     return default
 MB = "/Users/abbie/MacroEnergyExamples.jl/macro"
 outdir_arg = _pop("--out", None); tag = _pop("--tag", "")
+row_title = _pop("--title", None); row_sub = _pop("--sub", "")
+rows_only = "--rows-only" in args
+if rows_only: args.remove("--rows-only")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import summary_rows
+captured = {}
 pairs = list(zip(args[0::2], args[1::2]))          # [(case_rel, label), ...]
 case = os.path.basename(pairs[0][0]) + (f"_{tag}" if tag else "")
 outdir = outdir_arg or os.path.join(MB, pairs[0][0], "plots"); os.makedirs(outdir, exist_ok=True)
@@ -51,6 +59,8 @@ sys.modules[m.__name__] = m; sys.path.insert(0, PC)
 
 def restyle_and_save(name):
     fig = plt.gcf(); ax = fig.axes[0]
+    captured[name] = summary_rows.capture(ax)
+    if rows_only: return
     ax.title.set_fontweight("bold")
     import matplotlib.ticker as _t
     ax.xaxis.set_major_locator(_t.MaxNLocator(nbins=6, steps=[1, 2, 2.5, 5, 10]))
@@ -76,6 +86,10 @@ for script, name in scripts:
     except Exception:
         print(f"!! {script} failed"); traceback.print_exc()
     plt.close("all")
+
+if row_title:
+    summary_rows.build(captured, outdir, row_title, row_sub)
+if rows_only: sys.exit(0 if len(captured) == len(scripts) else 1)
 
 # Combined preview of all six plots (rows of two)
 from PIL import Image
