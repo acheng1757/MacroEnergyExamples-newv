@@ -16,6 +16,17 @@ Entry template:
 
 ---
 
+## 2026-12-20: New folder no_corn_bs_matrix_sequestration_dieselnocoproduct
+- What: full plot set (balance panels + summary + summary rows, LF-by-fuel grid, by_zone/, lcoe/) for the 4 B/S cases
+  `no_corn/XX_XX/1_XX_XX_CCfermflue_ethylene_nocorn_sequestration_dieselnocoproduct`. Same as
+  `..._nocorn_sequestration`, but the three Bio-FT (High Diesel) entries in `beccs_liquid_fuels.json` make diesel only
+  (jet and gasoline yields set to 0 and added to diesel, so the total liquid yield is unchanged). No method or style changes.
+- Why: new della runs on FT diesel selectivity.
+- Where: della `MacroEnergyExamples.jl_12_20a` results_001 (all 4 OPTIMAL), copied to local `results_corrected/`
+  (local inputs checked identical); Step 1 run on all 4; added to `step1_annual_flows.py` and `make_results_002.sh`.
+  Build: `MACRO_RESULTS=results_corrected FOLDERS=no_corn_bs_matrix_sequestration_dieselnocoproduct ./make_results_002.sh`.
+- Cases/figures regenerated: the new folder in `12_12_SCENARIO_26w/results_corrected/` (all figures).
+
 ## 2026-12-20: Summary balances as two three-panel rows (new figures)
 - What: new `summary_row_fuels` (ethanol, liquid fuels, ethylene) and `summary_row_co2_h2` (captured CO2, CO2 emission,
   H2), .png/.pdf, in every comparison folder. Equal-width plot boxes side by side, case names on the left panel only,

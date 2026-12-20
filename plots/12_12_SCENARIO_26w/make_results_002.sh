@@ -152,4 +152,12 @@ make ethylene_bs_matrix_sequestration_nodrymillcc "Biomass / storage cases, no d
   $B/HB_LS/4_HB_LS_CCfermflue_blend_ethylene_sequestration_nodrymillcc HB-LS \
   $B/LB_HS/4_LB_HS_CCfermflue_blend_ethylene_sequestration_nodrymillcc LB-HS \
   $B/LB_LS/4_LB_LS_CCfermflue_blend_ethylene_sequestration_nodrymillcc LB-LS
+# No-corn ethylene sequestration cases with FT diesel-only selectivity: FT jet + gasoline yield moved to diesel
+# (della 12_20a results_001 -> local results_corrected)
+make no_corn_bs_matrix_sequestration_dieselnocoproduct "No corn: biomass / storage cases, FT diesel only (no jet/gasoline co-product)" \
+  "1_XX_XX_CCfermflue_ethylene_nocorn_sequestration_dieselnocoproduct" \
+  $N/HB_HS/1_HB_HS_CCfermflue_ethylene_nocorn_sequestration_dieselnocoproduct HB-HS \
+  $N/HB_LS/1_HB_LS_CCfermflue_ethylene_nocorn_sequestration_dieselnocoproduct HB-LS \
+  $N/LB_HS/1_LB_HS_CCfermflue_ethylene_nocorn_sequestration_dieselnocoproduct LB-HS \
+  $N/LB_LS/1_LB_LS_CCfermflue_ethylene_nocorn_sequestration_dieselnocoproduct LB-LS
 echo ALL DONE
