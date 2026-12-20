@@ -250,6 +250,8 @@ CO2 emitted  = co2_sink × (end-use C + process emitted + captured − biogenic 
 | `plots/scripts/ethanol_balance_corn_pairs.py [--results DIR] [--out DIR]` | ethanol balance, 4 B/S ethylene sequestration cases with vs without corn, 8 bars in 4 pairs (12_12 baseline case 4 vs no_corn case 1; output in `results_corrected/figures/`) |
 | `plots/scripts/h2_balance_pairs.py [--results DIR] [--out DIR]` | H2 balance, 8 bars in 4 B/S pairs: ethylene carbon sequestered vs emitted (12_12 case 4; output in `results_corrected/figures/`) |
 | `plots/scripts/ethanol_use_table.py [--results DIR] [--out DIR]` | table figure: ethanol to ethylene / to diesel (EJ), corn / no corn x 1x / 1.5x ethylene demand x sequestered / emitted x B/S (32 12_12 cases; output in `results_corrected/figures/`) |
+| `plots/scripts/lf_production_by_fuel_pair.py [--out DIR]` | liquid fuel production by fuel, HB-HS blend only vs all liquid-fuel options (12_12 cases 1 and 3), two panels; output in `results_corrected/figures/` |
+| `plots/scripts/captured_co2_balance_pairs.py [--results DIR] [--out DIR]` | captured CO2 balance, ethylene carbon sequestered vs emitted, two panels (with / without ethanol-to-diesel); 16 12_12 case-4 runs, output in `results_corrected/figures/` |
 | `co2_price_storage_compare.py` (`baseline/plots_1c_.../`) | CO2 cap price vs. time-weighted captured-CO2 node dual (zone min–max whiskers) |
 | `h2_price_by_zone_LB.py` (`baseline/plots_1c_.../`) | zonal H2 price, time-weighted, $/MWh and $/kg (33.33 MWh/t LHV) |
 | `ethanol_levers_analysis/biomass_utilization.py <case_dir> --out DIR` | biomass used vs. available per supply node |

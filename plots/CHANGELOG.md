@@ -16,6 +16,21 @@ Entry template:
 
 ---
 
+## 2026-12-18: Captured CO2 balance, sequestered vs. emitted, diesel and no diesel side by side (new figure)
+- What: new `captured_co2_balance_sequestered_vs_emitted_diesel_and_nodiesel` (.png/.pdf + `_values.csv`): CO2 storage
+  and use (-) vs. capture (+) for the same 16 cases and layout as the ethylene figure of that name. Stored ethylene
+  product carbon appears in the sequestered bars only (2026-12-14 rule).
+- Why: user request, to show the CO2 side of the same comparison.
+- Where: `plots/scripts/captured_co2_balance_pairs.py` (table, colors and labels come from `CO2_Capture_Macro.py`, needs `PC`).
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/figures/` only.
+
+## 2026-12-18: Liquid fuel production by fuel, blend only vs. all liquid fuels (new figure)
+- What: new `lf_production_by_fuel_blend_vs_all_lf` (.png/.pdf + `_values.csv`): HB-HS case 1 (blend) next to case 3
+  (blend + jet + diesel + gasoline), one bar per fuel, production only. Same values, colors and labels as `lf_by_fuel_grid`.
+- Why: user request, to compare the first and last liquid-fuel steps of the technology options directly.
+- Where: `plots/scripts/lf_production_by_fuel_pair.py` (imports `lf_by_fuel_grid.py`, needs `PC`).
+- Cases/figures regenerated: `12_12_SCENARIO_26w/results_corrected/figures/` only.
+
 ## 2026-12-18: Table of ethanol to ethylene vs. diesel (new figure)
 - What: new `ethanol_to_ethylene_vs_diesel_table` (.png/.pdf + `_values.csv`): EJ of ethanol to ethylene / to diesel for
   32 cases (corn / no corn x 1x / 1.5x ethylene demand x sequestered / emitted x 4 B/S). Cell color = larger use, in the
